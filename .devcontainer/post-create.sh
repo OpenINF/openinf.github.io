@@ -18,7 +18,7 @@ set -euo pipefail
 # renovate: datasource=github-tags depName=jorgebucaran/fisher
 readonly FISHER_COMMIT=a04308be92daa6cfecdbb0ca58b1e8508664cff2 # 4.4.8
 # renovate: datasource=github-tags depName=jorgebucaran/nvm.fish
-readonly NVM_FISH_COMMIT=abd3002b6d2d578d484a5aea94dd1517dded6d42 # 2.2.17
+readonly NVM_FISH_COMMIT=846f1f20b2d1d0a99e344f250493c41a450f9448 # 2.2.18
 
 # Each file exists for its own tool -- .nvmrc for nvm.fish, engines.node for
 # pnpm -- so all that is left to guard is that they agree. The rule lives in
