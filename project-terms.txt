@@ -40,6 +40,7 @@ gpgtunnel
 Gruntfuggly
 hrefs
 htmlparser
+Hulud
 itemprop
 itemscope
 itemtype
@@ -58,11 +59,13 @@ noopener
 noreferrer
 nvmrc
 objc
+Octoverse
 onclick
 onclosetag
 onopentag
 openinf
 openpgp
+Pinchart
 recompiles
 remarkrc
 renovaterc
@@ -79,7 +82,9 @@ semgrep
 SEMGREP
 Semgrep
 Servagility
+Shai
 signingkey
+Sigstore
 siteify
 sitewide
 skipcq
