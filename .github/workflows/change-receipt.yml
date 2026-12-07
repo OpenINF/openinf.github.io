@@ -1,0 +1,114 @@
+# Signing a receipt for every commit that lands on `live`.
+#
+# The receipt records how the commit got there -- the pull request, what
+# checked it, who reviewed it, who asked for it to land -- and what its
+# trailers declare. actions/attest signs it with this workflow's own identity
+# through Sigstore, logs it in the public Rekor transparency log and stores
+# it with the repository, so anyone can check it without trusting us:
+#
+#   git cat-file commit <sha> > commit
+#   gh attestation verify commit --repo OpenINF/openinf.github.io \
+#     --predicate-type https://open.inf.is/receipts/change/v0.1 \
+#     --signer-workflow OpenINF/openinf.github.io/.github/workflows/change-receipt.yml \
+#     --source-ref refs/heads/live
+#
+# `--source-ref` matters: the job below refuses to run anywhere but `live`,
+# but a verifier should not have to take that on trust.
+#
+# Commits land on `live` one at a time, squashed by the commit queue, so a
+# push signs the commit it moved `live` to. A push that brings several
+# commits at once signs only the newest; sign the others by hand below.
+#
+# The subject is the commit object rather than the commit's name, which is
+# SHA-1, and Sigstore will only sign SHA-256 or SHA-512 digests.
+#
+# This runs only code already on `live`, reads the API with a token that can
+# write nothing, and installs nothing. Keep it that way: the job holds an
+# identity that signs in this repository's name.
+#
+# Actions are pinned by commit, never by tag.
+name: Change receipt
+
+on:
+  push:
+    branches:
+      - live
+  # For a commit that landed before this workflow existed, or whose run
+  # failed. It must already be on `live`.
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The full SHA of a commit on live
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  receipt:
+    name: Sign a change receipt
+    # A run by hand can be pointed at any branch, and would then sign with
+    # that branch's copy of this workflow. Only `live`'s copy signs.
+    if: github.ref == 'refs/heads/live'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+      issues: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Enough history to tell whether a commit asked for by hand is on
+          # `live`, and to read its object.
+          fetch-depth: 0
+
+      - name: Set up Node.js runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: 'package.json'
+
+      - name: Build the receipt
+        id: receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+          RECEIPT_QUEUE_LABEL: '🚀 Status: Commit Queue'
+          # The queue's own job (commit-queue.yml), left out of the verdict:
+          # this push can start before that job has finished.
+          RECEIPT_QUEUE_APP: github-actions
+          RECEIPT_QUEUE_CHECK: Land
+          # The automated reviewer's app and the check that is its review.
+          # The same app can report other checks, a security scan among them.
+          RECEIPT_AI_REVIEW_APP: coderabbitai
+          RECEIPT_AI_REVIEW_CHECK: CodeRabbit
+        run: |
+          if ! [[ "${COMMIT}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Not a full commit SHA: ${COMMIT}"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "${COMMIT}" origin/live; then
+            echo "::error::${COMMIT} is not on live"
+            exit 1
+          fi
+          node build/tasks/build-change-receipt.mts "${COMMIT}" "${RUNNER_TEMP}/receipt"
+
+      - name: Sign it
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.receipt.outputs.subject-name }}
+          subject-digest: ${{ steps.receipt.outputs.subject-digest }}
+          predicate-type: https://open.inf.is/receipts/change/v0.1
+          predicate-path: ${{ runner.temp }}/receipt/predicate.json
+
+      - name: Keep the receipt with the run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: change-receipt
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: error
