@@ -11,6 +11,7 @@ blockified
 browserslist
 Browserslist
 browserslistrc
+coderabbitai
 davidanson
 dbaeumer
 deepsource

@@ -383,6 +383,42 @@ describe('validateCommitMessage: the trailers', () => {
     );
   });
 
+  test('rejects a tool named as a reviewer', () => {
+    match(
+      soleProblem(
+        '🏗️🔧：fix it\n\nSigned-off-by: Ada Lovelace <ada@example.com>\nReviewed-by: coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>'
+      ),
+      /names a tool as a reviewer/
+    );
+  });
+
+  test('accepts a reviewer whose name is also a product name', () => {
+    deepStrictEqual(
+      validateCommitMessage(
+        '🏗️🔧：fix it\n\nSigned-off-by: Ada Lovelace <ada@example.com>\nReviewed-by: Claude Martin <claude@example.com>'
+      ),
+      []
+    );
+  });
+
+  test('rejects an assistant address named as a reviewer', () => {
+    match(
+      soleProblem(
+        '🏗️🔧：fix it\n\nSigned-off-by: Ada Lovelace <ada@example.com>\nReviewed-by: Claude <noreply@anthropic.com>'
+      ),
+      /names a tool as a reviewer/
+    );
+  });
+
+  test('accepts a person reviewing from a no-reply address', () => {
+    deepStrictEqual(
+      validateCommitMessage(
+        '🏗️🔧：fix it\n\nSigned-off-by: Ada Lovelace <ada@example.com>\nReviewed-by: Grace Hopper <1234+grace@users.noreply.github.com>'
+      ),
+      []
+    );
+  });
+
   test('leaves a person with [bot] inside their name or address alone', () => {
     // `[bot]` is read where an account name ends, not wherever it appears. A
     // trailer is free text, so an unanchored match also finds one sitting in

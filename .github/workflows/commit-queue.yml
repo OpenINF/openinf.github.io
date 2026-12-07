@@ -73,6 +73,10 @@ jobs:
           # Do not read a check that has not reported as one that passed.
           # These are this repository's own gates, and every pull request gets
           # all of them, so one missing means the run has not started yet.
+          # The automated reviewer that must have reviewed the very commit
+          # being landed. A paused or rate-limited review reports as skipped,
+          # which the checks above count as no complaint.
+          LAND_AI_REVIEWER: coderabbitai
           LAND_REQUIRED_CHECKS: >-
             Lint and test,Analyze (javascript-typescript),CodeQL,Title and
             description,Scan
