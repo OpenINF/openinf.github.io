@@ -154,6 +154,15 @@ const ASSISTED_BY_VALUE = /^[^\s:]+:\S+( \S+)*$/;
 const TOOL_IDENTITY =
   /\[bot](?=@|\s*(?:<[^>]*>\s*)?$)|\bnoreply@(?:anthropic|openai)\.com\b|\b(?:aider|chatgpt|claude|codex|copilot|cursor)\b/i;
 
+/**
+ * A reviewer is someone the lander found approving on GitHub, written as their
+ * profile name, so a product word in it says nothing: a person can be called
+ * Claude. Only the marks an account or address cannot share with a person
+ * count -- a `[bot]` account, or an assistant's own no-reply address.
+ */
+const REVIEWER_TOOL_IDENTITY =
+  /\[bot](?=@|\s*(?:<[^>]*>\s*)?$)|\bnoreply@(?:anthropic|openai)\.com\b/i;
+
 /** git folds a trailer whose value runs onto an indented line beneath it. */
 export const CONTINUATION_LINE = /^\s/;
 
@@ -445,6 +454,17 @@ const checkTrailers = (lines: string[]) => {
       ) {
         problems.push(
           `“Signed-off-by: ${found?.value}” certifies the Developer Certificate of Origin as a tool: only the person answerable for the change can sign it off, and an assistant is disclosed with “Assisted-by:”`
+        );
+      }
+
+      // An approval is a person vouching for the change. A tool's verdict is
+      // recorded with the checks that ran, never in a person's trailer.
+      if (
+        token.toLowerCase() === 'reviewed-by' &&
+        REVIEWER_TOOL_IDENTITY.test(found?.value ?? '')
+      ) {
+        problems.push(
+          `“Reviewed-by: ${found?.value}” names a tool as a reviewer: only a person can approve a change, and an automated review is recorded with the checks that ran`
         );
       }
 

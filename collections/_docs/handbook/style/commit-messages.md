@@ -116,6 +116,12 @@ throughout rather than about being understood.
 `PR-URL:` and `Reviewed-by:` are added when the commit lands. The others belong
 in the commit as you write it.
 
+`Reviewed-by:` names each person whose last word on the pull request was an
+approval, and who could have landed it themselves. The author's own approval
+never counts, and nor does a bot's: an automated review is recorded with the
+checks that ran, not in a trailer that speaks for a person. While anyone
+entitled to review still requests changes, the change does not land.
+
 `Signed-off-by:` is **required**, and has to name the commit's own author —
 `git commit -s` writes it for you. It is how you certify the [Developer
 Certificate of Origin][]: that you have the right to contribute this change.

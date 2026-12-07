@@ -14,14 +14,22 @@
 import { execFileSync } from 'node:child_process';
 import { validateCommitMessage } from '@openinf/portal/build/commit-message';
 import {
+  aiReviewVerdict,
+  type CheckRun,
   checksVerdict,
   composeLandingMessage,
   partsOfMessage,
+  type Review,
+  type Reviewer,
+  type Reviewers,
+  reviewedByLine,
+  reviewersOf,
 } from '@openinf/portal/build/landing';
 
 /** What this task needs to know about a pull request. */
 type PullRequest = {
   title: string;
+  author: string;
   base: string;
   head: string;
   state: string;
@@ -110,7 +118,7 @@ const readPull = async (pull: string): Promise<PullRequest> => {
         'api',
         `repos/${repository()}/pulls/${pull}`,
         '--jq',
-        '{title, base: .base.ref, head: .head.sha, state, draft, mergeableState: .mergeable_state}'
+        '{title, author: .user.login, base: .base.ref, head: .head.sha, state, draft, mergeableState: .mergeable_state}'
       )
     );
   let found = fetchPull();
@@ -135,20 +143,26 @@ const readPull = async (pull: string): Promise<PullRequest> => {
 /**
  * Fetches what GitHub reports about a commit, and asks whether it is a reason
  * to land. Both kinds are read: some services on this repository still report
- * the older commit statuses rather than check runs.
+ * the older commit statuses rather than check runs. The automated reviewer
+ * named by LAND_AI_REVIEWER, if any, must have reviewed this very commit.
  * @param {string} sha The commit the pull request is at.
  * @returns {string} The reason not to land, or an empty string if there is none.
  */
-const checksRefuse = (sha: string) =>
-  checksVerdict(
-    JSON.parse(
-      gh(
-        'api',
-        `repos/${repository()}/commits/${sha}/check-runs`,
-        '--jq',
-        '[.check_runs[] | {name, status, conclusion, detailsUrl: .details_url, startedAt: .started_at}]'
-      )
-    ),
+const checksRefuse = (sha: string) => {
+  // Every page, one run a line: a commit can carry more than a hundred check
+  // runs, and the reviewer's might be on the second page.
+  const runs: CheckRun[] = gh(
+    'api',
+    '--paginate',
+    `repos/${repository()}/commits/${sha}/check-runs?per_page=100`,
+    '--jq',
+    '.check_runs[] | {name, status, conclusion, detailsUrl: .details_url, startedAt: .started_at, app: .app.slug, title: .output.title}'
+  )
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .map((line) => JSON.parse(line));
+  const checks = checksVerdict(
+    runs,
     JSON.parse(
       gh(
         'api',
@@ -163,6 +177,104 @@ const checksRefuse = (sha: string) =>
       .split(',')
       .map((name) => name.trim())
       .filter((name) => name !== '')
+  );
+
+  return checks === ''
+    ? aiReviewVerdict(runs, process.env.LAND_AI_REVIEWER ?? '')
+    : checks;
+};
+
+/**
+ * Whether someone's review counts, which is whether they could have landed
+ * the change themselves. Asked once a person, however many reviews they left.
+ */
+const permissions = new Map<string, string>();
+const canPush = (login: string) => {
+  if (!permissions.has(login)) {
+    permissions.set(
+      login,
+      gh(
+        'api',
+        `repos/${repository()}/collaborators/${login}/permission`,
+        '--jq',
+        '.permission'
+      )
+    );
+  }
+
+  return ['admin', 'maintain', 'write'].includes(permissions.get(login) ?? '');
+};
+
+/**
+ * Reads every review on the pull request and works out where each person
+ * entitled to review it finally stands.
+ * @param {string} pull The pull request number.
+ * @param {string} author Who opened it.
+ * @returns {Reviewers} Who approved, and who still wants changes.
+ */
+const reviewersOfPull = (pull: string, author: string): Reviewers => {
+  // One review a line, renamed on the way in to the camelCase the rest of
+  // this file spells names in. `--slurp` cannot be combined with `--jq`, and
+  // `--jq` over several pages prints each page's results in turn -- which,
+  // one compact object a line, still reads back as one list.
+  const reviews: Review[] = gh(
+    'api',
+    '--paginate',
+    `repos/${repository()}/pulls/${pull}/reviews?per_page=100`,
+    '--jq',
+    '.[] | select(.user != null) | {login: .user.login, isBot: (.user.type == "Bot"), state, submittedAt: (.submitted_at // "")}'
+  )
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .map((line) => JSON.parse(line));
+
+  return reviewersOf(reviews, author, canPush);
+};
+
+/**
+ * Counts the review threads nobody has resolved. Every finding, a person's or
+ * a reviewer bot's, is either fixed and resolved or answered and resolved
+ * before the change lands. Only GraphQL reports whether a thread is resolved.
+ * @param {string} pull The pull request number.
+ * @returns {number} How many are open.
+ */
+const unresolvedThreads = (pull: string) => {
+  const [owner = '', name = ''] = repository().split('/');
+
+  // `--paginate` follows `pageInfo` through `$endCursor` and runs `--jq` on
+  // each page, so this prints one count a page, and they add up.
+  return gh(
+    'api',
+    'graphql',
+    '--paginate',
+    '-F',
+    `owner=${owner}`,
+    '-F',
+    `name=${name}`,
+    '-F',
+    `number=${pull}`,
+    '-f',
+    'query=query($owner: String!, $name: String!, $number: Int!, $endCursor: String) { repository(owner: $owner, name: $name) { pullRequest(number: $number) { reviewThreads(first: 100, after: $endCursor) { nodes { isResolved } pageInfo { hasNextPage endCursor } } } } }',
+    '--jq',
+    '[.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)] | length'
+  )
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .reduce((sum, line) => sum + Number(line), 0);
+};
+
+/**
+ * Writes a `Reviewed-by:` line for each person who approved.
+ * @param {string[]} logins Who approved.
+ * @returns {string[]} One trailer line each.
+ */
+const reviewedByLines = (logins: readonly string[]) =>
+  logins.map((login) =>
+    reviewedByLine(
+      JSON.parse(
+        gh('api', `users/${login}`, '--jq', '{login, id, name, email}')
+      ) as Reviewer
+    )
   );
 
 /**
@@ -187,9 +299,11 @@ const actorRefuses = () => {
 /**
  * Says why a pull request cannot be landed as it stands.
  * @param {PullRequest} pull What GitHub reports about it.
+ * @param {() => Reviewers} reviewers Where its reviewers stand, read when
+ *   first needed.
  * @returns {string} The reason, or an empty string if there is none.
  */
-const refuse = (pull: PullRequest) => {
+const refuse = (pull: PullRequest, reviewers: () => Reviewers) => {
   if (pull.draft || pull.state !== 'open') {
     return `it is ${pull.draft ? 'a draft' : pull.state}`;
   }
@@ -212,7 +326,19 @@ const refuse = (pull: PullRequest) => {
 
   const checks = checksRefuse(pull.head);
 
-  return checks === '' ? '' : `${checks}`;
+  if (checks !== '') return checks;
+
+  const { requestedChanges } = reviewers();
+
+  if (requestedChanges.length > 0) {
+    return `changes are still requested by ${requestedChanges.join(', ')}`;
+  }
+
+  const open = unresolvedThreads(number ?? '');
+
+  return open === 0
+    ? ''
+    : `${open} review thread${open === 1 ? ' is' : 's are'} unresolved`;
 };
 
 // Anything unexpected -- a network failure that outlived its retry, a
@@ -224,7 +350,8 @@ try {
     process.exitCode = 1;
   } else {
     const pull = await readPull(number);
-    const reason = refuse(pull);
+    const reviewers = once(() => reviewersOfPull(number, pull.author));
+    const reason = refuse(pull, reviewers);
 
     if (reason !== '') {
       console.error(`#${number} cannot be landed: ${reason}.`);
@@ -258,7 +385,8 @@ try {
       const parts = messages.map((message) => partsOfMessage(message));
       const message = composeLandingMessage(
         parts,
-        `https://github.com/${repository()}/pull/${number}`
+        `https://github.com/${repository()}/pull/${number}`,
+        reviewedByLines(reviewers().approved)
       );
       const problems = validateCommitMessage(`${pull.title}\n\n${message}`);
       const rule = '='.repeat(72);
@@ -280,29 +408,55 @@ try {
       } else if (dryRun) {
         console.log('\nDry run; nothing landed.');
       } else {
-        const merged = JSON.parse(
-          gh(
-            'api',
-            '-X',
-            'PUT',
-            `repos/${repository()}/pulls/${number}/merge`,
-            '-f',
-            'merge_method=squash',
-            '-f',
-            `commit_title=${pull.title}`,
-            '-f',
-            `commit_message=${message}`,
-            '-f',
-            `sha=${pull.head}`,
-            '--jq',
-            '{merged, sha}'
-          )
-        );
+        // The reviews were read before the message was built. Someone may have
+        // asked for changes, withdrawn an approval, gained the right to review
+        // or opened a thread since, and a squash merge cannot be taken back, so
+        // all of it is read once more, permissions included, right before it.
+        // Threads first, then reviews: the read nearest the merge is the
+        // one that matters most, since a change request is the stronger no.
+        const lateOpen = unresolvedThreads(number);
+        permissions.clear();
+        const late = reviewersOfPull(number, pull.author);
+        const sameApprovals =
+          [...late.approved].sort().join() ===
+          [...reviewers().approved].sort().join();
+        const lateReason =
+          late.requestedChanges.length > 0
+            ? `changes are now requested by ${late.requestedChanges.join(', ')}`
+            : !sameApprovals
+              ? 'its approvals changed while it was being landed; label it again'
+              : lateOpen > 0
+                ? `${lateOpen} review thread${lateOpen === 1 ? ' is' : 's are'} now unresolved`
+                : '';
 
-        if (merged.merged === true) console.log(`\nLanded as ${merged.sha}`);
-        else {
-          console.error(`\n#${number} did not merge.`);
+        if (lateReason !== '') {
+          console.error(`\n#${number} cannot be landed: ${lateReason}.`);
           process.exitCode = 1;
+        } else {
+          const merged = JSON.parse(
+            gh(
+              'api',
+              '-X',
+              'PUT',
+              `repos/${repository()}/pulls/${number}/merge`,
+              '-f',
+              'merge_method=squash',
+              '-f',
+              `commit_title=${pull.title}`,
+              '-f',
+              `commit_message=${message}`,
+              '-f',
+              `sha=${pull.head}`,
+              '--jq',
+              '{merged, sha}'
+            )
+          );
+
+          if (merged.merged === true) console.log(`\nLanded as ${merged.sha}`);
+          else {
+            console.error(`\n#${number} did not merge.`);
+            process.exitCode = 1;
+          }
         }
       }
     }

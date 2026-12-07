@@ -74,9 +74,14 @@ export function partsOfMessage(message: string): CommitParts {
  * be any single commit's subject.
  * @param {CommitParts[]} parts Each commit on the branch, oldest first.
  * @param {string} prUrl The pull request the commits are landing through.
+ * @param {string[]} reviewedBy A `Reviewed-by:` line for each approval.
  * @returns {string} Everything below the subject line.
  */
-export function composeLandingMessage(parts: CommitParts[], prUrl: string) {
+export function composeLandingMessage(
+  parts: CommitParts[],
+  prUrl: string,
+  reviewedBy: readonly string[] = []
+) {
   const paragraphs =
     parts.length === 1
       ? (parts[0]?.body ?? [])
@@ -89,7 +94,11 @@ export function composeLandingMessage(parts: CommitParts[], prUrl: string) {
 
   const rank = (line: string) => TRAILER_ORDER.indexOf(tokenOf(line));
   const gathered = [
-    ...new Set([...parts.flatMap((part) => part.trailers), `PR-URL: ${prUrl}`]),
+    ...new Set([
+      ...parts.flatMap((part) => part.trailers),
+      `PR-URL: ${prUrl}`,
+      ...reviewedBy,
+    ]),
   ].sort((one, other) => rank(one) - rank(other));
 
   // `Fixes:` says everything `Refs:` would about the same issue.
@@ -112,6 +121,97 @@ export function composeLandingMessage(parts: CommitParts[], prUrl: string) {
   ].join('\n');
 }
 
+/** One review left on a pull request, as GitHub reports it. */
+export type Review = {
+  login: string;
+  /** `APPROVED`, `CHANGES_REQUESTED`, `COMMENTED`, `DISMISSED` or `PENDING`. */
+  state: string;
+  submittedAt: string;
+  isBot?: boolean;
+};
+
+/** Where each person who reviewed a pull request finally stands on it. */
+export type Reviewers = { approved: string[]; requestedChanges: string[] };
+
+/**
+ * Works out who approved a pull request and who still wants it changed, the
+ * way nodejs/node's lander does. Each person counts once, by the last review
+ * that took a side: approving after asking for changes withdraws the request,
+ * and asking for changes after approving withdraws the approval. A comment
+ * takes no side and changes nothing. GitHub marks a dismissed review itself
+ * as `DISMISSED`, so it is skipped and whatever stance came before it stands.
+ *
+ * An approval is a second person vouching for the change, so the author's own
+ * never counts, and nor does a bot's: a tool's verdict belongs in the record
+ * of what checked the change, not in a trailer that speaks for a person.
+ * @param {Review[]} reviews Every review on the pull request, in any order.
+ * @param {string} author Who opened the pull request.
+ * @param {(login: string) => boolean} entitled Whether someone's review
+ *   counts, which is whether they could have landed the change themselves.
+ * @returns {Reviewers} Their logins, in the order they first reviewed.
+ */
+export function reviewersOf(
+  reviews: readonly Review[],
+  author: string,
+  entitled: (login: string) => boolean
+): Reviewers {
+  const latest = new Map<string, string>();
+  const ordered = [...reviews].sort((one, other) =>
+    one.submittedAt.localeCompare(other.submittedAt)
+  );
+
+  for (const review of ordered) {
+    const login = review.login;
+
+    if (
+      login.toLowerCase() === author.toLowerCase() ||
+      review.isBot === true ||
+      login.endsWith('[bot]')
+    ) {
+      continue;
+    }
+
+    if (review.state === 'APPROVED' || review.state === 'CHANGES_REQUESTED') {
+      latest.set(login, review.state);
+    }
+  }
+
+  const counted = [...latest].filter(([login]) => entitled(login));
+
+  return {
+    approved: counted
+      .filter(([, state]) => state === 'APPROVED')
+      .map(([login]) => login),
+    requestedChanges: counted
+      .filter(([, state]) => state === 'CHANGES_REQUESTED')
+      .map(([login]) => login),
+  };
+}
+
+/** What a `Reviewed-by:` line needs to know about a person. */
+export type Reviewer = {
+  login: string;
+  id: number;
+  name?: string | null;
+  email?: string | null;
+};
+
+/**
+ * Writes the `Reviewed-by:` line for someone who approved. Most people keep
+ * their address private, and GitHub gives each account a no-reply address
+ * that still leads back to it, so that stands in when no other is public.
+ * @param {Reviewer} reviewer Who approved.
+ * @returns {string} The trailer line.
+ */
+export function reviewedByLine(reviewer: Reviewer) {
+  const name = reviewer.name?.trim() || reviewer.login;
+  const email =
+    reviewer.email?.trim() ||
+    `${reviewer.id}+${reviewer.login}@users.noreply.github.com`;
+
+  return `Reviewed-by: ${name} <${email}>`;
+}
+
 /** What GitHub reports about one check run on a commit. */
 export type CheckRun = {
   name: string;
@@ -119,7 +219,41 @@ export type CheckRun = {
   conclusion: string | null;
   detailsUrl?: string;
   startedAt?: string;
+  /** The slug of the GitHub App that reported it. */
+  app?: string;
+  /** The headline it reported, such as `Review paused`. */
+  title?: string | null;
 };
+
+/**
+ * Says why an automated reviewer has not reviewed the commit being landed.
+ * Its check passing is the only evidence: a reviewer that found nothing to
+ * say leaves no review behind, and one that was paused or out of reviews for
+ * the hour leaves a check that GitHub counts as skipped -- which is no
+ * complaint to `checksVerdict`, and so, without this, no obstacle to landing
+ * a change nobody read.
+ * @param {CheckRun[]} all The check runs reported on the commit.
+ * @param {string} app The reviewer's GitHub App slug, or empty for none.
+ * @returns {string} The reason, or an empty string if there is none.
+ */
+export function aiReviewVerdict(all: readonly CheckRun[], app: string) {
+  if (app === '') return '';
+
+  const runs = all
+    .filter((run) => run.app === app)
+    .sort((one, other) =>
+      (other.startedAt ?? '').localeCompare(one.startedAt ?? '')
+    );
+  const newest = runs[0];
+
+  if (newest === undefined) return `${app} has not reviewed this commit`;
+
+  if (newest.status !== 'completed') return `${app} is still reviewing it`;
+
+  return newest.conclusion === 'success'
+    ? ''
+    : `${app} did not review this commit (${newest.title || newest.conclusion}); ask it for a review`;
+}
 
 /** What GitHub reports about one commit status, which is the older kind. */
 export type CommitStatus = { context: string; state: string };

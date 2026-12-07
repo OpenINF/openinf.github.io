@@ -10,9 +10,13 @@ import { execFileSync } from 'node:child_process';
 import { describe, test } from 'node:test';
 import { validateCommitMessage } from '@openinf/portal/build/commit-message';
 import {
+  aiReviewVerdict,
   checksVerdict,
   composeLandingMessage,
   partsOfMessage,
+  type Review,
+  reviewedByLine,
+  reviewersOf,
 } from '@openinf/portal/build/landing';
 
 const URL_ = 'https://github.com/OpenINF/openinf.github.io/pull/1234';
@@ -127,6 +131,175 @@ describe('composeLandingMessage', () => {
 
     ok(message.includes('Fixes: https://x/9'));
     ok(!message.includes('Refs: https://x/9'));
+  });
+});
+
+describe('composeLandingMessage with approvals', () => {
+  test('adds a Reviewed-by line after PR-URL, as the order requires', () => {
+    const message = composeLandingMessage(
+      [
+        partsOfMessage(
+          '🏗️🔧：fix it\n\nSigned-off-by: Ada Lovelace <ada@example.com>'
+        ),
+      ],
+      URL_,
+      ['Reviewed-by: Grace Hopper <1234+grace@users.noreply.github.com>']
+    );
+
+    deepStrictEqual(message.split('\n').slice(-3), [
+      'Signed-off-by: Ada Lovelace <ada@example.com>',
+      `PR-URL: ${URL_}`,
+      'Reviewed-by: Grace Hopper <1234+grace@users.noreply.github.com>',
+    ]);
+    deepStrictEqual(validateCommitMessage(`🏗️🔧：fix it\n\n${message}`), []);
+  });
+});
+
+describe('reviewersOf', () => {
+  const review = (
+    login: string,
+    state: string,
+    submittedAt: string,
+    isBot = false
+  ): Review => ({ login, state, submittedAt, isBot });
+  const everyone = () => true;
+
+  test('counts an approval', () => {
+    deepStrictEqual(
+      reviewersOf([review('grace', 'APPROVED', '2026-01-01')], 'ada', everyone),
+      { approved: ['grace'], requestedChanges: [] }
+    );
+  });
+
+  test('reads only the last review that took a side', () => {
+    const reviews = [
+      review('grace', 'APPROVED', '2026-01-02'),
+      review('grace', 'CHANGES_REQUESTED', '2026-01-01'),
+      review('alan', 'APPROVED', '2026-01-01'),
+      review('alan', 'CHANGES_REQUESTED', '2026-01-03'),
+      review('alan', 'COMMENTED', '2026-01-04'),
+    ];
+
+    deepStrictEqual(reviewersOf(reviews, 'ada', everyone), {
+      approved: ['grace'],
+      requestedChanges: ['alan'],
+    });
+  });
+
+  test('skips a dismissed review, leaving the stance before it', () => {
+    deepStrictEqual(
+      reviewersOf(
+        [
+          review('alan', 'CHANGES_REQUESTED', '2026-01-01'),
+          review('alan', 'DISMISSED', '2026-01-02'),
+          review('grace', 'DISMISSED', '2026-01-01'),
+        ],
+        'ada',
+        everyone
+      ),
+      { approved: [], requestedChanges: ['alan'] }
+    );
+  });
+
+  test('never counts the author or a bot', () => {
+    deepStrictEqual(
+      reviewersOf(
+        [
+          review('Ada', 'APPROVED', '2026-01-01'),
+          review('coderabbitai[bot]', 'APPROVED', '2026-01-01', true),
+          review('helper', 'APPROVED', '2026-01-01', true),
+        ],
+        'ada',
+        everyone
+      ),
+      { approved: [], requestedChanges: [] }
+    );
+  });
+
+  test('counts only someone entitled to land the change', () => {
+    deepStrictEqual(
+      reviewersOf(
+        [
+          review('grace', 'APPROVED', '2026-01-01'),
+          review('passerby', 'APPROVED', '2026-01-01'),
+          review('troll', 'CHANGES_REQUESTED', '2026-01-01'),
+        ],
+        'ada',
+        (login) => login === 'grace'
+      ),
+      { approved: ['grace'], requestedChanges: [] }
+    );
+  });
+});
+
+describe('reviewedByLine', () => {
+  test('uses the name and public address when there are both', () => {
+    deepStrictEqual(
+      reviewedByLine({
+        login: 'grace',
+        id: 1234,
+        name: 'Grace Hopper',
+        email: 'grace@example.com',
+      }),
+      'Reviewed-by: Grace Hopper <grace@example.com>'
+    );
+  });
+
+  test('falls back to the login and the no-reply address', () => {
+    deepStrictEqual(
+      reviewedByLine({ login: 'grace', id: 1234, name: null, email: null }),
+      'Reviewed-by: grace <1234+grace@users.noreply.github.com>'
+    );
+  });
+});
+
+describe('aiReviewVerdict', () => {
+  const run = (conclusion: string | null, title: string, startedAt = '1') => ({
+    name: 'CodeRabbit',
+    status: conclusion === null ? 'in_progress' : 'completed',
+    conclusion,
+    app: 'coderabbitai',
+    title,
+    startedAt,
+  });
+
+  test('asks nothing when no reviewer is configured', () => {
+    deepStrictEqual(aiReviewVerdict([], ''), '');
+  });
+
+  test('accepts a review of this commit', () => {
+    deepStrictEqual(
+      aiReviewVerdict([run('success', 'Finished')], 'coderabbitai'),
+      ''
+    );
+  });
+
+  test('refuses when the reviewer never reported on this commit', () => {
+    match(aiReviewVerdict([], 'coderabbitai'), /has not reviewed this commit/);
+  });
+
+  test('refuses a paused or rate-limited review, which GitHub calls skipped', () => {
+    match(
+      aiReviewVerdict([run('skipped', 'Review paused')], 'coderabbitai'),
+      /did not review this commit \(Review paused\)/
+    );
+  });
+
+  test('refuses while the review is still running', () => {
+    match(
+      aiReviewVerdict([run(null, 'Reviewing')], 'coderabbitai'),
+      /still reviewing/
+    );
+  });
+
+  test('reads only the newest run', () => {
+    deepStrictEqual(
+      aiReviewVerdict(
+        [run('skipped', 'Review paused', '1'), run('success', 'Finished', '2')],
+        'coderabbitai'
+      ),
+      ''
+    );
   });
 });
 
