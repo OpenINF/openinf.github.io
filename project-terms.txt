@@ -52,6 +52,7 @@ keygen
 Kosic
 lede
 middot
+mktemp
 nistp
 noarchive
 noindex
@@ -68,6 +69,7 @@ openinf
 openpgp
 Pinchart
 recompiles
+Rekor
 remarkrc
 renovaterc
 repoint
