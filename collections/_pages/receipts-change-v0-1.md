@@ -5,6 +5,9 @@ layout: deep-page
 description: The predicate of a signed record of how a commit landed.
 ---
 
+[Version 0.2][] replaces this version; it leaves replies out of `reviews`. This
+page describes receipts that name version 0.1.
+
 A change receipt is a signed record of how one commit landed on a branch: the
 pull request it came through, the checks that ran on it, the reviews it got, and
 the trailers its message declares. The checks and reviews are the ones GitHub
@@ -194,6 +197,7 @@ fields they do not know.
 
 <!-- BEGIN LINK DEFINITIONS -->
 
+[version 0.2]: https://open.inf.is/receipts/change/v0.2/
 [artifact attestations]:
   https://docs.github.com/en/actions/concepts/security/artifact-attestations
 [GitHub CLI]: https://cli.github.com/
