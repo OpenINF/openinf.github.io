@@ -52,18 +52,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The job that runs `pnpm install` is not the job that can write here.
-  # Lifecycle scripts are a dependency's own code, and a step that runs after
-  # them on the same runner inherits what they left behind: a `git` or `gh`
-  # earlier on the PATH, a hook under .git/hooks, a file in the workspace. A
-  # credential minted later in that job is one they can still read. A second
-  # job starts on a runner none of that touched.
-  check:
-    name: Check the portal can render the release's API reference
+  # Only this job and the last one see the app's private key, and neither
+  # installs anything. Lifecycle scripts are a dependency's own code, and
+  # whatever runs after them on the same runner inherits what they left
+  # behind: a `git` or `gh` earlier on the PATH, a hook under .git/hooks, a
+  # file in the workspace, an edited action waiting to run as a post step. A
+  # key handed to that runner, or a token minted from it, is one they can
+  # read, and a key mints a token for every repository the app is installed
+  # on. So the job that installs is given the artifact and nothing that could
+  # fetch it.
+  fetch:
+    name: Fetch the release's API reference
     runs-on: ubuntu-latest
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       # This token cannot write, and is not scoped to a repository it has no
-      # business in: anything the install can read it can send.
+      # business in.
       - name: Mint a token that can only read the SDK
         id: read-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -76,6 +81,53 @@ jobs:
           # with, which is more than downloading one artifact needs.
           permission-actions: read
 
+      - name: Download the release's API reference
+        env:
+          GH_TOKEN: ${{ steps.read-token.outputs.token }}
+          # Read from the environment rather than interpolated into the
+          # command: an input is written by whoever started the run, and one
+          # pasted into a shell is one that can run as code.
+          RUN_ID: ${{ inputs.run-id }}
+          SDK: ${{ github.repository_owner }}/sdk
+        run: |
+          gh run download "$RUN_ID" --repo "$SDK" --name sdk-api-docs \
+            --dir "$RUNNER_TEMP/sdk-api-docs"
+
+      # Uploading follows a symbolic link and stores what it points at, so a
+      # link would arrive in the jobs below as an ordinary file and get past
+      # the task that refuses one. Refused here instead, before it is read.
+      - name: Refuse symbolic links
+        run: |
+          if find "$RUNNER_TEMP/sdk-api-docs" -type l | grep -q .; then
+            find "$RUNNER_TEMP/sdk-api-docs" -type l \
+              -printf '::error::%P is a symbolic link, which an artifact never holds\n'
+            exit 1
+          fi
+
+      # Handed on by ID, and an artifact's ID belongs to that one upload: a
+      # later upload under the same name, from a job that did install, is
+      # another artifact the jobs below never ask for. The download checks
+      # the bytes against the digest recorded here.
+      - name: Hand it to the jobs below
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-api-docs
+          path: ${{ runner.temp }}/sdk-api-docs/
+          if-no-files-found: error
+          # Carried as the SDK's run published it, without leaving anything
+          # out.
+          include-hidden-files: true
+          # Kept as long as GitHub lets a failed job be re-run, which is 30
+          # days. Re-running only the jobs below does not re-run this one, so
+          # they need the artifact it handed on, not a new one.
+          retention-days: 30
+
+  check:
+    name: Check the portal can render the release's API reference
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
       - name: Check out project repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -89,16 +141,10 @@ jobs:
           node-version-file: 'package.json'
 
       - name: Download the release's API reference
-        env:
-          GH_TOKEN: ${{ steps.read-token.outputs.token }}
-          # Read from the environment rather than interpolated into the
-          # command: an input is written by whoever started the run, and one
-          # pasted into a shell is one that can run as code.
-          RUN_ID: ${{ inputs.run-id }}
-          SDK: ${{ github.repository_owner }}/sdk
-        run: |
-          gh run download "$RUN_ID" --repo "$SDK" --name sdk-api-docs \
-            --dir "$RUNNER_TEMP/sdk-api-docs"
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.fetch.outputs.artifact-id }}
+          path: ${{ runner.temp }}/sdk-api-docs
 
       # No install step: the task reads only what node ships with, so there is
       # nothing to resolve before it can refuse a bad artifact. What it
@@ -129,24 +175,9 @@ jobs:
 
   pull-request:
     name: Open a pull request for the release's API reference
-    needs: check
+    needs: [fetch, check]
     runs-on: ubuntu-latest
     steps:
-      # The artifact is fetched and unpacked again rather than handed over
-      # from the job above. Anything that job uploaded would have passed
-      # through the install first, and this way what the pull request carries
-      # is the SDK's bytes, placed by this repository's own task, and nothing
-      # the install had the chance to change.
-      - name: Mint a token that can only read the SDK
-        id: read-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: ${{ secrets.SDK_SYNC_APP_ID }}
-          private-key: ${{ secrets.SDK_SYNC_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: sdk
-          permission-actions: read
-
       - name: Check out project repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -158,14 +189,16 @@ jobs:
         with:
           node-version-file: 'package.json'
 
+      # From the job that fetched it, which installed nothing, and not from
+      # the job above: anything that one uploaded would have passed through
+      # the install first. What the pull request carries is the SDK's bytes,
+      # placed by this repository's own task, and the same bytes the job
+      # above checked.
       - name: Download the release's API reference
-        env:
-          GH_TOKEN: ${{ steps.read-token.outputs.token }}
-          RUN_ID: ${{ inputs.run-id }}
-          SDK: ${{ github.repository_owner }}/sdk
-        run: |
-          gh run download "$RUN_ID" --repo "$SDK" --name sdk-api-docs \
-            --dir "$RUNNER_TEMP/sdk-api-docs"
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.fetch.outputs.artifact-id }}
+          path: ${{ runner.temp }}/sdk-api-docs
 
       - name: Place it under vendor/sdk-api/
         id: unpack
