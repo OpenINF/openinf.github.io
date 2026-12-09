@@ -32,6 +32,7 @@ import {
   gitTrailers,
   type PullRequestFact,
   parseCommitObject,
+  type ReviewCommentFact,
   type ReviewFact,
 } from '@openinf/portal/build/receipt';
 
@@ -169,6 +170,7 @@ try {
   let checks: CheckFact[] = [];
   let statuses: CommitStatus[] = [];
   let reviews: ReviewFact[] = [];
+  let reviewComments: ReviewCommentFact[] = [];
 
   if (pull !== null) {
     const head = pull.headSha;
@@ -203,7 +205,11 @@ try {
     // A pending review is a draft nobody else can see yet.
     reviews = list<ReviewFact>(
       `repos/${repository}/pulls/${pull.number}/reviews`,
-      '.[] | select(.state != "PENDING") | {login: (.user.login // "ghost"), state, commitId: (.commit_id // ""), submittedAt: (.submitted_at // "")}'
+      '.[] | select(.state != "PENDING") | {id, login: (.user.login // "ghost"), state, commitId: (.commit_id // ""), submittedAt: (.submitted_at // ""), hasBody: ((.body // "") | test("\\\\S"))}'
+    );
+    reviewComments = list<ReviewCommentFact>(
+      `repos/${repository}/pulls/${pull.number}/comments`,
+      '.[] | {review: .pull_request_review_id, reply: (.in_reply_to_id != null)}'
     );
   }
 
@@ -215,6 +221,7 @@ try {
     checks,
     statuses,
     reviews,
+    reviewComments,
     trailers,
     aiReviewCheck:
       aiReviewApp === '' || aiReviewName === ''

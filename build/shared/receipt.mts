@@ -29,7 +29,7 @@ import {
  * to what the record means is a new version here, never an edit in place.
  */
 export const RECEIPT_PREDICATE_TYPE =
-  'https://open.inf.is/receipts/change/v0.1';
+  'https://open.inf.is/receipts/change/v0.2';
 
 /** A commit object, read from what `git cat-file commit` prints. */
 export type CommitObject = {
@@ -125,10 +125,38 @@ export type Trailer = { token: string; value: string };
 
 /** One review on the pull request, as GitHub reported it. */
 export type ReviewFact = {
+  id: number;
   login: string;
   state: string;
   commitId: string;
   submittedAt: string;
+  /** Whether the review says anything in its own text. */
+  hasBody: boolean;
+};
+
+/** One inline comment on the pull request, by the review it came in. */
+export type ReviewCommentFact = {
+  review: number;
+  /** Whether it answers an earlier comment rather than starting a thread. */
+  reply: boolean;
+};
+
+/**
+ * Says whether a review is only replies. GitHub files each answer in an
+ * inline thread as a review of its own, a commented one with no text, so a
+ * long conversation would read as dozens of reviews nobody gave.
+ * @param {ReviewFact} review The review.
+ * @param {ReviewCommentFact[]} comments Every inline comment on the pull request.
+ * @returns {boolean} True when the review has no text of its own and every
+ *   inline comment in it, of which there is at least one, is a reply.
+ */
+export const isReplyOnly = (
+  review: ReviewFact,
+  comments: ReviewCommentFact[]
+) => {
+  if (review.state !== 'COMMENTED' || review.hasBody) return false;
+  const own = comments.filter((comment) => comment.review === review.id);
+  return own.length > 0 && own.every((comment) => comment.reply);
 };
 
 /** A check run on the commit that was reviewed. */
@@ -167,6 +195,7 @@ export type ReceiptInputs = {
   checks: CheckFact[];
   statuses: CommitStatus[];
   reviews: ReviewFact[];
+  reviewComments: ReviewCommentFact[];
   /**
    * The trailers as `git interpret-trailers --parse` reads them, one line
    * each. Asked of git itself, because what a receipt says the commit
@@ -308,9 +337,9 @@ export function changeReceipt(inputs: ReceiptInputs) {
       : (checks.find(
           (check) => check.app === wanted.app && check.name === wanted.name
         ) ?? null);
-  const reviews = [...inputs.reviews].sort((one, other) =>
-    one.submittedAt.localeCompare(other.submittedAt)
-  );
+  const reviews = inputs.reviews
+    .filter((review) => !isReplyOnly(review, inputs.reviewComments))
+    .sort((one, other) => one.submittedAt.localeCompare(other.submittedAt));
 
   return {
     repository: inputs.repository,

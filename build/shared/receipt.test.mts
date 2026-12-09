@@ -15,6 +15,7 @@ import {
   type PullRequestFact,
   parseCommitObject,
   type ReceiptInputs,
+  type ReviewFact,
 } from '@openinf/portal/build/receipt';
 
 const HEAD = 'b'.repeat(40);
@@ -63,6 +64,16 @@ const check = (overrides: Partial<CheckFact>): CheckFact => ({
   ...overrides,
 });
 
+const review = (overrides: Partial<ReviewFact>): ReviewFact => ({
+  id: 1,
+  login: 'bea',
+  state: 'COMMENTED',
+  commitId: 'c'.repeat(40),
+  submittedAt: '2026-01-01T00:02:00Z',
+  hasBody: false,
+  ...overrides,
+});
+
 const inputs = (overrides: Partial<ReceiptInputs> = {}): ReceiptInputs => ({
   repository: 'o/r',
   sha: 'a'.repeat(40),
@@ -74,6 +85,7 @@ const inputs = (overrides: Partial<ReceiptInputs> = {}): ReceiptInputs => ({
   ],
   statuses: [{ context: 'DeepSource: Shell', state: 'success' }],
   reviews: [],
+  reviewComments: [],
   trailers: [
     'Signed-off-by: Ada Lovelace <ada@example.org>',
     'Assisted-by: Some-Agent:some-model',
@@ -344,18 +356,13 @@ describe('changeReceipt', () => {
     const receipt = changeReceipt(
       inputs({
         reviews: [
-          {
-            login: 'bea',
+          review({
+            id: 1,
             state: 'APPROVED',
             commitId: HEAD,
             submittedAt: '2026-01-01T00:05:00Z',
-          },
-          {
-            login: 'bea',
-            state: 'COMMENTED',
-            commitId: 'c'.repeat(40),
-            submittedAt: '2026-01-01T00:02:00Z',
-          },
+          }),
+          review({ id: 2, submittedAt: '2026-01-01T00:02:00Z' }),
         ],
       })
     );
@@ -366,6 +373,42 @@ describe('changeReceipt', () => {
         ['COMMENTED', false],
         ['APPROVED', true],
       ]
+    );
+  });
+
+  test('leaves out reviews that are only replies', () => {
+    const receipt = changeReceipt(
+      inputs({
+        reviews: [
+          review({ id: 1, submittedAt: '2026-01-01T00:01:00Z' }),
+          review({ id: 2, submittedAt: '2026-01-01T00:02:00Z' }),
+          review({ id: 3, submittedAt: '2026-01-01T00:03:00Z', hasBody: true }),
+          review({ id: 4, submittedAt: '2026-01-01T00:04:00Z' }),
+          review({ id: 5, submittedAt: '2026-01-01T00:05:00Z' }),
+          review({
+            id: 6,
+            state: 'APPROVED',
+            submittedAt: '2026-01-01T00:06:00Z',
+          }),
+        ],
+        reviewComments: [
+          // 1 starts a thread; 2 only answers it.
+          { review: 1, reply: false },
+          { review: 2, reply: true },
+          // 3 answers, but says something of its own.
+          { review: 3, reply: true },
+          // 4 answers one thread and starts another.
+          { review: 4, reply: true },
+          { review: 4, reply: false },
+          // 5 has no inline comments at all; 6 approves with a reply.
+          { review: 6, reply: true },
+        ],
+      })
+    );
+
+    deepStrictEqual(
+      receipt.reviews.map((kept) => kept.submittedAt.slice(15, 16)),
+      ['1', '3', '4', '5', '6']
     );
   });
 

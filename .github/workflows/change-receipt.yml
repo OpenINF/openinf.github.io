@@ -8,7 +8,7 @@
 #
 #   git cat-file commit <sha> > commit
 #   gh attestation verify commit --repo OpenINF/openinf.github.io \
-#     --predicate-type https://open.inf.is/receipts/change/v0.1 \
+#     --predicate-type https://open.inf.is/receipts/change/v0.2 \
 #     --signer-workflow OpenINF/openinf.github.io/.github/workflows/change-receipt.yml \
 #     --source-ref refs/heads/live
 #
@@ -103,7 +103,7 @@ jobs:
         with:
           subject-name: ${{ steps.receipt.outputs.subject-name }}
           subject-digest: ${{ steps.receipt.outputs.subject-digest }}
-          predicate-type: https://open.inf.is/receipts/change/v0.1
+          predicate-type: https://open.inf.is/receipts/change/v0.2
           predicate-path: ${{ runner.temp }}/receipt/predicate.json
 
       - name: Keep the receipt with the run
