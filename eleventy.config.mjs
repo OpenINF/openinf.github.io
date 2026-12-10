@@ -79,6 +79,17 @@ export default async function (eleventyConfig) {
     md.set({ highlight });
     md.use(markdownItAnchor, { slugify: headingSlug });
     md.use(markdownItFootnote);
+    // The plugin wraps the notes in a <section> with no heading, which leaves
+    // an unnamed section in the outline. GitHub answers the same thing with a
+    // heading only a screen reader announces, and so does this.
+    const footnotesOpenHtml = '<section class="footnotes">\n';
+    const footnotesHeadingHtml = '<h2 class="visually-hidden">Footnotes</h2>\n';
+    const openFootnotes = md.renderer.rules.footnote_block_open;
+    md.renderer.rules.footnote_block_open = (...args) =>
+      /* safe */ openFootnotes(...args).replace(
+        footnotesOpenHtml,
+        footnotesOpenHtml + footnotesHeadingHtml
+      );
     // `> [!NOTE]` and the rest become a titled callout rather than a
     // blockquote opening on the literal marker. The icons it ships with come
     // through as well; _docs-page.scss draws them in the title's own color.
