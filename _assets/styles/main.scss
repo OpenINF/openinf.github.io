@@ -2,21 +2,21 @@
 @use 'sass:map';
 
 // Functions first.
-@import '../../node_modules/bootstrap/scss/functions';
+@import 'bootstrap/scss/functions';
 
 // Bootstrap variable overrides & custom theme variables.
 @import 'sublime-theme';
 
 // Bootstrap configuration.
-@import '../../node_modules/bootstrap/scss/variables';
-@import '../../node_modules/bootstrap/scss/variables-dark';
-@import '../../node_modules/bootstrap/scss/maps';
-@import '../../node_modules/bootstrap/scss/mixins';
-@import '../../node_modules/bootstrap/scss/root';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/root';
 
 // Layout & bespoke theme components.
-@import '../../node_modules/bootstrap/scss/nav';
-@import '../../node_modules/bootstrap/scss/navbar';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
 @import 'about';
 @import 'code';
 @import 'shell';
@@ -31,10 +31,10 @@
 @import 'sdk-api';
 
 // Optional Bootstrap components (core styles).
-@import '../../node_modules/bootstrap/scss/utilities';
-@import '../../node_modules/bootstrap/scss/reboot';
-@import '../../node_modules/bootstrap/scss/containers';
-@import '../../node_modules/bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/helpers';
 
 // The API below generates a class for every value of every utility it is
 // handed, which came to two thirds of the stylesheet. Handing it only the
@@ -55,7 +55,7 @@ $utilities: (
   'width': map.get($utilities, 'width'),
 );
 
-@import '../../node_modules/bootstrap/scss/utilities/api';
+@import 'bootstrap/scss/utilities/api';
 
 // Miscellaneous custom styles.
 @import 'custom';

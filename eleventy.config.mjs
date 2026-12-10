@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { extname, join, parse as pathParse } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { EleventyI18nPlugin } from '@11ty/eleventy';
 import { PATHS } from '@openinf/portal/build/constants';
 import { headingSlug } from '@openinf/portal/build/heading-slug';
@@ -198,7 +199,27 @@ export default async function (eleventyConfig) {
       if (parsed.name.startsWith('_')) return undefined;
 
       const result = compileString(inputContent, {
-        loadPaths: [parsed.dir || '.', this.config.dir.includes],
+        // Bootstrap is reached through node_modules rather than by a path
+        // relative to the stylesheet, which is what makes Sass treat it as a
+        // dependency, and quietDeps then keeps the deprecations inside it out
+        // of the build output. Those in our own stylesheets still show, but
+        // only because the url lets our partials resolve beside the
+        // stylesheet; without it they too would come through a load path and
+        // count as dependencies.
+        url: pathToFileURL(inputPath),
+        loadPaths: [
+          parsed.dir || '.',
+          this.config.dir.includes,
+          'node_modules',
+        ],
+        quietDeps: true,
+        // Bootstrap 5 can only be loaded with @import, because its partials
+        // share variables through the global scope, and the partials here
+        // build on those variables, so they are imported the same way. Every
+        // stylesheet that does so is told @import is going away; nothing can
+        // move until Bootstrap ships Sass modules, so the notice is silenced
+        // here rather than repeated on every build.
+        silenceDeprecations: ['import'],
       });
 
       // Without this, editing a partial rebuilds nothing.
