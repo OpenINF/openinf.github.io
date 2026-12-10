@@ -33,6 +33,12 @@ const healthFiles = [
   'VISION.md',
 ];
 
+const alignClasses = {
+  left: 'text-start',
+  center: 'text-center',
+  right: 'text-end',
+};
+
 // -----------------------------------------------------------------------------
 // Helpers
 // -----------------------------------------------------------------------------
@@ -90,6 +96,14 @@ const siteifyFile = (
     });
     title = tokens.join(' ');
   }
+  // GitHub strips style and class from the markdown it renders, which leaves
+  // the obsolete `align` attribute as the only way a health file can center
+  // a line there. On the site the same thing is a utility class.
+  healthFileContents = healthFileContents.replace(
+    /<(\w+) align="(left|center|right)">/g,
+    (_tag, name: string, side: string) =>
+      `<${name} class="${alignClasses[side as keyof typeof alignClasses]}">`
+  );
   const slug = nodePath.basename(file, '.md').toLowerCase().replace(/_/g, '-');
   // The trailing slash matters: without it Eleventy writes an extensionless
   // file rather than `<permalink>/index.html`, which it treats as fatal.
