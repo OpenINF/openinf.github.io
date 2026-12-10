@@ -158,9 +158,13 @@ export async function glob(patterns: string | string[]) {
     }
   }
 
-  const entries = await Array.fromAsync(
-    nodeGlob(include, { exclude, withFileTypes: true })
-  );
+  const entries = [];
+  for await (const entry of nodeGlob(include, {
+    exclude,
+    withFileTypes: true,
+  })) {
+    entries.push(entry);
+  }
 
   // Callers join these into shell commands like `prettier --write <paths>`,
   // where a directory argument would make the tool recurse and quietly undo

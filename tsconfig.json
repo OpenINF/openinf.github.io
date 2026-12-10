@@ -2,11 +2,6 @@
   "extends": "@tsconfig/node-lts/tsconfig.json",
   "compilerOptions": {
     "erasableSyntaxOnly": true,
-    // Node has had `Array.fromAsync` since 22, but TypeScript keeps its types
-    // under `ESNext.Array`, which the preset stopped listing at 26. Naming a
-    // `lib` replaces the preset's list rather than adding to it, so this
-    // repeats the rest of what the preset names for the Node line it targets.
-    "lib": ["es2025", "ESNext.Array", "ESNext.Collection", "ESNext.Temporal"],
     "typeRoots": ["${configDir}/node_modules/@types"]
   },
   // Without this the project takes in the built site and the vendored scripts
