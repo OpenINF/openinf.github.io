@@ -40,8 +40,10 @@ jobs:
         run: |
           # No corepack: node is unbundling it, and pnpm reads
           # `packageManager` and fetches that version itself. Installing the
-          # named one rather than the newest saves fetching pnpm twice.
-          npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace('pnpm@','').split('+')[0]")"
+          # named one rather than the newest saves fetching pnpm twice. Its
+          # install script swaps the bins for pnpm's native binary, and npm
+          # wants that script allowed by name.
+          npm install --global --allow-scripts=pnpm "pnpm@$(node -p "require('./package.json').packageManager.replace('pnpm@','').split('+')[0]")"
           pnpm --version
           pnpm install
           echo "$(pwd)/node_modules/.bin" >> $GITHUB_PATH
