@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "jsPlugins": ["./build/shared/oxlint-plugin-xss.mjs"],
+  "ignorePatterns": ["**/vendor/**"],
+  "rules": {
+    "xss/no-location-href-assign": "error",
+    "xss/no-mixed-html": [
+      "error",
+      {
+        "functions": {
+          ".join": { "passthrough": { "obj": true, "args": true } },
+          ".toString": { "passthrough": { "obj": true } },
+          ".substr": { "passthrough": { "obj": true } },
+          ".substring": { "passthrough": { "obj": true } },
+          "sanitizeHtml": { "htmlInput": true, "htmlOutput": true },
+          "parser.write": { "htmlInput": true, "safe": true },
+          "console.error": { "htmlInput": true, "safe": true },
+          "console.log": { "htmlInput": true, "safe": true },
+          "console.warn": { "htmlInput": true, "safe": true },
+          "fatal": { "htmlInput": true, "safe": true }
+        }
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.*", "**/test/**"],
+      "rules": {
+        "xss/no-mixed-html": "off"
+      }
+    }
+  ]
+}
