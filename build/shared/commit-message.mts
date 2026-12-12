@@ -109,7 +109,14 @@ const countGraphemes = (text: string) => [...SEGMENTER.segment(text)].length;
  * rather than taken from a list of known tokens, so that a line *meant* as a
  * trailer is recognized as one and can be reported as misspelt.
  */
-const TRAILER_LINE = /^(?<token>[A-Za-z][\w-]*):[ \t]*(?<value>.*)$/;
+// The value starts on its first non-blank character, or is empty, so the
+// blanks before it can be matched only one way. Written as `[ \t]*(.*)`, a
+// run of blanks ending on a character `.` stops at, such as U+2028, is
+// retried at every split between the two, in quadratic time. The first
+// character excludes those same line terminators, so such a line still
+// fails, as it did before.
+const TRAILER_LINE =
+  /^(?<token>[A-Za-z][\w-]*):[ \t]*(?<value>(?:[^ \t\r\n\u2028\u2029].*)?)$/;
 
 /**
  * `Assisted-by` names a tool, not a person, and so takes neither a name nor an

@@ -492,6 +492,17 @@ describe('validateCommitMessage: the trailers', () => {
       []
     );
   });
+
+  test('reads no trailer from a line a line terminator breaks', () => {
+    // `.` stops at U+2028, so this line was never a trailer, and it has to
+    // stay that way: read as one, its value would be checked and rejected.
+    deepStrictEqual(
+      validateCommitMessage(
+        '🏗️🔧：fix it\n\nA body.\n\nAssisted-by: \u2028agent:model'
+      ),
+      []
+    );
+  });
 });
 
 describe('validateCommitMessage: against what landed', () => {
@@ -795,6 +806,28 @@ describe('a message written to be slow', () => {
     ok(
       factor < blankLineCeiling,
       `reading cost ${factor.toFixed(1)}x looking at every line, ceiling ${blankLineCeiling}x`
+    );
+  });
+
+  test('reads blanks after a trailer token without backtracking', () => {
+    // A run of blanks after the colon that ends on a character `.` does not
+    // match, here U+2028, fails the line. A pattern that lets the blanks be
+    // split two ways between the separator and the value tries every split
+    // on the way. Judged against the same line ending on a character that
+    // matches, which reads at once whatever the pattern.
+    const failing = `🏗️🔧：fix it\n\nA body.\n\nRefs:${' '.repeat(size)}\u2028`;
+    const matching = `🏗️🔧：fix it\n\nA body.\n\nRefs:${' '.repeat(size)}x`;
+    const factor = ratioOf(
+      () => validateCommitMessage(failing),
+      () => validateCommitMessage(matching)
+    );
+
+    // Quadratic, this is thousands; linear, both lines are read alike.
+    const patternCeiling = 10;
+
+    ok(
+      factor < patternCeiling,
+      `failing line cost ${factor.toFixed(1)}x a matching one, ceiling ${patternCeiling}x`
     );
   });
 
