@@ -209,7 +209,23 @@ export default async function (eleventyConfig) {
       if (parsed.name.startsWith('_')) return undefined;
 
       const result = compileString(inputContent, {
-        loadPaths: [parsed.dir || '.', this.config.dir.includes],
+        // Bootstrap is reached through node_modules rather than by a path
+        // relative to the stylesheet, which is what makes Sass treat it as a
+        // dependency, and quietDeps then keeps the deprecations inside it out
+        // of the build output. Those in our own stylesheets still show.
+        loadPaths: [
+          parsed.dir || '.',
+          this.config.dir.includes,
+          'node_modules',
+        ],
+        quietDeps: true,
+        // Bootstrap 5 can only be loaded with @import, because its partials
+        // share variables through the global scope, and the partials here
+        // build on those variables, so they are imported the same way. Every
+        // stylesheet that does so is told @import is going away; nothing can
+        // move until Bootstrap ships Sass modules, so the notice is silenced
+        // here rather than repeated on every build.
+        silenceDeprecations: ['import'],
       });
 
       // Without this, editing a partial rebuilds nothing.
