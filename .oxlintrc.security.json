@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "jsPlugins": [
+    "eslint-plugin-no-unsanitized",
+    "eslint-plugin-regexp",
+    "eslint-plugin-security"
+  ],
+  "ignorePatterns": ["**/vendor/**"],
+  "rules": {
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "no-script-url": "error",
+    "no-unsanitized/method": "error",
+    "no-unsanitized/property": "error",
+    "regexp/no-super-linear-backtracking": "error",
+    "regexp/no-super-linear-move": "error",
+    "security/detect-bidi-characters": "error",
+    "security/detect-invisible-characters": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.*", "**/test/**"],
+      "rules": {
+        "no-new-func": "off",
+        "no-script-url": "off"
+      }
+    }
+  ]
+}

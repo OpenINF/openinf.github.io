@@ -30,6 +30,7 @@ scripts:
     # here. The SDK API drift workflow runs it weekly.
     sdkApiDrift: node build/tasks/check-sdk-api-drift.mts
     runtimes: node build/tasks/verify/verify-runtimes.mts
+    security: node build/tasks/verify/verify-security.mts
     svg: node build/tasks/verify/verify-svg.mts
     toml: node build/tasks/verify/verify-toml.mts
     ts: node build/tasks/verify/verify-ts.mts

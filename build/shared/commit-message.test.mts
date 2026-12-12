@@ -540,7 +540,7 @@ describe('readTrailers', () => {
     // rules keep the older reading, since a history is read by every git
     // version and not only the newest, so a newer git is not asked about it.
     const [major = 0, minor = 0] = (
-      /(\d+)\.(\d+)/.exec(
+      /^git version (\d+)\.(\d+)/.exec(
         execFileSync('git', ['--version'], { encoding: 'utf8' })
       ) ?? []
     )
