@@ -1,6 +1,7 @@
 scripts:
   compile:
     buildPortal: node build/tasks/compile/build-portal.mts
+    importChangeReceipts: node build/tasks/compile/import-change-receipts.mts
     importSdkApiDocs: node build/tasks/compile/import-sdk-api-docs.mts
     siteifyHealthFiles: node build/tasks/compile/siteify-health-files.mts
   verify:

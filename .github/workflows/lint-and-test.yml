@@ -10,11 +10,13 @@ on:
     branches:
       - live
 
-# Stated, not inherited: paths-filter needs `pull-requests: read`, and naming
-# any permission drops the rest to none.
+# Stated, not inherited: paths-filter needs `pull-requests: read`, the build
+# reads change receipts with `attestations: read`, and naming any permission
+# drops the rest to none.
 permissions:
   contents: read
   pull-requests: read
+  attestations: read
 
 jobs:
   lint_and_test:
@@ -45,6 +47,11 @@ jobs:
           pnpm install
           echo "$(pwd)/node_modules/.bin" >> $GITHUB_PATH
       - name: Build
+        env:
+          # For reading change receipts. Without it the build asks GitHub
+          # with no token, which a runner's shared address soon runs out of;
+          # it then builds without receipts rather than failing.
+          GH_TOKEN: ${{ github.token }}
         run: nps build
 
       # Checks to see if any files in the PR match one of the listed file types.

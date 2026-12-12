@@ -5,19 +5,72 @@ on:
   push:
     branches:
       - live
+  # A commit's receipt is signed after it lands, by a run that starts with
+  # this one, so the site is built again once that run has signed.
+  workflow_run:
+    workflows:
+      - Change receipt
+    types:
+      - completed
+    branches:
+      - live
+  # The SDK and org defaults repositories sign their own receipts, and
+  # cannot start a build here without a way to write to this repository.
+  # The site picks theirs up on a schedule instead.
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  receipts:
+    name: Fetch change receipts
+    # A receipt run that failed signed nothing new.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    # Only what reading receipts takes. The token is handed to installed
+    # code here, so this job holds nothing that could publish the site.
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - name: Check out project repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: 'package.json'
+      - name: Install
+        run: |
+          npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace('pnpm@','').split('+')[0]")"
+          pnpm install
+          echo "$(pwd)/node_modules/.bin" >> $GITHUB_PATH
+      - name: Fetch and check the receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGE_RECEIPTS_REQUIRED: 'true'
+        run: nps compile.importChangeReceipts
+      - name: Hand them to the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: change-receipts
+          path: node_modules/.cache/change-receipts/receipts.json
+          if-no-files-found: error
+          retention-days: 1
+
   deploy:
+    needs: receipts
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -45,7 +98,14 @@ jobs:
           pnpm --version
           pnpm install
           echo "$(pwd)/node_modules/.bin" >> $GITHUB_PATH
+      - name: Take the receipts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: change-receipts
+          path: node_modules/.cache/change-receipts
       - name: Build
+        env:
+          CHANGE_RECEIPTS_PREFETCHED: 'true'
         run: nps build
       - name: Setup Pages
         id: pages
