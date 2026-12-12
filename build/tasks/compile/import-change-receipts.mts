@@ -221,8 +221,11 @@ async function attestationsFor(source: ReceiptSource, digest: string) {
     found.push(...(body.attestations ?? []));
     first = false;
     next =
-      /<([^>]+)>;\s*rel="next"/.exec(response.headers.get('link') ?? '')?.[1] ??
-      null;
+      // A target cannot hold `<`. Stopping at one keeps a long run of them
+      // from being scanned again from each, in quadratic time.
+      /<([^<>]+)>;\s*rel="next"/.exec(
+        response.headers.get('link') ?? ''
+      )?.[1] ?? null;
   }
 
   return found;

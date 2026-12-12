@@ -157,7 +157,10 @@ const siteifyFile = (
       if (!textAlignElements.has(name.toLowerCase())) return match;
       const parts = [
         ...attributes.matchAll(
-          /\s+([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g
+          // Starts only where a run of blanks starts. Tried from inside the
+          // run as well, `\s+` scans the rest of it again each time, so a long
+          // run that no attribute follows takes quadratic time.
+          /(?<!\s)\s+([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g
         ),
       ].map(([raw, key, ...values]) => ({
         raw,
