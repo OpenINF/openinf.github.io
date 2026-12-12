@@ -18,7 +18,9 @@ https://open.inf.is/receipts/change/v0.2
 
 Receipts are signed with [Sigstore][] keyless signing by a GitHub Actions
 workflow and logged to the public [Rekor][] transparency log. GitHub stores them
-as [artifact attestations][].
+as [artifact attestations][]. The [change receipts][] pages show each receipt's
+fields once its signature has been checked, for every OpenINF repository that
+signs them.
 
 ## Subject
 
@@ -205,6 +207,7 @@ replies.
 <!-- BEGIN LINK DEFINITIONS -->
 
 [version 0.1]: https://open.inf.is/receipts/change/v0.1/
+[change receipts]: https://open.inf.is/receipts/
 [artifact attestations]:
   https://docs.github.com/en/actions/concepts/security/artifact-attestations
 [GitHub CLI]: https://cli.github.com/

@@ -1,0 +1,18 @@
+---
+layout: deep-page
+pagination:
+  data: changeReceipts.commits
+  size: 1
+  alias: receipt
+  addAllPagesToCollections: true
+permalink: '{{ receipt.url }}'
+eleventyComputed:
+  title: '{{ receipt.title }}'
+  description: 'The signed record of how a {{ receipt.source.name }} commit landed.'
+editable: false
+---
+{%- comment -%}
+  The body is built and escaped in build/shared/receipt-pages.mts, where its
+  tests are: nearly every value on it was typed by somebody.
+{%- endcomment -%}
+{{ receipt.body }}

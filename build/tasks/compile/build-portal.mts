@@ -15,7 +15,11 @@ process.env.ELEVENTY_ENV = 'production';
 
 // Eleventy compiles the stylesheet and copies the other assets itself, so
 // there is nothing left to run ahead of it.
-const scripts = ['nps compile.importSdkApiDocs', 'eleventy'];
+const scripts = [
+  'nps compile.importSdkApiDocs',
+  'nps compile.importChangeReceipts',
+  'eleventy',
+];
 
 // Only siteify health files in _this_ task if they're missing.
 if (!existsSync('collections/_docs/support.md')) {

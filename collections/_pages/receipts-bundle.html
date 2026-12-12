@@ -1,0 +1,10 @@
+---
+layout: false
+pagination:
+  data: changeReceipts.bundles
+  size: 1
+  alias: bundle
+permalink: '{{ bundle.url }}'
+eleventyExcludeFromCollections: true
+---
+{{ bundle.json }}

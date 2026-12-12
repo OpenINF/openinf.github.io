@@ -20,6 +20,7 @@ distros
 Dockerfiles
 dorny
 dotdir
+dsse
 EACCES
 ecrc
 Eich's
@@ -33,6 +34,7 @@ extensionless
 extensionpack
 forloop
 frontmatter
+Fulcio
 fullwidth
 goatcounter
 gpgsig
@@ -62,6 +64,7 @@ noreferrer
 nvmrc
 objc
 Octoverse
+oids
 onclick
 onclosetag
 onopentag
@@ -95,6 +98,7 @@ stylesheet
 Sysnative
 tabindex
 tamasfe
+tlog
 trixie
 unconfigured
 unentitled

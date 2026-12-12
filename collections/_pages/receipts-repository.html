@@ -1,0 +1,14 @@
+---
+layout: deep-page
+pagination:
+  data: changeReceipts.repositories
+  size: 1
+  alias: repository
+  addAllPagesToCollections: true
+permalink: '{{ repository.url }}'
+eleventyComputed:
+  title: '{{ repository.title }}'
+  description: 'Signed records of how each {{ repository.name }} commit landed.'
+editable: false
+---
+{{ repository.body }}

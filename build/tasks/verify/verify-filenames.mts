@@ -32,6 +32,8 @@ const EXEMPT = new Set([
   // And this one, which the import task writes, is where the SDK layout and
   // the SDK landing page read `sdkApi` from.
   '_data/sdkApi.json',
+  // The receipt pages read `changeReceipts` the same way.
+  '_data/changeReceipts.mjs',
 ]);
 
 const files = await glob([
