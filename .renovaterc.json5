@@ -99,5 +99,14 @@
       matchUpdateTypes: ["lockFileMaintenance"],
       minimumReleaseAge: null,
     },
+    // A major version is where a package says it has broken something, and
+    // the checks only catch the breaks they happen to exercise. Those wait for
+    // a person to read the release notes and merge. A security fix still
+    // lands on its own, since `vulnerabilityAlerts` outranks these rules.
+    {
+      description: "Leave major updates for a person to merge",
+      matchUpdateTypes: ["major"],
+      automerge: false,
+    },
   ],
 }
