@@ -33,6 +33,52 @@ const healthFiles = [
   'VISION.md',
 ];
 
+const alignClasses = {
+  left: 'text-start',
+  center: 'text-center',
+  right: 'text-end',
+};
+
+// Only on these elements does `align` mean text alignment. On an image or a
+// table it floats or centers the box instead, which the site has no utility
+// class for, so those tags keep the attribute.
+const textAlignElements = new Set([
+  'div',
+  'p',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'tr',
+  'td',
+  'th',
+  'thead',
+  'tbody',
+  'tfoot',
+]);
+
+// Code in the markdown is shown as written, so the rewrite steps over fenced
+// blocks, indented blocks and code spans. They come first in the pattern, so
+// a tag inside one is consumed as part of the code and never matched alone.
+const codeOrTag = new RegExp(
+  [
+    // A fenced block, closed by a fence of the same character and at least
+    // the same length, or running to the end of the file.
+    String.raw`^ {0,3}(\`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1(?:(?<=\`)\`*|(?<=~)~*)[ \t]*$|(?![\s\S]))`,
+    // An indented block, which needs a blank line before it unless it opens
+    // the document.
+    String.raw`(?:(?<![\s\S])|(?:^|\n)[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$)|[ \t]*\n(?= {4}|\t))+`,
+    // A code span, opened by a whole run of backticks and closed by a run of
+    // the same length.
+    String.raw`(?<!\`)(\`+)(?!\`)[\s\S]*?[^\`]\2(?!\`)`,
+    // An opening tag and its attributes.
+    String.raw`<([a-z][\w-]*)((?:\s+[^\s"'=<>/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>\`]+))?)*)(\s*\/?)>`,
+  ].join('|'),
+  'gim'
+);
+
 // -----------------------------------------------------------------------------
 // Helpers
 // -----------------------------------------------------------------------------
@@ -90,6 +136,56 @@ const siteifyFile = (
     });
     title = tokens.join(' ');
   }
+  // GitHub strips style and class from the markdown it renders, which leaves
+  // the obsolete `align` attribute as the only way a health file can center
+  // a line there. On the site the same thing is a utility class.
+  // The tag's attributes are split out one by one, so text inside another
+  // attribute's quoted value is never mistaken for `align`. Other
+  // attributes stay as written, and a class the tag already has gains the
+  // utility class rather than being replaced.
+  healthFileContents = healthFileContents.replace(
+    codeOrTag,
+    (
+      match: string,
+      _fence: string | undefined,
+      _ticks: string | undefined,
+      name: string | undefined,
+      attributes: string | undefined,
+      end: string | undefined
+    ) => {
+      if (name === undefined || attributes === undefined) return match;
+      if (!textAlignElements.has(name.toLowerCase())) return match;
+      const parts = [
+        ...attributes.matchAll(
+          /\s+([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g
+        ),
+      ].map(([raw, key, ...values]) => ({
+        raw,
+        key: key.toLowerCase(),
+        value: values.find((value) => value !== undefined) ?? '',
+      }));
+      const align = parts.find((part) => part.key === 'align');
+      const alignValue = align?.value.toLowerCase() ?? '';
+      const alignClass = Object.hasOwn(alignClasses, alignValue)
+        ? alignClasses[alignValue as keyof typeof alignClasses]
+        : undefined;
+      if (!alignClass) return match;
+      const kept = parts.filter((part) => part !== align);
+      const classPart = kept.find((part) => part.key === 'class');
+      if (classPart) {
+        const merged = `${classPart.value} ${alignClass}`.trim();
+        const quote = merged.includes('"') ? "'" : '"';
+        classPart.raw = ` class=${quote}${merged}${quote}`;
+      } else {
+        kept.unshift({
+          raw: ` class="${alignClass}"`,
+          key: 'class',
+          value: '',
+        });
+      }
+      return `<${name}${kept.map((part) => part.raw).join('')}${end}>`;
+    }
+  );
   const slug = nodePath.basename(file, '.md').toLowerCase().replace(/_/g, '-');
   // The trailing slash matters: without it Eleventy writes an extensionless
   // file rather than `<permalink>/index.html`, which it treats as fatal.
