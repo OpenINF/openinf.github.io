@@ -87,7 +87,7 @@ export function stripTypeDocChrome(markdown: string) {
   content = content.replace(/^\[OpenINF\]\([^\n)]*\)(?:\s*\/[^\n]*)?\n\n/, '');
 
   const heading = content.match(/^# ([^\n]+)\n+/);
-  const htmlHeading = content.match(/^<h1(?:\s[^>]*)?>([^<]+)<\/h1>\n+/);
+  const headingTag = content.match(/^<h1(?:\s[^>]*)?>([^<]+)<\/h1>\n+/);
 
   if (heading !== null) {
     return {
@@ -98,10 +98,10 @@ export function stripTypeDocChrome(markdown: string) {
     };
   }
 
-  if (htmlHeading !== null) {
+  if (headingTag !== null) {
     return {
-      title: htmlHeading[1],
-      content: content.slice(htmlHeading[0].length),
+      title: headingTag[1],
+      content: content.slice(headingTag[0].length),
     };
   }
 
