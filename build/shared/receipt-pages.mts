@@ -79,16 +79,16 @@ export const RECEIPT_SOURCES: readonly ReceiptSource[] = [
     slug: 'sdk',
     name: 'SDK',
     branch: 'main',
-    firstReceipt: null,
-    signingSince: null,
+    firstReceipt: '69654f1d39cb90556d55e0eb7668b20fc8ffe883',
+    signingSince: '69654f1d39cb90556d55e0eb7668b20fc8ffe883',
   },
   {
     repository: 'OpenINF/.github',
     slug: 'org-defaults',
     name: 'Org defaults',
     branch: 'main',
-    firstReceipt: null,
-    signingSince: null,
+    firstReceipt: '8486ba3d0c07413dd10e80494704dd1a60f89022',
+    signingSince: '8486ba3d0c07413dd10e80494704dd1a60f89022',
   },
 ];
 
