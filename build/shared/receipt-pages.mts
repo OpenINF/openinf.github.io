@@ -510,6 +510,11 @@ export const commitUrl = (source: ReceiptSource, sha: string) =>
 export const bundleUrl = (source: ReceiptSource, sha: string, n: number) =>
   `${commitUrl(source, sha)}receipt-${n}.sigstore.json`;
 
+// Every page here is built from constants and from values passed through
+// escapeHtml, link, code or time. The XSS lint tells markup from text by
+// names alone, so where it cannot follow that, the expression is marked
+// `/* safe */`. A new value spliced into markup still has to be escaped.
+
 const ESCAPES: Record<string, string> = {
   '&': '&amp;',
   '<': '&lt;',
@@ -603,7 +608,7 @@ const formatPage = (predicateType: string) =>
  * @returns {string} The table.
  */
 const table = (head: string[], rows: string[][]) =>
-  [
+  /* safe */ [
     '<table>',
     `<thead><tr>${head.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead>`,
     '<tbody>',
@@ -620,7 +625,7 @@ const table = (head: string[], rows: string[][]) =>
  * @returns {string} The list.
  */
 const facts = (items: [string, string][]) =>
-  [
+  /* safe */ [
     '<dl class="receipt-facts">',
     ...items.map(
       ([name, value]) =>
@@ -661,7 +666,9 @@ function predicateSections(
 
   out.push(h('pull-request', 'Pull request'));
   if (p.pullRequest === null) {
-    out.push('<p>The commit did not land through a pull request.</p>');
+    /* safe */ out.push(
+      '<p>The commit did not land through a pull request.</p>'
+    );
   } else {
     const pr = p.pullRequest;
 
@@ -719,7 +726,7 @@ function predicateSections(
 
   out.push(h('ai-review', 'Automated review'));
   if (p.aiReview === null) {
-    out.push('<p>The automated reviewer’s check did not run.</p>');
+    /* safe */ out.push('<p>The automated reviewer’s check did not run.</p>');
   } else {
     const ai = p.aiReview;
 
@@ -735,7 +742,7 @@ function predicateSections(
 
   out.push(h('reviews', 'Reviews'));
   if (p.reviews.length === 0) {
-    out.push('<p>No reviews.</p>');
+    /* safe */ out.push('<p>No reviews.</p>');
   } else {
     out.push(
       table(
@@ -750,12 +757,12 @@ function predicateSections(
     );
   }
 
-  out.push(
-    h('declared', 'Declared in the commit message'),
+  /* safe */ out.push(
+    /* safe */ h('declared', 'Declared in the commit message'),
     '<p>Trailers are what the commit’s author typed. The workflow copied them, and did not check them.</p>'
   );
   if (p.declared.trailers.length === 0) {
-    out.push('<p>No trailers.</p>');
+    /* safe */ out.push('<p>No trailers.</p>');
   } else {
     out.push(
       table(
@@ -846,7 +853,7 @@ export function renderCommitPage(
     );
 
     if (receipt.predicate === null) {
-      out.push(
+      /* safe */ out.push(
         '<p>This site does not lay out this version of the receipt yet. Its predicate, as signed:</p>'
       );
     } else {
@@ -909,7 +916,7 @@ function verifySection(source: ReceiptSource, commit: ReceiptCommit) {
       )}</code></pre>`
   );
 
-  return [
+  return /* safe */ [
     '<h2 id="verify">Check it yourself</h2>',
     `<p>A receipt is signed over the commit object, exactly as git stores it. Get the object from a clone, then check it with the ${link('https://cli.github.com/', 'GitHub CLI')}, signed in:</p>`,
     `<pre><code class="language-bash">${escapeHtml(`${clone}\n${verify}`)}</code></pre>`,
@@ -981,13 +988,13 @@ export function renderRepositoryPage(repository: ReceiptRepository) {
  * @returns {string} The markup.
  */
 export function renderIndexPage(data: ReceiptData) {
-  const out = [
+  const out = /* safe */ [
     `<p>A change receipt is a signed record of how one commit landed: the pull request it came through, the checks that ran on it, the reviews it got, and the trailers its message declares. A GitHub Actions workflow signs one for each commit that lands, through ${link('https://www.sigstore.dev/', 'Sigstore')}, and logs it in the public ${link('https://docs.sigstore.dev/logging/overview/', 'Rekor')} transparency log. The ${link('/receipts/change/v0.2/', 'format page')} says what each field means.</p>`,
     '<p>The pages here show each receipt’s fields once its signature has been checked, and say how to check it without trusting this site.</p>',
   ];
 
   if (data.fetchedAt === null) {
-    out.push(
+    /* safe */ out.push(
       '<p>The receipts could not be fetched when this site was built.</p>'
     );
   }
