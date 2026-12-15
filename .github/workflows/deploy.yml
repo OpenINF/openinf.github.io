@@ -65,22 +65,23 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  deploy:
+  build:
+    name: Build the site
     needs: receipts
+    runs-on: ubuntu-latest
+    # Installing runs dependencies' lifecycle scripts, and the build runs
+    # their code, so this job holds nothing that could publish. Whatever they
+    # left behind on this runner -- a binary earlier on the PATH, an edited
+    # action waiting to run as a post step -- would otherwise inherit a token
+    # that can replace the whole site.
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
       - name: Check out project repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Nothing here pushes: the build uploads an artifact and
-          # deploy-pages authenticates with its own id-token.
+          # Nothing here pushes: the build uploads an artifact, and the job
+          # below publishes it with a token of its own.
           persist-credentials: false
           # The docs pages date themselves from when git last touched them,
           # which a single-commit checkout cannot answer.
@@ -109,13 +110,27 @@ jobs:
         env:
           CHANGE_RECEIPTS_PREFETCHED: 'true'
         run: nps build
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    # Only this job can publish, and it checks nothing out and installs
+    # nothing: it runs the two pinned Pages actions and no one else's code.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
