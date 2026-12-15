@@ -26,9 +26,9 @@ on:
     - cron: '0 5 * * 5'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+# Nothing by default. Each job asks for its own, so the one that installs
+# never holds a token that can write.
+permissions: {}
 
 # A scheduled run and a hand-started one should not both file the same report.
 concurrency:
@@ -36,9 +36,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Installing runs dependencies' lifecycle scripts, and the check runs their
+  # code, so this job can only read. Whatever they left behind on the runner
+  # -- a `gh` earlier on the PATH, an edited action waiting to run as a post
+  # step -- would otherwise inherit a token that can write issues. It hands
+  # its report on as an artifact instead of filing it.
   check:
     name: Check the published API reference
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      behind: ${{ steps.compare.outputs.behind }}
+      unchecked: ${{ steps.compare.outputs.unchecked }}
+      report: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - name: Check out project repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -97,10 +108,48 @@ jobs:
           echo "behind=$(( (code & 1) != 0 ))" >> "$GITHUB_OUTPUT"
           echo "unchecked=$(( (code & 2) != 0 ))" >> "$GITHUB_OUTPUT"
 
-      - name: Say so, once
+      # Handed on by ID, and an artifact's ID belongs to that one upload, so
+      # the job below files this report and no other.
+      - name: Hand the report to the job below
+        id: upload
         if: steps.compare.outputs.behind == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-api-drift-report
+          path: report.md
+          # Re-running every job keeps the run, and an earlier attempt's
+          # upload under this name would otherwise refuse this one. The job
+          # below reads the ID of whichever upload this attempt made.
+          overwrite: true
+          if-no-files-found: error
+          # Until the next weekly run reports afresh.
+          retention-days: 7
+
+  # Only this job can write, and it checks nothing out and installs nothing:
+  # it runs the runner's own `gh` and the pinned download action. What it
+  # files is a report the job above wrote, so the most that job can reach is
+  # the text of one issue.
+  report:
+    name: Report what the check found
+    needs: check
+    if: needs.check.outputs.behind == '1' || needs.check.outputs.unchecked == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Take the report
+        if: needs.check.outputs.behind == '1'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.check.outputs.report }}
+          path: ${{ runner.temp }}/report
+
+      - name: Say so, once
+        if: needs.check.outputs.behind == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Nothing is checked out, so `gh` has no remote to read this from.
+          GH_REPO: ${{ github.repository }}
           TITLE: 📖 an SDK release is missing its API reference here
         run: |
           # Matched against the open issues themselves rather than through
@@ -123,15 +172,15 @@ jobs:
             echo 'document. Its reference is handed over separately from the'
             echo 'packages, and nothing fails when that step is missed.'
             echo
-            cat report.md
-          } > body.md
+            cat "$RUNNER_TEMP/report/report.md"
+          } > "$RUNNER_TEMP/body.md"
 
-          gh issue create --title "$TITLE" --body-file body.md
+          gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
 
       - name: Fail if the releases could not be read
         # `always()`, so this runs after a report has been filed rather than
         # instead of one.
-        if: always() && steps.compare.outputs.unchecked == '1'
+        if: always() && needs.check.outputs.unchecked == '1'
         run: |
           echo '::error::the SDK'"'"'s releases could not be read'
           exit 1
