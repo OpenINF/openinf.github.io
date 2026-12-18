@@ -3,7 +3,7 @@
   "dockerfile": {},
   "excludes": [],
   "plugins": [
-    "https://plugins.dprint.dev/toml-0.10.0.wasm",
-    "https://plugins.dprint.dev/dockerfile-0.8.0.wasm"
+    "https://plugins.dprint.dev/toml-0.11.3.wasm",
+    "https://plugins.dprint.dev/dockerfile-0.11.0.wasm"
   ]
 }
