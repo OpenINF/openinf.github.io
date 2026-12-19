@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "mkdir -p vendor && cp ../../_assets/js/vendor/openinf-contract.min.js vendor/",
+  "outputDirectory": "public",
+  "ignoreCommand": "sh ignore-build.sh",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "live": true
+    }
+  },
+  "functions": {
+    "api/run.mjs": { "maxDuration": 60, "supportsCancellation": true }
+  }
+}

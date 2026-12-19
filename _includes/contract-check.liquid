@@ -1,0 +1,68 @@
+{%- comment -%}
+  The contract example: a rules table, an agent's tool call, and the verdict,
+  checked as the reader types by contract-check.js. Text sits on the page;
+  only code and the boxes a reader types in are ink, each under a title bar.
+  Markdown ends a block of HTML at the first blank line, so this include has
+  none.
+  cspell:ignore labelledby
+{%- endcomment -%}
+<div class='contract-check'>
+  <div class='cc-file'>
+    <div class='cc-file-bar'>
+      <span id='contract-check-rules-label'>The rules, in AGENTS.md</span>
+      <button type='button' class='cc-pill' id='contract-check-reset'>
+        Reset
+      </button>
+    </div>
+    <textarea
+      id='contract-check-rules'
+      class='cc-box'
+      rows='7'
+      spellcheck='false'
+      aria-labelledby='contract-check-rules-label'
+      aria-describedby='contract-check-rules-error'
+    ></textarea>
+  </div>
+  <p class='cc-bad' id='contract-check-rules-error' role='alert' hidden></p>
+  <p>The same table, read back as the sentences the agent is told:</p>
+  <ul class='cc-told' id='contract-check-told'></ul>
+  <div class='cc-file'>
+    <div class='cc-file-bar'>
+      <span id='contract-check-answer-label'>The agent's tool call</span>
+      <div class='cc-picks' role='group' aria-label='Example calls'>
+        <button type='button' class='cc-pill' data-answer='first'>
+          First try
+        </button>
+        <button type='button' class='cc-pill' data-answer='fixed'>Fixed</button>
+        <button type='button' class='cc-pill' data-answer='hostile'>
+          Sneaky
+        </button>
+      </div>
+    </div>
+    <textarea
+      id='contract-check-answer'
+      class='cc-box'
+      rows='7'
+      spellcheck='false'
+      aria-labelledby='contract-check-answer-label'
+    ></textarea>
+  </div>
+  <p class='cc-verdict' id='contract-check-verdict' aria-live='polite'></p>
+  <ul class='cc-told cc-bad' id='contract-check-breaks'></ul>
+  <div class='cc-file'>
+    <div class='cc-file-bar'><span>What the agent gets back</span></div>
+    <pre class='cc-code'><code id='contract-check-thrown'></code></pre>
+  </div>
+  <details class='cc-more'>
+    <summary>What other libraries see</summary>
+    <p>
+      A contract is also a
+      <a href='https://standardschema.dev/'>Standard Schema</a>, the interface
+      many validation and agent libraries accept.
+    </p>
+    <div class='cc-file'>
+      <div class='cc-file-bar'><span>Standard Schema issues</span></div>
+      <pre class='cc-code'><code id='contract-check-issues'></code></pre>
+    </div>
+  </details>
+</div>
