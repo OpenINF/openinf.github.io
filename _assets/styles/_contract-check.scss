@@ -1,0 +1,128 @@
+@use 'sass:color';
+
+// The live contract example in the post on contracts: three steps stacked in
+// the prose column, so it reads the same on a phone as on a desk. It borrows
+// the reading page's tones (see _docs-page.scss) rather than adding new
+// ones: teal for a pass, the site's warm red for a failure.
+
+$contract-check-quiet: color.mix($tertiary, $body-bg, 12%);
+$contract-check-rule: shade-color($tertiary, 20%);
+$contract-check-muted: #4b433c;
+$contract-check-pass: shade-color($primary, 30%);
+$contract-check-fail: shade-color($quaternary, 25%);
+
+.contract-check {
+  margin-block: 2.5em;
+}
+
+.contract-check .contract-check-step {
+  padding: 1.25rem;
+  margin-block: 1.25rem;
+  border: 1px solid $contract-check-rule;
+}
+
+.contract-check .contract-check-step-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.contract-check .contract-check-step h3 {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.contract-check .contract-check-step h4 {
+  margin-top: 1.5em;
+  font-size: 1rem;
+}
+
+.contract-check .contract-check-hint {
+  margin-block: 0.5em;
+  font-size: 0.9375rem;
+  color: $contract-check-muted;
+}
+
+.contract-check .contract-check-box {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.75rem;
+  font-family: $font-family-monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: $body-color;
+  white-space: pre;
+  resize: vertical;
+  background-color: $secondary;
+  border: 1px solid $contract-check-rule;
+}
+
+.contract-check .contract-check-box:focus-visible,
+.contract-check .contract-check-button:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+.contract-check .contract-check-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.contract-check .contract-check-button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: $body-color;
+  cursor: pointer;
+  background-color: $contract-check-quiet;
+  border: 1px solid $contract-check-rule;
+}
+
+.contract-check .contract-check-button:hover {
+  background-color: $secondary;
+}
+
+.contract-check .contract-check-list {
+  padding-inline-start: 1.25em;
+  margin-block: 0.5em;
+  font-size: 0.9375rem;
+}
+
+.contract-check .contract-check-breaks {
+  color: $contract-check-fail;
+}
+
+.contract-check .contract-check-error {
+  margin-block: 0.5em;
+  font-weight: 700;
+  color: $contract-check-fail;
+}
+
+.contract-check .contract-check-verdict {
+  padding: 0.5rem 0.75rem;
+  margin-block: 0.75em;
+  font-weight: 700;
+  border-inline-start: 4px solid $contract-check-rule;
+}
+
+.contract-check .contract-check-verdict[data-state='pass'] {
+  color: $contract-check-pass;
+  border-color: $contract-check-pass;
+}
+
+.contract-check .contract-check-verdict[data-state='fail'] {
+  color: $contract-check-fail;
+  border-color: $contract-check-fail;
+}
+
+.contract-check .contract-check-out {
+  margin-block: 0.5em;
+  white-space: pre-wrap;
+}
+
+.contract-check .contract-check-more summary {
+  cursor: pointer;
+}
