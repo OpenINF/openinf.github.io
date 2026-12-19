@@ -1,0 +1,113 @@
+{%- comment -%}
+  The live contract example: a rules table, an agent's answer, and the verdict,
+  driven by contract-check.js. Markdown ends a block of HTML at the first
+  blank line, so this include has none.
+  cspell:ignore labelledby
+{%- endcomment -%}
+<div class='contract-check'>
+  <section
+    class='contract-check-step'
+    aria-labelledby='contract-check-rules-label'
+  >
+    <div class='contract-check-step-head'>
+      <h3 id='contract-check-rules-label'>1. The rules</h3>
+      <button
+        type='button'
+        class='contract-check-button'
+        id='contract-check-reset'
+      >
+        Reset
+      </button>
+    </div>
+    <p class='contract-check-hint'>
+      A Markdown table, the kind that can sit in an <code>AGENTS.md</code> file.
+      Rules are words such as <code>positive</code>, <code>at most 5000</code>,
+      <code>one of: a, b</code> and <code>optional</code>, joined with commas.
+    </p>
+    <textarea
+      id='contract-check-rules'
+      class='contract-check-box'
+      rows='9'
+      spellcheck='false'
+      aria-describedby='contract-check-rules-error'
+    ></textarea>
+    <p
+      class='contract-check-error'
+      id='contract-check-rules-error'
+      role='alert'
+      hidden
+    ></p>
+    <h4>What the agent is told</h4>
+    <p class='contract-check-hint'>
+      The table, read back as sentences. These go into the agent's instructions,
+      so it knows the rules before it calls the tool.
+    </p>
+    <ul class='contract-check-list' id='contract-check-told'></ul>
+  </section>
+  <section
+    class='contract-check-step'
+    aria-labelledby='contract-check-answer-label'
+  >
+    <div class='contract-check-step-head'>
+      <h3 id='contract-check-answer-label'>2. What the agent sent</h3>
+    </div>
+    <div
+      class='contract-check-choices'
+      role='group'
+      aria-label='Example answers'
+    >
+      <button type='button' class='contract-check-button' data-answer='first'>
+        First try
+      </button>
+      <button type='button' class='contract-check-button' data-answer='fixed'>
+        After reading the errors
+      </button>
+      <button type='button' class='contract-check-button' data-answer='hostile'>
+        Sneaky
+      </button>
+    </div>
+    <textarea
+      id='contract-check-answer'
+      class='contract-check-box'
+      rows='9'
+      spellcheck='false'
+      aria-label='What the agent sent, as JSON'
+    ></textarea>
+  </section>
+  <section
+    class='contract-check-step'
+    aria-labelledby='contract-check-verdict-label'
+  >
+    <div class='contract-check-step-head'>
+      <h3 id='contract-check-verdict-label'>3. The verdict</h3>
+    </div>
+    <p
+      class='contract-check-verdict'
+      id='contract-check-verdict'
+      aria-live='polite'
+    ></p>
+    <ul
+      class='contract-check-list contract-check-breaks'
+      id='contract-check-breaks'
+    ></ul>
+    <h4>The error the agent gets back</h4>
+    <p class='contract-check-hint'>
+      One error, with a code a program can test for and a message the agent can
+      act on. It names the rule in the words the agent was given.
+    </p>
+    <pre class='contract-check-out'><code id='contract-check-thrown'></code></pre>
+    <details class='contract-check-more'>
+      <summary>The same result for other tools</summary>
+      <p class='contract-check-hint'>
+        A contract is also a
+        <a href='https://standardschema.dev/'>Standard Schema</a>, the interface
+        many validation and agent libraries accept. This is what they see.
+      </p>
+      <pre class='contract-check-out'><code id='contract-check-issues'></code></pre>
+    </details>
+  </section>
+</div>
+<script
+  type='module'
+  src='/assets/js/contract-check{% if env == "production" %}.min{% endif %}.js'
+></script>
