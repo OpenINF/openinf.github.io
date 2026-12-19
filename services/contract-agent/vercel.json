@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "mkdir -p vendor && cp ../../_assets/js/vendor/openinf-contract.min.js vendor/",
+  "outputDirectory": "public",
+  "ignoreCommand": "if [ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git cat-file -e \"$VERCEL_GIT_PREVIOUS_SHA^{commit}\" 2>/dev/null && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../../_assets/js/vendor/openinf-contract.min.js; then exit 0; else exit 1; fi",
+  "functions": {
+    "api/run.mjs": { "maxDuration": 60, "supportsCancellation": true }
+  }
+}

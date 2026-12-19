@@ -1,0 +1,9 @@
+{
+  "name": "contract-agent",
+  "private": true,
+  "description": "The Vercel function behind \"Run the agent\" in the post on contracts.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  }
+}
