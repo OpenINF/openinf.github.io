@@ -1,0 +1,1366 @@
+@use 'sass:color';
+@import 'bootstrap/scss/functions';
+@import 'sublime-theme';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
+
+// The API reference: the one part of the site people keep open beside their
+// editor all day. It is laid out for finding a thing and leaving again, with
+// what it exports on the left, the page in the middle, and what is on the page
+// on the right. Loaded after main.css, and only by these pages.
+
+$bar: 3.25rem;
+$mono: $font-family-monospace;
+
+/* --- Color ---------------------------------------------------------------
+  Every color here is a property, because this is also the one part of the
+  site with a dark theme. Light is the site's own palette. Dark keeps its warm
+  ink and its teal and turns them over.
+*/
+
+@mixin dark {
+  color-scheme: dark;
+
+  --sdk-ground: #181512;
+  --sdk-raised: #221e1a;
+  --sdk-sunk: #211d19;
+  --sdk-ink: #eae6d9;
+  --sdk-muted: #b5a99d;
+  --sdk-line: #3b342e;
+  --sdk-link: #5fc3cf;
+  --sdk-here: #23302f;
+  --sdk-code: #c9bfb2;
+  --sdk-code-keyword: #e59a9d;
+  --sdk-code-literal: #7ccfb8;
+  --sdk-code-name: #8fcfe0;
+  --sdk-mark: #5a4a1c;
+  --sdk-shadow: rgb(0 0 0 / 60%);
+  --sdk-function: #8fcfe0;
+  --sdk-type: #e3b3d3;
+  --sdk-interface: #a5d3a0;
+  --sdk-class: #ecc48d;
+  --sdk-variable: #b9bdf0;
+  --bs-body-bg: var(--sdk-ground);
+  --bs-body-color: var(--sdk-ink);
+  --bs-tertiary-color-rgb: 181, 169, 157;
+}
+
+:root {
+  color-scheme: light;
+
+  --sdk-ground: #{$body-bg};
+  --sdk-raised: #f1f1e6;
+  --sdk-sunk: #{$secondary};
+  --sdk-ink: #{$body-color};
+  --sdk-muted: #4b433c;
+  --sdk-line: #{color.mix($tertiary, $body-bg, 55%)};
+  --sdk-link: #{shade-color($primary, 32%)};
+  --sdk-here: #{color.mix($primary, $body-bg, 14%)};
+  --sdk-code: #{color.mix($body-color, $secondary, 76%)};
+  --sdk-code-keyword: #{shade-color($quaternary, 24%)};
+  --sdk-code-literal: #{shade-color($primary, 34%)};
+  --sdk-code-name: #{shade-color($primary, 50%)};
+  --sdk-mark: #f3dc93;
+  --sdk-shadow: rgb(29 25 22 / 28%);
+  --sdk-function: #1d5c7a;
+  --sdk-type: #83305f;
+  --sdk-interface: #2f5f2b;
+  --sdk-class: #7a4708;
+  --sdk-variable: #3f4396;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}
+
+/* --- Page ----------------------------------------------------------------
+  The site header is fixed everywhere else. Here it scrolls off, and the bar
+  below it stays instead, so a page gets that height back.
+*/
+
+html {
+  scroll-padding-top: calc(#{$bar} + 1.25rem);
+}
+
+.sdk-api {
+  color: var(--sdk-ink);
+  background-color: var(--sdk-ground);
+}
+
+.sdk-api .site-header .navbar {
+  position: relative;
+}
+
+.sdk-api .site-footer {
+  margin-top: 0 !important;
+  border-top: 1px solid var(--sdk-line);
+}
+
+.sdk-api .site-footer p {
+  color: var(--sdk-muted) !important;
+}
+
+.sdk-api .skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: $zindex-tooltip;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  color: var(--sdk-ground);
+  background-color: var(--sdk-ink);
+}
+
+.sdk-api .skip-link:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+html:not(.has-script) .sdk-needs-script {
+  display: none !important;
+}
+
+.sdk-shell a {
+  color: var(--sdk-link);
+}
+
+.sdk-shell :focus-visible {
+  outline: 2px solid var(--sdk-link);
+  outline-offset: 2px;
+}
+
+.sdk-shell :focus:not(:focus-visible) {
+  outline: none;
+}
+
+.sdk-shell svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.sdk-shell svg .is-solid {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.sdk-shell kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0.0625rem 0.375rem;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: var(--sdk-muted);
+  text-align: center;
+  background-color: var(--sdk-ground);
+  border: 1px solid var(--sdk-line);
+  border-radius: 3px;
+}
+
+/* --- Bar ----------------------------------------------------------------- */
+
+.sdk-bar {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-sticky;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  height: $bar;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+  background-color: var(--sdk-ground);
+  border-bottom: 1px solid var(--sdk-line);
+}
+
+.sdk-bar .sdk-bar-home {
+  font-weight: 700;
+  color: var(--sdk-ink);
+  text-decoration: none;
+}
+
+.sdk-bar .sdk-bar-home:hover {
+  text-decoration: underline;
+}
+
+.sdk-bar-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-weight: 700;
+  color: var(--sdk-ink);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.sdk-bar-button:hover {
+  background-color: var(--sdk-raised);
+  border-color: var(--sdk-line);
+}
+
+.sdk-version,
+.sdk-versions summary {
+  font-family: $mono;
+  font-size: 0.8125rem;
+  color: var(--sdk-muted);
+}
+
+.sdk-versions {
+  position: relative;
+}
+
+.sdk-versions summary {
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--sdk-line);
+  border-radius: 4px;
+}
+
+.sdk-versions ul {
+  position: absolute;
+  inset-block-start: calc(100% + 0.375rem);
+  inset-inline-start: 0;
+  min-width: 12rem;
+  max-height: 60vh;
+  padding: 0.375rem;
+  margin: 0;
+  overflow-y: auto;
+  font-size: 0.875rem;
+  list-style: none;
+  background-color: var(--sdk-raised);
+  border: 1px solid var(--sdk-line);
+  border-radius: 4px;
+  box-shadow: 0 0.5rem 1.5rem var(--sdk-shadow);
+}
+
+.sdk-versions li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem;
+}
+
+.sdk-versions a[aria-current] {
+  font-weight: 700;
+}
+
+// Drawn as the field it opens, and wide, since it is the way most people get
+// anywhere in a reference.
+.sdk-search-open {
+  display: flex;
+  flex: 0 1 26rem;
+  gap: 0.625rem;
+  align-items: center;
+  height: 2.25rem;
+  padding-inline: 0.75rem 0.5rem;
+  margin-inline: auto;
+  font-size: 0.875rem;
+  color: var(--sdk-muted);
+  text-align: start;
+  background-color: var(--sdk-raised);
+  border: 1px solid var(--sdk-line);
+  border-radius: 4px;
+}
+
+.sdk-search-open:hover {
+  color: var(--sdk-ink);
+  border-color: var(--sdk-muted);
+}
+
+.sdk-search-label {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sdk-theme svg {
+  display: none;
+}
+
+:root:not([data-theme]) .sdk-theme-auto,
+[data-theme='light'] .sdk-theme-light,
+[data-theme='dark'] .sdk-theme-dark {
+  display: block !important;
+}
+
+/* --- Columns ------------------------------------------------------------- */
+
+.sdk-grid {
+  display: grid;
+  grid-template-columns: 18.5rem minmax(0, 50rem) minmax(11rem, 15rem);
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+  justify-content: center;
+  max-width: 96rem;
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+  margin-inline: auto;
+}
+
+.sdk-main {
+  min-height: calc(100vh - #{$bar});
+  padding-block: 2.25rem 3rem;
+}
+
+// Focused when it is skipped to, and never by a reader who would want to see
+// it outlined.
+.sdk-shell .sdk-main:focus-visible {
+  outline: none;
+}
+
+/* --- Sidebar -------------------------------------------------------------
+  Scrolls on its own and keeps its scroll to itself, so reaching its end does
+  not start moving the page.
+*/
+
+.sdk-nav {
+  position: sticky;
+  inset: auto;
+  top: $bar;
+  display: block;
+  align-self: start;
+  width: auto;
+  height: calc(100vh - #{$bar});
+  height: calc(100dvh - #{$bar});
+  padding: 0 0.75rem 2rem 0.25rem;
+  margin: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-size: 0.875rem;
+  color: inherit;
+  scrollbar-color: var(--sdk-line) transparent;
+  scrollbar-width: thin;
+  background-color: var(--sdk-ground);
+  border: 0;
+  border-inline-end: 1px solid var(--sdk-line);
+}
+
+.sdk-nav ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sdk-nav-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 1rem 0.75rem;
+  background-color: var(--sdk-ground);
+}
+
+.sdk-nav-close {
+  display: none;
+}
+
+.sdk-nav-filter {
+  flex: 1;
+  min-width: 0;
+  height: 2rem;
+  padding-inline: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--sdk-ink);
+  background-color: var(--sdk-raised);
+  border: 1px solid var(--sdk-line);
+  border-radius: 4px;
+}
+
+.sdk-nav-filter::placeholder,
+.sdk-search-field input::placeholder {
+  color: var(--sdk-muted);
+  opacity: 1;
+}
+
+.sdk-nav a {
+  display: block;
+  padding: 0.1875rem 0.5rem;
+  color: var(--sdk-ink);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.sdk-nav a:hover {
+  background-color: var(--sdk-raised);
+}
+
+.sdk-nav a[aria-current='page'] {
+  font-weight: 700;
+  color: var(--sdk-link);
+  background-color: var(--sdk-here);
+}
+
+.sdk-nav .sdk-nav-top {
+  padding-bottom: 0.625rem;
+  margin-bottom: 0.625rem;
+  border-bottom: 1px solid var(--sdk-line);
+}
+
+.sdk-nav-row {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.sdk-nav-row .sdk-nav-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.sdk-nav-count {
+  padding-inline: 0.375rem;
+  font-family: $mono;
+  font-size: 0.75rem;
+  color: var(--sdk-muted);
+}
+
+.sdk-nav-toggle {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: var(--sdk-muted);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+}
+
+.sdk-nav-toggle:hover {
+  color: var(--sdk-ink);
+  background-color: var(--sdk-raised);
+}
+
+.sdk-nav-toggle svg {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: auto;
+  transition: rotate 120ms ease;
+}
+
+.sdk-nav-toggle[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+
+.sdk-nav-symbols {
+  padding: 0.125rem 0 0.75rem 0.25rem;
+}
+
+.sdk-nav-group {
+  margin: 0.625rem 0 0.1875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sdk-muted);
+}
+
+.sdk-nav-symbols a {
+  position: relative;
+  padding-inline: 1.625rem 0.25rem;
+  font-family: $mono;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.sdk-nav .is-deprecated {
+  text-decoration: line-through;
+}
+
+.sdk-nav-none {
+  padding: 0.5rem;
+  margin: 0;
+  color: var(--sdk-muted);
+}
+
+/* --- Kinds ---------------------------------------------------------------
+  One letter and one color for each, the same wherever a symbol is listed.
+  The page and the search spell the kind out, so the letter is decoration
+  and says nothing aloud.
+*/
+
+@each $kind, $color, $letter in ('function', 'function', 'ƒ'),
+  ('method', 'function', 'm'), ('type', 'type', 'T'),
+  ('interface', 'interface', 'I'), ('class', 'class', 'C'),
+  ('enum', 'class', 'E'), ('variable', 'variable', 'V'),
+  ('property', 'variable', 'p'), ('package', 'link', '@')
+{
+  .sdk-kind-#{$kind} {
+    --sdk-kind: var(--sdk-#{$color});
+    --sdk-letter: '#{$letter}';
+  }
+}
+
+.sdk-nav-symbols a::before,
+.sdk-api-symbol::before,
+.sdk-result::before {
+  flex: none;
+  width: 1.125rem;
+  font-family: $mono;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: inherit;
+  color: var(--sdk-kind);
+  text-align: center;
+  content: var(--sdk-letter);
+  content: var(--sdk-letter) / '';
+}
+
+.sdk-nav-symbols a::before {
+  position: absolute;
+  inset-inline-start: 0.25rem;
+}
+
+/* --- Head of a page ------------------------------------------------------ */
+
+.sdk-head {
+  margin-bottom: 1.5rem;
+}
+
+.sdk-kicker {
+  margin: 0 0 0.375rem;
+  font-size: 0.875rem;
+  color: var(--sdk-muted);
+}
+
+.sdk-kind {
+  font-weight: 700;
+  color: var(--sdk-kind);
+}
+
+.sdk-title {
+  display: block;
+  margin: 0;
+  font-size: clamp(1.625rem, 4vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.sdk-title::after {
+  content: none;
+}
+
+.sdk-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--sdk-muted);
+  list-style: none;
+}
+
+.sdk-facts button {
+  padding: 0;
+  font-size: inherit;
+  color: var(--sdk-link);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+}
+
+.sdk-facts button:hover {
+  text-decoration: none;
+}
+
+.sdk-notice {
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.9375rem;
+  background-color: var(--sdk-raised);
+  border: 1px solid var(--sdk-line);
+  border-radius: 4px;
+}
+
+/* --- Prose ---------------------------------------------------------------
+  The documentation's own, closed up. A handbook is read from the top; here
+  the signature, the parameters and the example should be in one glance.
+*/
+
+.doc-page.sdk-api .doc-prose {
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.doc-page.sdk-api .doc-prose :is(p, ul, ol, table, pre) {
+  margin-block: 1em;
+}
+
+.doc-page.sdk-api .doc-prose > :first-child {
+  margin-top: 0;
+}
+
+.doc-page.sdk-api .doc-prose h2 {
+  margin-block: 2em 0.625em;
+  font-size: 1.25rem;
+}
+
+.doc-page.sdk-api .doc-prose h3 {
+  margin-block: 1.75em 0.5em;
+  font-size: 1.0625rem;
+}
+
+.doc-page.sdk-api .doc-prose :is(h4, h5) {
+  margin-block: 1.5em 0.5em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.doc-page.sdk-api .doc-prose hr {
+  margin-block: 2rem;
+  border-color: var(--sdk-line);
+  opacity: 1;
+}
+
+// A heading is its own address. The mark appears as the pointer or the focus
+// finds it, and the words stay the color of a heading.
+.doc-page .doc-prose .sdk-api-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sdk-api-anchor::after {
+  margin-inline-start: 0.375em;
+  font-weight: 400;
+  color: var(--sdk-link);
+  content: '#';
+  content: '#' / '';
+  opacity: 0;
+}
+
+.sdk-api-anchor:hover::after,
+.sdk-api-anchor:focus-visible::after {
+  opacity: 1;
+}
+
+.doc-page.sdk-api .doc-prose :is(h2, h3, h4):target {
+  padding-inline-start: 0;
+  margin-inline-start: 0;
+  background-color: transparent;
+  box-shadow:
+    -0.75rem 0 0 var(--sdk-ground),
+    -1rem 0 0 var(--sdk-link);
+}
+
+.doc-page.sdk-api .doc-prose code {
+  color: inherit;
+  background-color: var(--sdk-raised);
+  border-radius: 3px;
+}
+
+.doc-page.sdk-api .doc-prose pre {
+  position: relative;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--sdk-ink);
+  background-color: var(--sdk-sunk);
+  border-radius: 4px;
+}
+
+.doc-page.sdk-api .doc-prose pre code {
+  background-color: transparent;
+}
+
+.doc-page.sdk-api .doc-prose .sdk-api-signature {
+  margin-top: 0;
+  border-inline-start: 3px solid var(--sdk-link);
+}
+
+.doc-page.sdk-api .doc-prose table {
+  font-size: 0.9375rem;
+}
+
+.doc-page.sdk-api .doc-prose :is(th, td) {
+  padding: 0.4375rem 1.25rem 0.4375rem 0;
+  vertical-align: baseline;
+  border-bottom-color: var(--sdk-line);
+}
+
+.doc-page.sdk-api .doc-prose th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sdk-muted);
+  border-bottom-width: 1px;
+}
+
+// A type is one word to a reader. It breaks between its parts only when the
+// whole of it will not fit.
+.doc-page.sdk-api .doc-prose td:first-child code {
+  white-space: nowrap;
+}
+
+.doc-page.sdk-api .doc-prose .sdk-api-source {
+  margin-block: -0.625em 1em;
+  font-size: 0.8125rem;
+}
+
+.doc-page.sdk-api .doc-prose .markdown-alert {
+  color: inherit;
+  background-color: var(--sdk-raised);
+}
+
+.doc-page.sdk-api .doc-prose .markdown-alert-title {
+  color: inherit;
+}
+
+/* --- Code ---------------------------------------------------------------- */
+
+.doc-page.sdk-api
+  .doc-prose
+  pre
+  .token:is(.punctuation, .operator, .comment, .output, .shell-symbol) {
+  color: var(--sdk-code);
+}
+
+.doc-page.sdk-api
+  .doc-prose
+  pre
+  .token:is(.keyword, .important, .tag, .deleted) {
+  color: var(--sdk-code-keyword);
+}
+
+.doc-page.sdk-api
+  .doc-prose
+  pre
+  .token:is(.string, .number, .boolean, .constant, .regex, .attr-value) {
+  color: var(--sdk-code-literal);
+}
+
+.doc-page.sdk-api
+  .doc-prose
+  pre
+  .token:is(
+    .function,
+    .class-name,
+    .builtin,
+    .attr-name,
+    .property,
+    .symbol,
+    .inserted
+  ) {
+  color: var(--sdk-code-name);
+}
+
+.doc-page .doc-prose pre a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.doc-page .doc-prose pre a:hover {
+  text-decoration-style: solid;
+}
+
+// Holds the block and its button, so that the button stays in the corner
+// while the code scrolls under it.
+.sdk-code {
+  position: relative;
+}
+
+.sdk-code-copy {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sdk-ink);
+  background-color: var(--sdk-raised);
+  border: 1px solid var(--sdk-line);
+  border-radius: 3px;
+}
+
+// Out of the way of the code until it is wanted. A screen with nothing to
+// hover with always shows it, in a line of its own above the code.
+@media (hover: none) {
+  .doc-page.sdk-api .doc-prose .sdk-code pre {
+    padding-top: 2.375rem;
+  }
+}
+
+@media (hover: hover) {
+  .sdk-code-copy {
+    opacity: 0;
+  }
+
+  .sdk-code:hover .sdk-code-copy,
+  .sdk-code-copy:focus-visible,
+  .sdk-code-copy.is-done {
+    opacity: 1;
+  }
+}
+
+.sdk-managers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0 0 0.375rem;
+  border: 0;
+}
+
+.sdk-managers label {
+  position: relative;
+  padding: 0.125rem 0.625rem;
+  font-family: $mono;
+  font-size: 0.8125rem;
+  color: var(--sdk-muted);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.sdk-managers input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.sdk-managers label:hover {
+  color: var(--sdk-ink);
+}
+
+.sdk-managers label:has(:checked) {
+  font-weight: 700;
+  color: var(--sdk-ink);
+  background-color: var(--sdk-sunk);
+  border-color: var(--sdk-line);
+}
+
+.sdk-managers label:has(:focus-visible) {
+  outline: 2px solid var(--sdk-link);
+  outline-offset: 1px;
+}
+
+.sdk-managers + .sdk-code pre {
+  margin-top: 0 !important;
+}
+
+/* --- Lists of symbols ---------------------------------------------------- */
+
+.doc-page .doc-prose ul:has(> li > .sdk-api-symbol) {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sdk-line);
+}
+
+.doc-page .doc-prose li:has(> .sdk-api-symbol) {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 0 1.25rem;
+  padding-block: 0.5rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--sdk-line);
+}
+
+.sdk-api-symbol {
+  position: relative;
+  padding-inline-start: 1.625rem;
+}
+
+.sdk-api-symbol::before {
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.sdk-api-symbol a {
+  font-family: $mono;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.sdk-api-symbol small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--sdk-muted);
+}
+
+/* --- Outline ------------------------------------------------------------- */
+
+.sdk-toc nav {
+  position: sticky;
+  top: $bar;
+  max-height: calc(100vh - #{$bar});
+  max-height: calc(100dvh - #{$bar});
+  padding-block: 2.375rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--sdk-line) transparent;
+  scrollbar-width: thin;
+}
+
+.sdk-toc-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.sdk-toc-list {
+  padding: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.sdk-toc-list a {
+  display: block;
+  padding: 0.1875rem 0 0.1875rem 0.75rem;
+  color: var(--sdk-muted);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  border-inline-start: 2px solid var(--sdk-line);
+}
+
+.sdk-toc-list .sdk-toc-depth-2 a {
+  padding-inline-start: 1.5rem;
+}
+
+.sdk-toc-list a:hover {
+  color: var(--sdk-ink);
+}
+
+.sdk-toc-list a[aria-current] {
+  font-weight: 600;
+  color: var(--sdk-link);
+  border-inline-start-color: var(--sdk-link);
+}
+
+.sdk-toc-inline {
+  display: none;
+  padding: 0.625rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  border: 1px solid var(--sdk-line);
+  border-radius: 4px;
+}
+
+.sdk-toc-inline summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sdk-toc-inline ul {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+}
+
+.sdk-toc-inline .sdk-toc-list a {
+  padding-block: 0.375rem;
+}
+
+/* --- Foot of a page ------------------------------------------------------ */
+
+.sdk-pager {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--sdk-line);
+}
+
+.sdk-pager a {
+  font-family: $mono;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.sdk-pager span {
+  display: block;
+  font-family: $font-family-sans-serif;
+  font-size: 0.8125rem;
+  color: var(--sdk-muted);
+}
+
+.sdk-pager-next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.sdk-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+}
+
+/* --- Dialogs ------------------------------------------------------------- */
+
+.sdk-shell dialog {
+  color: var(--sdk-ink);
+  background-color: var(--sdk-ground);
+  border: 1px solid var(--sdk-line);
+  border-radius: 6px;
+  box-shadow: 0 1rem 3rem var(--sdk-shadow);
+}
+
+.sdk-shell dialog::backdrop {
+  background-color: rgb(16 13 11 / 50%);
+}
+
+.sdk-search {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: min(40rem, 80vh);
+  padding: 0;
+  margin-block-start: 10vh;
+  overflow: hidden;
+}
+
+.sdk-search[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sdk-search-field {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--sdk-line);
+}
+
+// 16px and no smaller: iOS zooms the page in on a field set any smaller.
+.sdk-search-field input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  color: var(--sdk-ink);
+  background: none;
+  border: 0;
+}
+
+.sdk-search-field input:focus-visible {
+  outline: none;
+}
+
+.sdk-search-close {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--sdk-muted);
+  background: none;
+  border: 1px solid var(--sdk-line);
+  border-radius: 3px;
+}
+
+.sdk-search-heading {
+  padding: 0.625rem 1rem 0.25rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--sdk-muted);
+}
+
+.sdk-results {
+  flex: 1;
+  padding: 0 0.5rem 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sdk-shell .sdk-result {
+  display: flex;
+  gap: 0.625rem;
+  align-items: baseline;
+  padding: 0.4375rem 0.5rem;
+  color: var(--sdk-ink);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.sdk-result[aria-selected='true'] {
+  outline: 1px solid var(--sdk-link);
+  outline-offset: -1px;
+  background-color: var(--sdk-here);
+}
+
+.sdk-result-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sdk-result-name {
+  font-family: $mono;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sdk-result-name mark {
+  padding: 0;
+  color: inherit;
+  background-color: var(--sdk-mark);
+}
+
+.sdk-result-where {
+  margin-inline-start: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--sdk-muted);
+}
+
+.sdk-result-summary {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  color: var(--sdk-muted);
+  white-space: nowrap;
+}
+
+.sdk-search-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--sdk-muted);
+  border-top: 1px solid var(--sdk-line);
+}
+
+.sdk-search-hints code {
+  color: inherit;
+}
+
+.sdk-help {
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.25rem 1.5rem;
+}
+
+.sdk-help h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.sdk-help dl,
+.sdk-help dd {
+  margin: 0;
+}
+
+.sdk-help dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.375rem;
+}
+
+.sdk-help dt {
+  font-weight: 400;
+}
+
+.sdk-help p {
+  padding-top: 0.75rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--sdk-line);
+}
+
+.sdk-help form button {
+  padding: 0.375rem 1rem;
+  font-weight: 600;
+  color: var(--sdk-ground);
+  background-color: var(--sdk-ink);
+  border: 0;
+  border-radius: 4px;
+}
+
+.sdk-status {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-start: 50%;
+  z-index: $zindex-toast;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--sdk-ground);
+  background-color: var(--sdk-ink);
+  border-radius: 4px;
+  translate: -50% 0;
+}
+
+.sdk-status:empty {
+  padding: 0;
+}
+
+/* --- Narrower ------------------------------------------------------------ */
+
+@media (width < 1200px) {
+  .sdk-grid {
+    grid-template-columns: 18rem minmax(0, 50rem);
+  }
+
+  .sdk-toc {
+    display: none;
+  }
+
+  .sdk-toc-inline {
+    display: block;
+  }
+}
+
+@media (width >= 900px) {
+  .sdk-nav-open {
+    display: none;
+  }
+
+  // Shares its column with the sidebar below it, so the search field starts
+  // where the text does.
+  .sdk-search-open {
+    margin-inline: auto;
+  }
+}
+
+@media (width < 900px) {
+  .sdk-grid {
+    display: block;
+    max-width: 52rem;
+  }
+
+  .sdk-main {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .sdk-nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(21rem, 88vw);
+    height: 100dvh;
+    max-height: none;
+    padding-inline: 1rem;
+    box-shadow: 0 0 2.5rem var(--sdk-shadow);
+  }
+
+  .sdk-nav:not(:popover-open) {
+    display: none;
+  }
+
+  .sdk-nav::backdrop {
+    background-color: rgb(16 13 11 / 50%);
+  }
+
+  .sdk-nav-close {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+
+  // A finger needs more to land on than a pointer does.
+  .sdk-nav a {
+    padding-block: 0.4375rem;
+  }
+
+  .sdk-nav-toggle {
+    width: 2.5rem;
+    height: 2.25rem;
+  }
+
+  .sdk-nav-filter {
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+
+  body:has(.sdk-nav:popover-open) {
+    overflow: hidden;
+  }
+}
+
+@media (width < 640px) {
+  .sdk-bar {
+    gap: 0.5rem;
+  }
+
+  .sdk-search-count,
+  .sdk-search-open kbd,
+  .sdk-help-open,
+  .sdk-search-hints {
+    display: none;
+  }
+
+  .doc-page .doc-prose li:has(> .sdk-api-symbol) {
+    display: block;
+  }
+
+  .sdk-api-summary {
+    display: block;
+    padding-inline-start: 1.625rem;
+  }
+
+  // The whole screen, so the keyboard does not cover what was found.
+  .sdk-search {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* --- Motion --------------------------------------------------------------
+  One page dissolves into the next while everything around the text holds
+  still, so moving through the reference does not blink.
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sdk-nav-toggle svg {
+    transition: none;
+  }
+}
+
+/* --- Paper --------------------------------------------------------------- */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .sdk-bar,
+  .sdk-nav,
+  .sdk-toc,
+  .sdk-toc-inline,
+  .sdk-foot,
+  .sdk-code-copy,
+  .sdk-managers {
+    display: none !important;
+  }
+
+  .sdk-grid {
+    display: block;
+  }
+
+  .doc-page.sdk-api .doc-prose pre {
+    white-space: pre-wrap;
+  }
+}

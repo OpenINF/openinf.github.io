@@ -7,6 +7,11 @@ import { PATHS } from '@openinf/portal/build/constants';
 import { headingSlug } from '@openinf/portal/build/heading-slug';
 import { hasViewBox, replaceInlineSvg } from '@openinf/portal/build/inline-svg';
 import { sanitizeSdkHtml } from '@openinf/portal/build/sdk-docs';
+import {
+  linkCode,
+  linkHeadings,
+  outlineOf,
+} from '@openinf/portal/build/sdk-reference';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import { minify as minifyHtml } from 'html-minifier-terser';
@@ -60,13 +65,25 @@ const PRISM_GRAMMARS = new Map(
  * declarations this repository does not write.
  * @param {string} code The block's contents.
  * @param {string} flag Its info string.
+ * @param {string} attributes What follows the flag. The SDK import marks each
+ *   signature there, which the page then draws and links apart from examples.
  * @returns {string} Highlighted HTML, or an empty string.
  */
-const highlight = (code, flag) => {
+const highlight = (code, flag, attributes) => {
   const language = PRISM_ALIASES.get(flag) ?? flag;
   const grammar = PRISM_GRAMMARS.get(language);
 
-  return grammar === undefined ? '' : Prism.highlight(code, grammar, language);
+  if (grammar === undefined) return '';
+  // Prism escapes the code as it marks it up, and a flag that names a grammar
+  // is one of the names above.
+  const highlighted = Prism.highlight(code, grammar, language);
+  if (attributes !== 'signature') return highlighted;
+
+  return /* safe */ [
+    `<pre class="sdk-api-signature"><code class="language-${flag}">`,
+    highlighted,
+    '</code></pre>',
+  ].join('');
 };
 
 // skipcq: JS-0116
@@ -75,6 +92,9 @@ export default async function (eleventyConfig) {
   // This registers a sanitizer callback, not a value containing HTML.
   // eslint-disable-next-line xss/no-mixed-html
   eleventyConfig.addFilter('sanitizeSdkHtml', sanitizeSdkHtml);
+  eleventyConfig.addFilter('linkSdkCode', linkCode);
+  eleventyConfig.addFilter('linkSdkHeadings', linkHeadings);
+  eleventyConfig.addFilter('sdkOutline', outlineOf);
 
   eleventyConfig.amendLibrary('md', (md) => {
     md.set({ highlight });
@@ -193,6 +213,12 @@ export default async function (eleventyConfig) {
   // build task. Rendering their raw Markdown directly would publish every
   // source path twice and leave TypeDoc's `.md` links intact.
   eleventyConfig.ignores.add('vendor/sdk-api/**');
+  // The same import writes the search index and a Markdown copy of each page,
+  // which are for publishing as they are and not for rendering.
+  eleventyConfig.ignores.add('collections/_sdk-api/files/**');
+  eleventyConfig.addPassthroughCopy({
+    'collections/_sdk-api/files': 'docs/sdk',
+  });
 
   // The stylesheet is compiled by Eleventy as a template of its own, which is
   // what puts it in the dependency graph: editing a partial recompiles
@@ -340,10 +366,12 @@ export default async function (eleventyConfig) {
     /**
      * Minifies a script, keeping whatever states its terms.
      * @param {string} code The script.
+     * @param {boolean} [module] Whether it is an ES module.
      * @returns {Promise<string>} The minified script.
      */
-    const shrinkJs = async (code) => {
+    const shrinkJs = async (code, module = false) => {
       const { code: minified } = await minifyJs(code, {
+        module,
         format: { comments: (_node, comment) => License.test(comment.value) },
       });
 
@@ -364,6 +392,14 @@ export default async function (eleventyConfig) {
           await shrinkJs(await readFile(file, 'utf8'))
         );
         await unlink(file);
+      },
+      // A module is asked for by name from a script, which has no build to
+      // tell it which name that is, so this one keeps its own.
+      '.mjs': async (file) => {
+        await writeFile(
+          file,
+          await shrinkJs(await readFile(file, 'utf8'), true)
+        );
       },
     };
 

@@ -79,6 +79,24 @@ API anchors, and tables are retained.
 The SDK applies these same rules to its own output before it builds an
 artifact, so a corpus this portal would refuse fails there first.
 
+### What the import adds
+
+TypeDoc's Markdown says more than its layout shows, and the import reads the
+rest out of it: the kind of each symbol, the release it first shipped in, the
+line of source it is on, and one sentence on what it does. The pages show those
+under the title and in every list. From the same reading it writes, beside the
+pages of each version:
+
+- `search.json`, which the search and the sidebar's filter fetch on first use
+- `index.md` next to every page, the same page as Markdown
+- `llms.txt`, the whole reference as an outline of those, for an agent to read
+- `all/`, a page with every symbol from A to Z
+
+None of it is part of the artifact, and nothing here has to change when a
+release adds a package. What the import does read is TypeDoc's wording:
+`Defined in:` under a signature, and headings such as `Since` and `Returns`. If
+those change, the tests in `build/shared/sdk-reference.test.mts` say so.
+
 ### Why the checks skip it
 
 Names here are TypeDoc's, taken from the symbols they document, and the prose

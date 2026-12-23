@@ -6,26 +6,27 @@ description: API reference and package guides for the OpenINF SDK.
 body_classes: docs doc-page sdk-overview sdk-section
 editable: false
 ---
-The OpenINF SDK is the shared foundation for building dependable integrations
-with OpenINF. Its API reference is generated from the package source and
-rendered here in the same documentation system as the rest of the portal.
+<p>
+  The OpenINF SDK is the shared foundation for building dependable integrations
+  with OpenINF. Its API reference is generated from the package source and
+  rendered here in the same documentation system as the rest of the portal.
+</p>
+
+<h2>API reference</h2>
 
 {% if sdkApi and sdkApi.versions.size > 0 %}
-  <h2>API reference</h2>
-
-  {% for release in sdkApi.versions %}
-    <h3>{{ release.version }}</h3>
-
-    <p>
-      Built from SDK commit <code>{{ release.commit }}</code>.
-    </p>
-
-    <p><a href="{{ release.root }}">Browse the API reference</a></p>
-  {% endfor %}
-
+  <ul>
+    {% for release in sdkApi.versions %}
+      <li>
+        <a href="{{ release.root }}">Version {{ release.version }}</a>, with
+        {{ release.symbols }} symbols, built from
+        <a href="https://github.com/OpenINF/sdk/tree/{{ release.commit }}"
+          ><code>{{ release.commit | slice: 0, 7 }}</code></a
+        >
+      </li>
+    {% endfor %}
+  </ul>
 {% else %}
-  <h2>API reference</h2>
-
   <p>
     The complete reference for all OpenINF SDK packages will appear here with
     the public SDK release.

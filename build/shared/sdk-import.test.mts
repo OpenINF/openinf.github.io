@@ -200,3 +200,105 @@ test('titles the package index rather than repeating the project name', async (t
   );
   match(page, /title: "Packages"/);
 });
+
+test('publishes what surrounds a symbol: an index, Markdown, and its place', async (t) => {
+  const f = await fixture();
+  t.after(f.cleanup);
+  const names = ['a', 'b', 'reindex'];
+  await mkdir(join(f.root, 'docs/@openinf/util/functions'), {
+    recursive: true,
+  });
+  await writeFile(
+    join(f.root, 'docs/@openinf/util/README.md'),
+    '# @openinf/util\n\nUseful things.\n\n- [a](functions/a.md)\n'
+  );
+  for (const name of names) {
+    await writeFile(
+      join(f.root, `docs/@openinf/util/functions/${name}.md`),
+      `# Function: ${name}()\n\nDoes ${name}. See [b](b.md).\n\n## Since\n\n3.0.0\n`
+    );
+  }
+  await writeFile(
+    join(f.root, 'docs/navigation.json'),
+    JSON.stringify([
+      {
+        title: '@openinf/util',
+        path: '@openinf/util/README.md',
+        children: [
+          {
+            title: 'Things',
+            children: names.map((title) => ({
+              title,
+              path: `@openinf/util/functions/${title}.md`,
+              isDeprecated: title === 'b',
+            })),
+          },
+        ],
+      },
+    ])
+  );
+  // An older release that has neither of them.
+  const older = join(f.cwd, 'vendor/sdk-api/2.0.0');
+  await mkdir(join(older, 'docs'), { recursive: true });
+  await writeFile(
+    join(older, 'manifest.json'),
+    JSON.stringify({ ...f.manifest, version: '2.0.0' })
+  );
+  await writeFile(join(older, 'docs/navigation.json'), '[]');
+  await writeFile(join(older, 'docs/README.md'), '# API\n');
+  await f.run();
+
+  const generated = join(f.cwd, 'collections/_sdk-api');
+  const page = await readFile(
+    join(generated, '3.0.0/packages/util/functions/a.md'),
+    'utf8'
+  );
+  match(page, /^title: "a\(\)"$/m);
+  match(page, /^api_kind: "Function"$/m);
+  match(page, /^api_since: "3\.0\.0"$/m);
+  match(page, /^description: "Does a\."$/m);
+  match(page, /^api_next: \{"title":"b",/m);
+  match(
+    page,
+    /"version":"2\.0\.0","url":"\/docs\/sdk\/2\.0\.0\/api\/","moved":true/
+  );
+  match(
+    await readFile(join(generated, '2.0.0/index.md'), 'utf8'),
+    /^api_latest: \{"version":"3\.0\.0"/m
+  );
+
+  const files = join(generated, 'files/3.0.0/api');
+  const index = JSON.parse(await readFile(join(files, 'search.json'), 'utf8'));
+  deepStrictEqual(
+    index.map((entry: { name: string }) => entry.name),
+    ['@openinf/util', 'a()', 'b()', 'reindex()']
+  );
+  match(
+    await readFile(join(files, 'packages/util/functions/a/index.md'), 'utf8'),
+    /\[b\]\(https:\/\/open\.inf\.is\/docs\/sdk\/3\.0\.0\/api\/packages\/util\/functions\/b\/index\.md\)/
+  );
+  deepStrictEqual(
+    index
+      .filter((entry: { deprecated?: boolean }) => entry.deprecated)
+      .map((entry: { name: string }) => entry.name),
+    ['b()']
+  );
+  match(
+    await readFile(
+      join(files, 'packages/util/functions/reindex/index.md'),
+      'utf8'
+    ),
+    /Does reindex\./
+  );
+  match(await readFile(join(files, 'llms.txt'), 'utf8'), /Does b\./);
+  match(
+    await readFile(join(generated, '3.0.0/index.md'), 'utf8'),
+    /^## Packages\n\n- .*@openinf\/util/m
+  );
+
+  // The older release has no list of its symbols to change to.
+  const all = await readFile(join(generated, '3.0.0/all/index.md'), 'utf8');
+  match(all, /^## B$/m);
+  match(all, /"url":"\/docs\/sdk\/3\.0\.0\/api\/all\/","moved":false/);
+  match(all, /"url":"\/docs\/sdk\/2\.0\.0\/api\/","moved":true/);
+});
