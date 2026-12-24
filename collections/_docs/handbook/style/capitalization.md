@@ -74,11 +74,11 @@ capitalize it to start a sentence. Rewrite the sentence instead.
 
 <p class="example">
   <span class="compare-better">Recommended:</span> The
-  <code>@openinf/util-types</code> package has no dependencies.
+  <code>@openinf/util-core</code> package has no dependencies.
 </p>
 <p class="example">
   <span class="compare-worse">Not recommended:</span>
-  <code>@openinf/util-types</code> has no dependencies.
+  <code>@openinf/util-core</code> has no dependencies.
 </p>
 
 ## Words that only look like names
