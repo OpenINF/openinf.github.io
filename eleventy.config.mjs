@@ -512,6 +512,21 @@ export default async function (eleventyConfig) {
       .sort((a, b) => a.data.title.localeCompare(b.data.title));
   });
 
+  // Checking data comes first, since most people come for that.
+  eleventyConfig.addCollection('sdkGuides', (collectionApi) => {
+    const order = [
+      'checking-data',
+      'where-it-runs',
+      'size-and-speed',
+      'moving-from-lodash',
+      'moving-from-es-toolkit',
+      'moving-from-is',
+    ];
+    return collectionApi
+      .getFilteredByGlob('collections/_docs/sdk/*.md')
+      .sort((a, b) => order.indexOf(a.fileSlug) - order.indexOf(b.fileSlug));
+  });
+
   eleventyConfig.addCollection('communityDocs', (collectionApi) => {
     return collectionApi
       .getFilteredByGlob('collections/_docs/*.md')

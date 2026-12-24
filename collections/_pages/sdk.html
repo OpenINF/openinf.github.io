@@ -53,6 +53,31 @@ skip_link: true
     </div>
   </section>
 
+  {%- if sdkApi.versions.size > 0 %}
+    <!-- ================= the guides ===================================== -->
+    <section class="band" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 class="title" id="guides-title">Guides</h2>
+          <p class="lede">
+            How to check your own data, where the packages run, what they cost,
+            and how to move from another&nbsp;library.
+          </p>
+        </div>
+        <ul class="work-list work-list-three">
+          {%- for guide in collections.sdkGuides %}
+            <li class="work-item">
+              <h3 class="name">
+                <a href="{{ guide.url }}">{{ guide.data.title }}</a>
+              </h3>
+              <p class="what">{{ guide.data.key_point }}</p>
+            </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+  {%- endif %}
+
   <!-- ================= the reference ================================== -->
   <section class="band" aria-labelledby="reference-title">
     <div class="wrap">
