@@ -5,20 +5,17 @@ https://github.com/OpenINF/.github/blob/HEAD/CONTRIBUTING.md.
 # Instructions
 
 - Pick a meaningful title for your pull request.
-  (Use sentence case.)
-  - Prefix the title with an emoji to identify
-    what is being done. (Copy-paste the emoji
-    from the list below.)
-  - Do not overuse punctuation in the title
-    (like `(chore):`).
-  - If it is helpful, use a simple prefix (like
-    `ProjectX: Implement some feature`).
+  - Start it with an emoji to identify what is
+    being done, then `：`. (Copy-paste both from
+    below.)
+  - After that, say what the change does, as in
+    `📖🔧：fix the broken link to the handbook`.
 - Enter a succinct description that says why the
   PR is necessary, and what it does.
   - Mention the GitHub issue that is being
     addressed by the pull request.
   - The keywords `Fixes`, `Closes`, or `Resolves`
-    followed the issue number will automatically
+    followed by the issue number will automatically
     close the issue.
 
 > NOTE: All non-trivial changes (like introducing

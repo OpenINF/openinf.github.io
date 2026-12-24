@@ -3,147 +3,75 @@ title: Docs
 layout: default
 permalink: /docs/
 description:
-  How to take part in OpenINF, the house style the work is written in, and the
-  API reference for the SDK.
+  The API reference for the SDK, how to take part in OpenINF, and the house
+  style the work is written in.
 body_classes:
   - docs
-  - docs-index
+skip_link: true
 eleventyImport:
   collections: ['handbook', 'communityDocs']
 ---
-{%- assign handbook_total = collections.handbook | size -%}
-{%- assign written = collections.handbook
-  | where_exp: 'doc', 'doc.data.stub != true'
--%}
-{%- assign written_count = written | size -%}
-{%- assign open_count = handbook_total | minus: written_count -%}
-{%- assign community_count = collections.communityDocs | size -%}
-{%- assign total_pages = community_count | plus: handbook_total -%}
-{%- assign rule_word = 'rules' -%}
-{%- if open_count == 1 -%}
-  {%- assign rule_word = 'rule' -%}
-{%- endif -%}
-<main class="flex-shrink-0">
-  <!-- ================= what is here =================================== -->
-  <section class="docs-head">
-    <div class="docs-head-ring" aria-hidden="true">
-      {% include 'assets/img/ring.svg' %}
-    </div>
+{%- assign released = false -%}
+{%- for candidate in sdkApi.versions -%}
+  {%- unless released or candidate.version contains '-' -%}
+    {%- assign released = candidate -%}
+  {%- endunless -%}
+{%- endfor -%}
+<main class="flex-shrink-0" id="content" tabindex="-1">
+  {% include 'page-head.liquid' %}
 
-    <div class="wrap docs-head-grid">
-      <div class="docs-head-lead">
-        <h1 class="docs-title">Docs</h1>
-        <p class="docs-lede">
-          Three kinds of writing live here: how to take part in the work, how
-          the work gets written down, and the SDK's API reference.
-        </p>
-      </div>
-
-      <aside class="docs-glance" aria-labelledby="glance-title">
-        <p class="docs-glance-eyebrow">At a glance</p>
-        <h2 class="docs-glance-title" id="glance-title">
-          <span class="docs-glance-num">{{ total_pages }}</span>
-          pages of documentation
-        </h2>
-        <p class="docs-glance-what">
-          {{ community_count }} guides on taking part, and
-          {%- if open_count > 0 %}
-            {{ written_count }} of {{ handbook_total }} style rules written.
+  <!-- ================= the SDK ======================================== -->
+  <section class="band" id="sdk" aria-labelledby="sdk-ref-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="sdk-ref-title">The SDK</h2>
+        <p class="lede">
+          {%- if released %}
+            Thirteen packages, with an API reference generated from the source
+            and kept for each release. The newest is
+            <a href="{{ released.root }}">{{ released.version }}</a>.
           {%- else %}
-            {{ handbook_total }} style rules.
+            Thirteen packages, with an API reference generated from the source.
+            It appears with version 3.0.0.
           {%- endif %}
         </p>
-      </aside>
+      </div>
+      {% include 'sdk-packages.liquid', brief: true %}
+    </div>
+  </section>
+
+  <!-- ================= the handbook =================================== -->
+  <section class="band" id="handbook" aria-labelledby="handbook-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="handbook-title">Style handbook</h2>
+        <p class="lede">
+          One rule to a page, so a question about how something is written has
+          one place to be answered.
+          <a href="/docs/handbook/style/">About&nbsp;the&nbsp;handbook</a>
+        </p>
+      </div>
+      {% include 'rule-list.liquid' %}
     </div>
   </section>
 
   <!-- ================= the community docs ============================= -->
   <section class="band" aria-labelledby="part-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" id="part-title">Taking part</h2>
-        <a class="section-more" href="/about/vision/">Vision</a>
+      <div class="band-head">
+        <h2 class="title-small" id="part-title">Taking part</h2>
+        <a class="band-more" href="/about/vision/">Vision</a>
       </div>
-
-      <ul class="part-list">
+      <ul class="work-list">
         {%- for doc in collections.communityDocs %}
-          <li class="part-item">
-            <span class="part-num" aria-hidden="true">
-              {%- if forloop.index < 10 -%}0{%- endif -%}
-              {{- forloop.index -}}
-            </span>
-            <p class="part-name">
+          <li class="work-item">
+            <h3 class="name">
               <a href="{{ doc.url }}">{{ doc.data.title }}</a>
-            </p>
-            <p class="part-what">{{ doc.data.description }}</p>
+            </h3>
+            <p class="what">{{ doc.data.description }}</p>
           </li>
         {%- endfor %}
       </ul>
-    </div>
-  </section>
-
-  <!--
-    ================= the handbook ==================================
-    The rules have their own page now. This says what is there and how much of
-    it, and sends the reader on.
-  -->
-  <section
-    class="band band-quiet"
-    id="handbook"
-    aria-labelledby="handbook-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" id="handbook-title">The style handbook</h2>
-        {%- if open_count > 0 %}
-          <p class="section-count">
-            {{ written_count }} of {{ handbook_total }} written
-          </p>
-        {%- endif %}
-      </div>
-
-      <p class="handbook-lede">
-        The house style our documentation and commit messages follow, one rule
-        to a page, so a question about how something is written has one place to
-        be answered.
-      </p>
-
-      <p class="handbook-more">
-        <a class="handbook-link" href="/docs/handbook/style/">
-          Read the handbook
-          <span class="handbook-link-arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= the SDK reference ============================== -->
-  <section class="band" id="sdk" aria-labelledby="sdk-ref-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" id="sdk-ref-title">The SDK reference</h2>
-      </div>
-
-      {%- if sdkApi and sdkApi.versions.size > 0 %}
-        {%- assign newest = sdkApi.versions | first %}
-        <p class="handbook-lede">
-          The API reference for every OpenINF SDK package, generated from the
-          source and kept for each release. The newest is
-          {{ newest.version }}.
-        </p>
-      {%- else %}
-        <p class="handbook-lede">
-          The API reference for every OpenINF SDK package, generated from the
-          source. It appears with the first release;
-          <a href="/news/">progress shows up in the news</a>.
-        </p>
-      {%- endif %}
-
-      <p class="handbook-more">
-        <a class="handbook-link" href="/docs/sdk/">
-          Browse the SDK reference
-          <span class="handbook-link-arrow" aria-hidden="true">&rarr;</span>
-        </a>
-      </p>
     </div>
   </section>
 </main>

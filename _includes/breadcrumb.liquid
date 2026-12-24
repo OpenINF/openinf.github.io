@@ -1,5 +1,8 @@
 {%- assign trail = page.url | breadcrumb: collections.all, sections -%}
-{%- if trail.size > 0 -%}
+{%- comment -%}
+  A trail of nothing but Home says what the mark above it already does.
+{%- endcomment -%}
+{%- if trail.size > 1 -%}
   <nav class='breadcrumb' aria-label='Breadcrumb'>
     <ol class='breadcrumb-list'>
       {%- for step in trail %}
@@ -9,6 +12,8 @@
       {%- endfor %}
     </ol>
   </nav>
+{%- endif -%}
+{%- if trail.size > 0 -%}
   {%- comment -%}
     The page itself closes the list here, though not above: search results
     want the whole trail, while on the page its title is the heading a line

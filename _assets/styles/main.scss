@@ -15,19 +15,14 @@
 @import 'bootstrap/scss/root';
 
 // Layout & bespoke theme components.
+@import 'fonts';
 @import 'bootstrap/scss/nav';
 @import 'bootstrap/scss/navbar';
-@import 'about';
-@import 'code';
 @import 'shell';
-@import 'docs';
 @import 'docs-page';
-@import 'error';
-@import 'handbook';
 @import 'home';
 @import 'nav';
-@import 'news';
-@import 'news-item';
+@import 'parts';
 
 // Optional Bootstrap components (core styles).
 @import 'bootstrap/scss/utilities';

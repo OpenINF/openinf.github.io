@@ -6,20 +6,21 @@ html {
   scroll-padding-top: calc(#{$navbar-height} + 1rem);
 }
 
-main {
-  min-height: 100%;
-}
-
-main > .container {
-  position: relative;
-  max-width: 48ch;
-  min-height: 100%;
-  padding: 0 16px 104px;
-  padding-top: $navbar-height;
+.navbar-brand {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  text-decoration: none;
 }
 
 .navbar-brand svg {
   height: 48px;
+}
+
+.navbar-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 a {
@@ -31,30 +32,28 @@ a:hover {
   text-decoration: none;
 }
 
-:focus {
+:focus-visible {
   outline: rgb(0 0 0 / 50%) solid 0.125rem;
   outline-offset: 0.125rem;
 }
 
-h1 {
-  display: flex;
-  align-items: center;
-  font-size: 1.5rem;
-}
-
-h1::after {
-  flex: 1;
-  margin-inline-start: 0.5rem;
-  content: '';
-  border: 1px solid $tertiary;
+// The skip link's target. It takes focus so the next Tab starts there, and a
+// ring around the whole page would point at nothing.
+#content:focus {
+  outline: none;
 }
 
 .site-footer {
-  margin-top: -60px !important;
-
   // The link sits in a line of small print, so it reads as part of it.
   a {
     color: inherit;
     text-decoration: underline;
+  }
+
+  .badges {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: 0.75rem 0 0;
   }
 }

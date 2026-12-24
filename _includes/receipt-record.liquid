@@ -1,0 +1,65 @@
+{%- comment -%}
+  The newest receipt, as a table. The page checks that there is one.
+{%- endcomment -%}
+{%- assign receipt = changeReceipts.latest.summary -%}
+<div class='record'>
+  <p class='record-head'>
+    <span class='label'>Latest receipt</span>
+    <a href='{{ changeReceipts.latest.url }}'>Open it</a>
+  </p>
+  <p class='record-subject'>
+    {{ changeReceipts.latest.subject | escape }}
+  </p>
+  <dl class='record-facts'>
+    <div>
+      <dt>Repository</dt>
+      <dd>{{ changeReceipts.latest.name }}</dd>
+    </div>
+    <div>
+      <dt>Commit</dt>
+      <dd>
+        <a href='{{ changeReceipts.latest.commitUrl }}'
+          ><code>{{ receipt.sha }}</code></a
+        >
+      </dd>
+    </div>
+    {%- if receipt.pullRequest %}
+      <div>
+        <dt>Pull request</dt>
+        <dd>
+          <a href='{{ changeReceipts.latest.repositoryUrl }}/pull/{{ receipt.pullRequest }}'
+            ><code>#{{ receipt.pullRequest }}</code></a
+          >
+        </dd>
+      </div>
+    {%- endif %}
+    <div>
+      <dt>Checks passed</dt>
+      <dd>{{ receipt.checksPassed }}</dd>
+    </div>
+    {%- if receipt.aiReview %}
+      <div>
+        <dt>AI review</dt>
+        <dd>{{ receipt.aiReview | escape }}</dd>
+      </div>
+    {%- endif %}
+    <div>
+      <dt>AI help</dt>
+      <dd>
+        {{ receipt.aiHelp | join: ', ' | default: 'None declared' | escape }}
+      </dd>
+    </div>
+    <div>
+      <dt>Signed off by</dt>
+      <dd>{{ receipt.signedOffBy | join: ', ' | escape }}</dd>
+    </div>
+    <div>
+      <dt>Public log entry</dt>
+      <dd>
+        <a href='https://search.sigstore.dev/?logIndex={{ receipt.logIndex }}'
+          ><code>{{ receipt.logIndex }}</code></a
+        >
+      </dd>
+    </div>
+  </dl>
+</div>

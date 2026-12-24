@@ -107,22 +107,8 @@ html {
 }
 
 .sdk-api .skip-link {
-  position: absolute;
-  inset-block-start: 0.5rem;
-  inset-inline-start: 0.5rem;
-  z-index: $zindex-tooltip;
-  padding: 0.5rem 1rem;
-  font-weight: 700;
   color: var(--sdk-ground);
   background-color: var(--sdk-ink);
-}
-
-.sdk-api .skip-link:not(:focus) {
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 html:not(.has-script) .sdk-needs-script {
@@ -730,21 +716,31 @@ html:not(.has-script) .sdk-needs-script {
 .doc-page.sdk-api
   .doc-prose
   pre
-  .token:is(.punctuation, .operator, .comment, .output, .shell-symbol) {
+  .token:is(
+    .punctuation,
+    .operator,
+    .entity,
+    .url,
+    .comment,
+    .prolog,
+    .cdata,
+    .output,
+    .shell-symbol
+  ) {
   color: var(--sdk-code);
 }
 
 .doc-page.sdk-api
   .doc-prose
   pre
-  .token:is(.keyword, .important, .tag, .deleted) {
+  .token:is(.keyword, .atrule, .selector, .important, .tag, .deleted) {
   color: var(--sdk-code-keyword);
 }
 
 .doc-page.sdk-api
   .doc-prose
   pre
-  .token:is(.string, .number, .boolean, .constant, .regex, .attr-value) {
+  .token:is(.string, .char, .number, .boolean, .constant, .regex, .attr-value) {
   color: var(--sdk-code-literal);
 }
 
@@ -761,6 +757,10 @@ html:not(.has-script) .sdk-needs-script {
     .inserted
   ) {
   color: var(--sdk-code-name);
+}
+
+.doc-page.sdk-api .doc-prose pre .token:is(.comment, .prolog, .cdata) {
+  font-style: italic;
 }
 
 .doc-page .doc-prose pre a {

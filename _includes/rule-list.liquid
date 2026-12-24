@@ -1,0 +1,16 @@
+{%- comment -%}
+  Every rule in the handbook, with what it says in a line.
+{%- endcomment -%}
+<ul class='work-list work-list-three'>
+  {%- for doc in collections.handbook %}
+    <li class='work-item'>
+      <h3 class='name'>
+        <a href='{{ doc.url }}'>{{ doc.data.title }}</a>
+      </h3>
+      <p class='what'>
+        {{ doc.data.key_point }}
+        {%- if doc.data.stub %} Not written yet.{% endif %}
+      </p>
+    </li>
+  {%- endfor %}
+</ul>

@@ -2,23 +2,24 @@
 layout: default
 body_classes:
   - doc-page
+skip_link: true
+script: outline
 ---
 {%- comment -%}
-  A page below the top level: it opens on the trail that leads to it.
+  A page to read that is not one of the docs. `wide` gives a page that is
+  mostly one table the whole width, and `shows_receipt` puts the newest receipt
+  beside a page that talks about them.
 {%- endcomment -%}
-<main class='flex-shrink-0'>
+<main class='flex-shrink-0' id='content' tabindex='-1'>
   <article>
-    <header class='doc-head'>
-      <div class='wrap'>
-        {% include 'breadcrumb.liquid' %}
-        <h1 class='doc-title'>{{ title }}</h1>
-      </div>
-    </header>
-
-    <div class='doc-body'>
-      <div class='wrap'>
-        <div class='doc-prose'>{{ content }}</div>
-      </div>
+    {% include 'page-head.liquid' %}
+    <div class='wrap reading{% if wide %} reading-wide{% endif %}'>
+      <div class='doc-prose'>{{ content }}</div>
+      {%- if shows_receipt and changeReceipts.latest.summary -%}
+        {% include 'receipt-record.liquid' %}
+      {%- elsif wide != true -%}
+        {% include 'on-this-page.liquid' %}
+      {%- endif -%}
     </div>
   </article>
 </main>

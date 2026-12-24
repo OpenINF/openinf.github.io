@@ -14,9 +14,12 @@
  * so no repository has to give the portal access, nor the portal them.
  * `GH_TOKEN` is sent when set, for its higher rate limit.
  *
- * A fetch that fails, such as one made offline, leaves a note saying so,
- * and the site builds without receipts. With `CHANGE_RECEIPTS_REQUIRED` set
- * to `true`, as the deploy workflow sets it, the failure stops the build
+ * When GitHub will not answer, as it stops doing after sixty requests an
+ * hour from a build with no token, the copies the published site serves are
+ * read instead, and put through the same checks. When those cannot be read
+ * either, such as offline, the build leaves a note saying so, and the site
+ * is built without receipts. With `CHANGE_RECEIPTS_REQUIRED` set
+ * to `true`, as the deploy workflow sets it, GitHub's refusal stops the build
  * instead: the site that gets published must not quietly lose its receipts.
  * A receipt from our own workflow that fails its checks stops the build
  * either way: something signed in our name is wrong, or the checks are.
@@ -32,6 +35,11 @@ import { existsSync } from 'node:fs';
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import {
+  attestationReader,
+  type CommitReader,
+  publishedReader,
+} from '@openinf/portal/build/attestations';
 import { commitObjectDigest } from '@openinf/portal/build/receipt';
 import {
   CACHE_DIR,
@@ -45,6 +53,8 @@ import {
   type ReceiptData,
   type ReceiptRepository,
   type ReceiptSource,
+  repositoryUrl,
+  SITE_ORIGIN,
   trustMaterialFrom,
 } from '@openinf/portal/build/receipt-pages';
 import { getTrustedRoot } from '@sigstore/tuf';
@@ -74,6 +84,15 @@ const gitBytes = async (args: string[]) =>
       maxBuffer: 64 * 1024 * 1024,
     })
   ).stdout;
+
+/**
+ * The digest a commit's receipt is about.
+ * @param {string} dir The clone.
+ * @param {string} sha The commit.
+ * @returns {Promise<string>} The SHA-256 of the commit object, in hex.
+ */
+const digestOf = async (dir: string, sha: string) =>
+  commitObjectDigest(await gitBytes(['-C', dir, 'cat-file', 'commit', sha]));
 
 /**
  * Brings a clone of the source's branch up to date, holding commits and no
@@ -160,77 +179,6 @@ async function landedCommits(
     .filter(Boolean);
 }
 
-type Attestation = {
-  bundle: unknown;
-  // biome-ignore lint/style/useNamingConvention: GitHub's name
-  bundle_url?: string;
-};
-
-/**
- * The headers, with `GH_TOKEN` added when there is one. Asking without a
- * token is limited to sixty questions an hour, counted by address, and a
- * hosted runner's address is shared.
- * @param {Record<string, string>} headers The rest.
- * @returns {Record<string, string>} The headers to send.
- */
-const withToken = (headers: Record<string, string>) =>
-  process.env.GH_TOKEN
-    ? { ...headers, authorization: `Bearer ${process.env.GH_TOKEN}` }
-    : headers;
-
-/**
- * Every attestation GitHub keeps in the repository for a digest.
- * @param {ReceiptSource} source The repository.
- * @param {string} digest The SHA-256, in hex.
- * @returns {Promise<Attestation[]>} Them, or none.
- */
-async function attestationsFor(source: ReceiptSource, digest: string) {
-  const found: Attestation[] = [];
-  const headers: Record<string, string> = {
-    accept: 'application/vnd.github+json',
-    'x-github-api-version': '2022-11-28',
-    'user-agent': 'openinf-portal-receipts',
-  };
-
-  let next: string | null =
-    `https://api.github.com/repos/${source.repository}/attestations/sha256:${digest}?per_page=100`;
-
-  let first = true;
-
-  while (next !== null) {
-    const authorized = process.env.GH_TOKEN !== undefined;
-    let response = await fetch(next, { headers: withToken(headers) });
-
-    // A workflow's token belongs to its own repository. GitHub may turn it
-    // away for another one's data, which is public anyway, and answers some
-    // requests it will not serve as not found: so a refusal, or a "none"
-    // given to a token, is asked again without one before it is believed.
-    if (authorized && [401, 403, 404].includes(response.status)) {
-      response = await fetch(next, { headers });
-    }
-
-    // GitHub answers a digest with no attestations as not found. A later
-    // page that is not found is a list cut short, not an empty one.
-    if (response.status === 404 && first) break;
-    if (!response.ok) {
-      throw new Error(`${response.status} ${response.statusText} from ${next}`);
-    }
-
-    const body = (await response.json()) as { attestations?: Attestation[] };
-
-    found.push(...(body.attestations ?? []));
-    first = false;
-    next =
-      // A target cannot hold `<`. Stopping at one keeps a long run of them
-      // from being scanned again from each, in quadratic time.
-      /<([^<>]+)>;\s*rel="next"/.exec(
-        response.headers.get('link') ?? ''
-      )?.[1] ?? null;
-  }
-
-  return found;
-}
-
 /**
  * Runs `work` over `items`, a few at a time, keeping their order.
  * @param {T[]} items The inputs.
@@ -270,17 +218,22 @@ async function inBatches<T, R>(items: T[], work: (item: T) => Promise<R>) {
  * @param {ReceiptSource} source The repository.
  * @param {string} sha The commit.
  * @param {TrustMaterial} trust Sigstore's trust root.
- * @returns {Promise<ReceiptCommit>} The commit.
+ * @param {CommitReader} attestationsFor Finds a commit's attestations.
+ * @returns {Promise<ReceiptCommit | null>} The commit, or `null` for one
+ *   that nothing is known about yet.
  */
 async function commitWithReceipts(
   dir: string,
   source: ReceiptSource,
   sha: string,
-  trust: TrustMaterial
-): Promise<Omit<ReceiptCommit, 'beforeSigning'>> {
-  const digest = commitObjectDigest(
-    await gitBytes(['-C', dir, 'cat-file', 'commit', sha])
-  );
+  trust: TrustMaterial,
+  attestationsFor: CommitReader
+): Promise<Omit<ReceiptCommit, 'beforeSigning'> | null> {
+  const digest = await digestOf(dir, sha);
+  const attestations = await attestationsFor(sha, digest);
+
+  if (attestations === null) return null;
+
   const [committedAt = '', subject = ''] = (
     await git(['-C', dir, 'log', '-1', '--format=%cI%x00%s', sha])
   )
@@ -288,7 +241,7 @@ async function commitWithReceipts(
     .split('\0');
   const receipts: CheckedReceipt[] = [];
 
-  for (const attestation of await attestationsFor(source, digest)) {
+  for (const attestation of attestations) {
     try {
       receipts.push(
         checkReceipt({
@@ -325,11 +278,34 @@ async function commitWithReceipts(
   return { sha, subject, committedAt, receipts };
 }
 
+/** Prepares to read one source's receipts, given a clone of it. */
+type ReaderFor = (
+  source: ReceiptSource,
+  dir: string,
+  firstReceipt: string
+) => Promise<CommitReader>;
+
+/** Reads receipts from GitHub, which has each as soon as it is signed. */
+const fromGitHub: ReaderFor = async (source, dir, firstReceipt) => {
+  const read = await attestationReader({
+    repository: source.repository,
+    knownDigest: await digestOf(dir, firstReceipt),
+    token: process.env.GH_TOKEN,
+  });
+
+  return (_sha, digest) => read(digest);
+};
+
+/** Reads the copies the published site serves, as of its last deploy. */
+const fromPublishedSite: ReaderFor = (source) =>
+  publishedReader({ list: `${SITE_ORIGIN}${repositoryUrl(source)}` });
+
 /**
  * Everything, for every source.
+ * @param {ReaderFor} readerFor Where to read receipts from.
  * @returns {Promise<ReceiptData>} What the build needs.
  */
-async function fetchAll(): Promise<ReceiptData> {
+async function fetchAll(readerFor: ReaderFor): Promise<ReceiptData> {
   // A fresh trust root, through Sigstore's TUF repository, so a key that
   // was rotated out or revoked is not trusted here a day longer than there.
   const trust = trustMaterialFrom(await getTrustedRoot());
@@ -354,13 +330,30 @@ async function fetchAll(): Promise<ReceiptData> {
       );
     }
 
+    const attestationsFor = await readerFor(source, dir, source.firstReceipt);
+
     // A commit in the history of the one that brought the workflow, other
     // than that one, landed before there was anything to sign it.
-    const commits = await inBatches(shas, async (sha) => ({
-      ...(await commitWithReceipts(dir, source, sha, trust)),
-      beforeSigning:
-        since !== null && sha !== since && (await isAncestor(dir, sha, since)),
-    }));
+    const found = await inBatches(shas, async (sha) => {
+      const commit = await commitWithReceipts(
+        dir,
+        source,
+        sha,
+        trust,
+        attestationsFor
+      );
+
+      return (
+        commit && {
+          ...commit,
+          beforeSigning:
+            since !== null &&
+            sha !== since &&
+            (await isAncestor(dir, sha, since)),
+        }
+      );
+    });
+    const commits = found.filter((commit) => commit !== null);
 
     repositories.push({ ...source, commits });
     console.log(
@@ -389,10 +382,21 @@ await mkdir(CACHE_DIR, { recursive: true });
  */
 const receiptsOrNone = async (): Promise<ReceiptData> => {
   try {
-    return await fetchAll();
+    return await fetchAll(fromGitHub);
   } catch (error) {
     if (error instanceof ReceiptCheckError) throw error;
     if (process.env.CHANGE_RECEIPTS_REQUIRED === 'true') throw error;
+
+    console.warn(
+      `GitHub did not hand over the receipts; reading the copies on ${SITE_ORIGIN}.`
+    );
+    console.warn(error);
+  }
+
+  try {
+    return await fetchAll(fromPublishedSite);
+  } catch (error) {
+    if (error instanceof ReceiptCheckError) throw error;
 
     console.warn(
       'Change receipts could not be fetched; building without them.'

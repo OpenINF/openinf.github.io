@@ -174,13 +174,19 @@ for (const { file, found } of WORKFLOWS) {
 }
 
 test('check-vendored answers "could not compare" with a code node never picks', async () => {
-  // A workspace holding the task and none of the files it compares, so it
-  // answers without reaching the network.
+  // A workspace holding the task, what it imports, and none of the files it
+  // compares, so it answers without reaching the network.
   const cwd = await mkdtemp(join(tmpdir(), 'check-answers-test-'));
   const task = join(cwd, 'build/tasks/check-vendored.mts');
 
   try {
-    await cp(join(root, 'build/tasks/check-vendored.mts'), task);
+    for (const file of [
+      'build/shared/health-files.mts',
+      'build/tasks/check-vendored.mts',
+      'package.json',
+    ]) {
+      await cp(join(root, file), join(cwd, file));
+    }
 
     const status = spawnSync(process.execPath, [task], {
       cwd,

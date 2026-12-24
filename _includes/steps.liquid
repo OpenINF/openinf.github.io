@@ -1,0 +1,20 @@
+{%- if earlier or later %}
+  <nav class='steps' aria-label='{{ label }}'>
+    <div class='wrap'>
+      <div class='steps-grid'>
+        {%- if earlier %}
+          <a class='step' href='{{ earlier.url }}'>
+            <span class='step-dir'>{{ earlier_label }}</span>
+            <span class='step-title'>{{ earlier.data.title }}</span>
+          </a>
+        {%- endif %}
+        {%- if later %}
+          <a class='step step-next' href='{{ later.url }}'>
+            <span class='step-dir'>{{ later_label }}</span>
+            <span class='step-title'>{{ later.data.title }}</span>
+          </a>
+        {%- endif %}
+      </div>
+    </div>
+  </nav>
+{%- endif -%}

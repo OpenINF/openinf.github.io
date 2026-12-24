@@ -514,6 +514,12 @@ test('linkHeadings and outlineOf agree on a page’s headings', () => {
   ]);
 });
 
+test('outlineOf reads a heading Markdown made focusable', () => {
+  deepStrictEqual(outlineOf('<p>x</p><h2 id="a" tabindex="-1">A</h2>'), [
+    { id: 'a', text: 'A', depth: 1 },
+  ]);
+});
+
 test('a heading or a code block that never ends does not slow a page', () => {
   const headings = '<h2 id="">a'.repeat(50_000);
   const blocks = '<pre><code class="language-ts">a'.repeat(50_000);

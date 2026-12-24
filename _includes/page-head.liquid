@@ -1,0 +1,22 @@
+{%- comment -%}
+  What every page but the front one opens on. A layout or a page can set
+  `lede` for the line beside the title; a handbook rule has its Key Point, and
+  the rest say what they are for in their description.
+{%- endcomment -%}
+{%- assign head_lede = lede | default: key_point | default: description -%}
+<header class='masthead masthead-page'>
+  <div class='masthead-ring' aria-hidden='true'>
+    {% include 'assets/img/ring.svg' %}
+  </div>
+  <div class='wrap'>
+    {% include 'breadcrumb.liquid' %}
+    <div class='masthead-grid'>
+      <h1 class='masthead-title{% if title.size > 40 %} masthead-title-long{% endif %}'>
+        {{- title -}}
+      </h1>
+      {%- if head_lede %}
+        <p class='masthead-lede'>{{ head_lede }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</header>

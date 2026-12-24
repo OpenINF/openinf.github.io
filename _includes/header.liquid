@@ -19,6 +19,7 @@
     <div class='container-fluid'>
       <a class='navbar-brand' href='/'>
         {% include 'assets/img/logogram-color.svg' %}
+        <span class='navbar-name'>OpenINF</span>
       </a>
       <button
         id='sidebar-toggle'
@@ -70,9 +71,6 @@
                 aria-current='page'
               {% endif %}
             >
-              <span class='nav-link-index' aria-hidden='true'
-                >0{{ forloop.index -}}
-              </span>
               <span class='nav-link-text'>{{ link.text }}</span>
             </a>
           </li>

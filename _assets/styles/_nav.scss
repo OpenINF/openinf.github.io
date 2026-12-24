@@ -41,6 +41,32 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   outline-color: $body-bg;
 }
 
+// The same for the navbar, whose links Bootstrap gives a faint glow instead.
+// Inside the edge, because the navbar touches the top of the window.
+.site-header
+  .navbar
+  :is(.navbar-brand, .nav-link, .navbar-toggler):focus-visible {
+  outline: 2px solid $body-bg;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+// The first thing the Tab key reaches, and out of sight until it does.
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: $zindex-tooltip;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  color: $body-color;
+  background-color: $body-bg;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
 // Under the navbar, so the button keeps its place and the panel never
 // crosses it. Ink, like every surface that meets the navbar head-on.
 .sidebar {
@@ -86,18 +112,13 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   min-height: 100%;
 }
 
-// The label voice `.tail-title` and `.install-label` use.
 .sidebar-kicker {
   padding: 1.5rem 1.75rem 0.5rem;
-  font-family: $font-family-monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: 0.875rem;
   color: $tertiary;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
 }
 
-// Two spans need their own alignment, and 56px clears the 48px tap target.
+// Aligned by hand, and 56px clears the 48px tap target.
 .sidebar .nav-link {
   display: flex;
   gap: 0.875rem;
@@ -119,22 +140,12 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   background-color: rgba($body-bg, 0.06);
 }
 
-// The numbered voice `.area-num` uses on the home page. `aria-hidden`, so
-// the number stays out of the link's name.
-.sidebar .nav-link-index {
-  font-family: $font-family-monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: $tertiary;
-}
-
 // Color backs up the border and `aria-current`; it never stands alone.
 .sidebar .nav-link.active {
   background-color: rgba($primary, 0.1);
   border-inline-start-color: $primary;
 }
 
-.sidebar .nav-link.active .nav-link-index,
 .sidebar .nav-link.active .nav-link-text {
   color: tint-color($primary, 30%);
 }
@@ -147,9 +158,8 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   align-items: center;
   padding: 1.25rem 1.75rem;
   margin-top: auto;
-  font-family: $font-family-monospace;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: rgba($body-bg, 0.6);
   border-block-start: 1px solid rgba($body-bg, 0.14);
 }

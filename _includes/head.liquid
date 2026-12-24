@@ -38,6 +38,13 @@
     ></script>
   {%- endif -%}
   <link
+    rel='preload'
+    as='font'
+    type='font/woff2'
+    href='/assets/fonts/geist.woff2'
+    crossorigin
+  >
+  <link
     rel='stylesheet'
     href='/assets/styles/main{% if env == "production" %}.min{% endif %}.css'
   >
@@ -59,6 +66,36 @@
   {% endif %}
   {% if head_include %}{% include head_include %}{% endif %}
   <link rel='canonical' href='{{ siteUrl }}{{ page.url }}'>
+  <link
+    rel='alternate'
+    type='application/atom+xml'
+    title='{{ siteTitle }} news'
+    href='/feed.xml'
+  >
+  {%- comment -%}
+    What a chat or a social network shows when somebody shares the page.
+  {%- endcomment -%}
+  {%- assign card_text = description
+    | default: excerpt
+    | default: siteDescription
+  -%}
+  {%- assign card_title = page_title | default: title -%}
+  {%- if page.url == '/' -%}
+    {%- assign card_title = siteTitle -%}
+  {%- endif -%}
+  <meta property='og:site_name' content='{{ siteTitle }}'>
+  <meta
+    property='og:type'
+    content='{% if category %}article{% else %}website{% endif %}'
+  >
+  <meta property='og:title' content='{{ card_title | escape_once }}'>
+  <meta property='og:description' content='{{ card_text | escape_once }}'>
+  <meta property='og:url' content='{{ siteUrl }}{{ page.url }}'>
+  <meta property='og:image' content='{{ siteUrl }}/assets/img/social-card.png'>
+  <meta property='og:image:width' content='1200'>
+  <meta property='og:image:height' content='630'>
+  <meta property='og:image:alt' content='The OpenINF logo'>
+  <meta name='twitter:card' content='summary_large_image'>
   {% if page.url == '/' %}
     <script type='application/ld+json'>
       {
