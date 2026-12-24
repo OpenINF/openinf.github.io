@@ -492,6 +492,7 @@
 .install-note code {
   font-family: var(--mono);
   font-size: 0.8125rem;
+  color: var(--ink); /* the framework's pink is too faint on this ground */
 }
 
 /* --- Shared section furniture --------------------------------------- */
@@ -525,7 +526,7 @@
   color: var(--parchment);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background-color: var(--tertiary);
+  background-color: #6b5f56; /* the tertiary, dark enough to read on */
 }
 
 .home .latest-date {
