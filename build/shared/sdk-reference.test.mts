@@ -13,6 +13,7 @@ import {
   importedNames,
   kindOf,
   liftFacts,
+  liftStability,
   linkCode,
   linkedTypes,
   linkHeadings,
@@ -89,6 +90,89 @@ describe('liftFacts', () => {
   });
 });
 
+describe('liftStability', () => {
+  const code = fence('function a(): void;');
+
+  test('takes a deprecation out from under the parameters', () => {
+    deepStrictEqual(
+      liftStability(
+        `${code}\n\nDoes a.\n\n## Deprecated\n\nUse [b](b.md)\ninstead.\n\n## Example\n\nx`
+      ),
+      {
+        content: `${code}\n\nDoes a.\n\n## Example\n\nx`,
+        stability: 'Deprecated',
+        notice: '**Deprecated.** Use [b](b.md)\ninstead.',
+      }
+    );
+    strictEqual(
+      liftStability('Does a.\n\n## Deprecated\n\nUse b.\n').content,
+      'Does a.\n\n'
+    );
+  });
+
+  test('takes out the line above what an experiment does', () => {
+    const { content, stability } = liftStability(
+      `${code}\n\n**\`Experimental\`**\n\nDoes a.\n`
+    );
+    strictEqual(content, `${code}\n\nDoes a.\n`);
+    strictEqual(stability, 'Experimental');
+  });
+
+  test('says once what holds for every overload', () => {
+    const overload = (rest: string) =>
+      `## Call Signature\n\n${code}\n\n${rest}\n\n`;
+    const old = overload('Does a.\n\n### Deprecated\n\nUse b.');
+    const fresh = overload('**`Experimental`**\n\nDoes a.');
+    const plain = overload('Does a.');
+
+    strictEqual(liftStability(old + old).stability, 'Deprecated');
+    strictEqual(liftStability(old + old).content.includes('Use b.'), false);
+    strictEqual(liftStability(fresh + fresh).content, plain + plain);
+    for (const page of [old + plain, fresh + plain]) {
+      deepStrictEqual(liftStability(page), {
+        content: page,
+        stability: '',
+        notice: '',
+      });
+    }
+  });
+
+  test('leaves with a member what is about that member', () => {
+    for (const page of [
+      'Is a.\n\n## Methods\n\n### b()\n\n**`Experimental`**\n\nDoes b.\n',
+      'Is a.\n\n## Methods\n\n### b()\n\n#### Deprecated\n\nUse c.\n',
+    ]) {
+      deepStrictEqual(liftStability(page), {
+        content: page,
+        stability: '',
+        notice: '',
+      });
+    }
+
+    const both =
+      '**`Experimental`**\n\nIs a.\n\n## Methods\n\n### b()\n\n**`Experimental`**\n\nDoes b.\n';
+    strictEqual(
+      liftStability(both).content,
+      'Is a.\n\n## Methods\n\n### b()\n\n**`Experimental`**\n\nDoes b.\n'
+    );
+  });
+
+  test('points to a deprecation that says more than one paragraph', () => {
+    for (const more of [
+      `\n${code}\n`,
+      `\nMigration steps:\n\n${code}\n`,
+      '\nIt is faster.\n\n## Example\n\nx\n',
+      '\n- One.\n- Two.\n',
+    ]) {
+      const page = `Does a.\n\n## Deprecated\n\nUse b.\n${more}`;
+      const { content, stability, notice } = liftStability(page);
+      strictEqual(content, page);
+      strictEqual(stability, 'Deprecated');
+      match(notice, /\(#deprecated\)/);
+    }
+  });
+});
+
 test('numberOverloads numbers several and leaves one alone', () => {
   const one = '## Call Signature\n\na\n\n';
   strictEqual(numberOverloads(one), one);
@@ -141,6 +225,10 @@ describe('summaryOf', () => {
       strictEqual(summaryOf(`${rule}\n\nReads values.\n`), 'Reads values.');
     }
     strictEqual(summaryOf('***Reads*** values.\n'), '***Reads*** values.');
+  });
+
+  test('is not the line that marks an experiment', () => {
+    strictEqual(summaryOf('**`Experimental`**\n\nReads it.\n'), 'Reads it.');
   });
 
   test('is empty for a page that opens on a table', () => {

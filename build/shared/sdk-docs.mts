@@ -93,7 +93,10 @@ export function stripTypeDocChrome(markdown: string) {
     return {
       // TypeDoc escapes a heading's Markdown punctuation, as in `Guard\<T\>`,
       // but the title is printed as plain text, where a backslash would show.
-      title: heading[1].replace(/\\([!-/:-@[-`{-~])/g, '$1'),
+      // One in strikethrough is deprecated, which the page says in words.
+      title: heading[1]
+        .replace(/^~~(.+)~~$/, '$1')
+        .replace(/\\([!-/:-@[-`{-~])/g, '$1'),
       content: content.slice(heading[0].length),
     };
   }

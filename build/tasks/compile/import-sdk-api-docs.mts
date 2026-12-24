@@ -34,12 +34,14 @@ import {
   importedNames,
   kindOf,
   liftFacts,
+  liftStability,
   linkedTypes,
   listEntry,
   membersOf,
   nameIn,
   numberOverloads,
   plainText,
+  type Stability,
   type SymbolCard,
   summaryOf,
 } from '@openinf/portal/build/sdk-reference';
@@ -246,6 +248,10 @@ const readRelease = async (directory: string) => {
   return { ...artifact, urls, pages, navigation };
 };
 
+/** A summary that says so first if its symbol is not one to rely on. */
+const warned = (stability: Stability, summary: string) =>
+  stability === '' ? summary : `${stability}. ${summary}`.trim();
+
 const releases: Awaited<ReturnType<typeof readRelease>>[] = [];
 for (const directory of artifactDirectories) {
   releases.push(await readRelease(directory));
@@ -273,7 +279,7 @@ for (const release of releases) {
           package: packageOf(source),
           source,
           url,
-          summary: summaryOf(content),
+          summary: warned(liftStability(content).stability, summaryOf(content)),
         },
       ])
   );
@@ -308,17 +314,22 @@ for (const release of releases) {
 
   for (const { source, content, heading, url } of pages) {
     const card = cards.get(source);
-    const facts = liftFacts(content);
+    const settled = liftStability(content);
+    const facts = liftFacts(settled.content);
     const at = order.findIndex((node) => node.url === url);
     const beside = (node?: NavigationNode) =>
       at === -1 || node === undefined
         ? undefined
         : { title: node.title, url: node.url };
     const name = nameIn(heading);
+    const notice =
+      settled.notice === ''
+        ? ''
+        : `<div class="sdk-notice">\n\n${settled.notice}\n\n</div>\n\n`;
     const body =
       source === 'README.md' && packages.length > 0
         ? withPackages(facts.content, packages)
-        : facts.content;
+        : `${notice}${facts.content}`;
 
     await write(
       pathJoin(collectionDir, version, portalPath(source)),

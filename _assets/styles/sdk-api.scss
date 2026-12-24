@@ -578,6 +578,10 @@ html:not(.has-script) .sdk-needs-script {
   border-radius: 4px;
 }
 
+.doc-page.sdk-api .doc-prose .sdk-notice p {
+  margin-block: 0;
+}
+
 /* --- Prose ---------------------------------------------------------------
   The documentation's own, closed up. A handbook is read from the top; here
   the signature, the parameters and the example should be in one glance.

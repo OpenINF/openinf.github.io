@@ -91,6 +91,13 @@ describe('stripTypeDocChrome', () => {
     );
   });
 
+  test('leaves the strikethrough off a deprecated symbol’s title', () => {
+    deepStrictEqual(stripTypeDocChrome('# ~~Function: isOld()~~\n\nOld.\n'), {
+      title: 'Function: isOld()',
+      content: 'Old.\n',
+    });
+  });
+
   test('handles a package readme with an HTML h1', () => {
     deepStrictEqual(
       stripTypeDocChrome(
