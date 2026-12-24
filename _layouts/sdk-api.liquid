@@ -10,6 +10,8 @@ skip_link: true
 stylesheet: sdk-api
 script: sdk-api
 head_include: sdk-api-head.liquid
+# Not `content`, which is the anchor of a property by that name.
+main_id: sdk-content
 ---
 {%- assign release = sdkApi.versions | where: 'version', api_version | first -%}
 {%- assign body = content
@@ -257,7 +259,7 @@ head_include: sdk-api-head.liquid
       }
     </script>
 
-    <main id='content' class='sdk-main' tabindex='-1'>
+    <main id='{{ main_id }}' class='sdk-main' tabindex='-1'>
       <article>
         {%- if api_latest -%}
           <p class='sdk-notice'>

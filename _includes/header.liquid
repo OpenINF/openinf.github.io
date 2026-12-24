@@ -9,7 +9,9 @@
   {%- endif -%}
 {%- endfor -%}
 {%- if skip_link -%}
-  <a class='skip-link' href='#content'>Skip to the content</a>
+  <a class='skip-link' href='#{{ main_id | default: 'content' }}'
+    >Skip to the content</a
+  >
 {%- endif -%}
 <header class='site-header'>
   <nav
