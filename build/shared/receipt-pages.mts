@@ -534,7 +534,7 @@ export const escapeHtml = (value: unknown) =>
   String(value).replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
 
 /** The site's own origin, which a path on it resolves against. */
-const SITE_ORIGIN = 'https://open.inf.is';
+export const SITE_ORIGIN = 'https://open.inf.is';
 
 /**
  * Whether an address is one a reader can safely follow: HTTPS, a path on

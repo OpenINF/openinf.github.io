@@ -14,6 +14,11 @@
  * So the token is tried first on a digest that is known to have an
  * attestation. A token that can see that one can see the rest of the
  * repository's, and its "not found" is then the answer.
+ *
+ * A build with no token at all, such as a pull request's preview, soon runs
+ * out of anonymous requests. The published site serves a copy of every
+ * bundle and has no such limit, so those can be read from there instead. A
+ * copy is no less trustworthy: whoever reads it still checks its signature.
  */
 
 /** One attestation, as GitHub returns it. */
@@ -112,5 +117,71 @@ export async function attestationReader({
     }
 
     return found;
+  };
+}
+
+/**
+ * Every attestation known for a commit, or `null` for a commit the place
+ * asked has not heard of yet.
+ */
+export type CommitReader = (
+  sha: string,
+  digest: string
+) => Promise<Attestation[] | null>;
+
+/**
+ * Prepares to read one repository's receipts from the published site. Its
+ * list names every commit the last deploy knew, so a commit that is not on
+ * it is one nothing can be said about yet, not one without a receipt.
+ * @param {object} options What to read, and how.
+ * @param {string} options.list The address of the repository's list there.
+ * @param {Function} [options.request] What to make requests with.
+ * @returns {Promise<CommitReader>} Reads the receipts for a commit.
+ */
+export async function publishedReader({
+  list,
+  request = fetch,
+}: {
+  list: string;
+  request?: typeof fetch;
+}): Promise<CommitReader> {
+  const get = async (url: string) => {
+    const response = await request(url, {
+      headers: { 'user-agent': HEADERS['user-agent'] },
+    });
+
+    if (!response.ok && response.status !== 404) {
+      throw new Error(`${response.status} ${response.statusText} from ${url}`);
+    }
+
+    return response;
+  };
+
+  const page = await get(list);
+
+  if (!page.ok) throw new Error(`${page.status} from ${list}`);
+
+  const html = await page.text();
+  const { pathname } = new URL(list);
+
+  return async (sha) => {
+    if (!html.includes(`/commit/${sha}`)) return null;
+    if (!html.includes(`${pathname}${sha}/`)) return [];
+
+    const found: Attestation[] = [];
+
+    for (;;) {
+      const url = `${list}${sha}/receipt-${found.length + 1}.sigstore.json`;
+      const response = await get(url);
+
+      if (response.ok) {
+        found.push({ bundle: await response.json() });
+        continue;
+      }
+      // The list says there is a receipt, so the first cannot be missing.
+      if (found.length === 0) throw new Error(`404 from ${url}`);
+
+      return found;
+    }
   };
 }

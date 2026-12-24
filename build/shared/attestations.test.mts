@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { attestationReader } from '@openinf/portal/build/attestations';
+import {
+  attestationReader,
+  publishedReader,
+} from '@openinf/portal/build/attestations';
 
 const KNOWN = 'a'.repeat(64);
 const SIGNED = 'b'.repeat(64);
@@ -102,5 +105,57 @@ describe('attestationReader', () => {
 
     const cut = await pages(status(404));
     await assert.rejects(cut.read(SIGNED), /^Error: 404 /);
+  });
+});
+
+describe('publishedReader', () => {
+  const list = 'https://open.inf.is/receipts/example/';
+  const signed = 'd'.repeat(40);
+  const unsigned = 'e'.repeat(40);
+  const unlisted = 'f'.repeat(40);
+  const page = [signed, unsigned]
+    .map((sha) => `<a href=https://github.com/OpenINF/example/commit/${sha}>`)
+    .concat(`<a href=/receipts/example/${signed}/>read</a>`)
+    .join('');
+
+  /** Runs a reader against a pretend site holding these files. */
+  const readerOf = (files: Record<string, Response>) =>
+    publishedReader({
+      list,
+      request: ((url: string) =>
+        Promise.resolve(files[url] ?? status(404))) as typeof fetch,
+    });
+
+  it('reads every receipt a listed commit has', async () => {
+    const read = await readerOf({
+      [list]: new Response(page),
+      [`${list}${signed}/receipt-1.sigstore.json`]: Response.json('one'),
+      [`${list}${signed}/receipt-2.sigstore.json`]: Response.json('two'),
+    });
+
+    assert.deepEqual(await read(signed, SIGNED), [
+      { bundle: 'one' },
+      { bundle: 'two' },
+    ]);
+  });
+
+  it('tells a commit without a receipt from one not listed yet', async () => {
+    const read = await readerOf({ [list]: new Response(page) });
+
+    assert.deepEqual(await read(unsigned, SIGNED), []);
+    assert.equal(await read(unlisted, SIGNED), null);
+  });
+
+  it('never takes a missing file or a fault for an empty answer', async () => {
+    const missing = await readerOf({ [list]: new Response(page) });
+    await assert.rejects(missing(signed, SIGNED), /^Error: 404 /);
+
+    const faulty = await readerOf({
+      [list]: new Response(page),
+      [`${list}${signed}/receipt-1.sigstore.json`]: status(503),
+    });
+    await assert.rejects(faulty(signed, SIGNED), /^Error: 503 /);
+
+    await assert.rejects(readerOf({}), /^Error: 404 /);
   });
 });
