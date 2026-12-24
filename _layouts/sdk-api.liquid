@@ -6,107 +6,452 @@ body_classes:
   - sdk-api
   - sdk-section
 editable: false
+skip_link: true
+stylesheet: sdk-api
+script: sdk-api
+head_include: sdk-api-head.liquid
 ---
 {%- assign release = sdkApi.versions | where: 'version', api_version | first -%}
-<main class='flex-shrink-0'>
-  <article>
-    <header class='doc-head'>
-      <div class='wrap'>
-        <nav aria-label='Breadcrumb'>
-          <ol class='breadcrumb-list'>
-            <li class='breadcrumb-step'><a href='/'>Home</a></li>
-            <li class='breadcrumb-step'><a href='/docs/'>Docs</a></li>
-            <li class='breadcrumb-step'>
-              <a href='/docs/sdk/'>OpenINF SDK</a>
+{%- assign body = content
+  | sanitizeSdkHtml
+  | linkSdkCode: api_types, api_imports
+  | linkSdkHeadings
+-%}
+{%- assign outline = body | sdkOutline -%}
+{%- assign api_name = title | remove: '()' -%}
+{%- capture outline_links -%}
+  <ul class='sdk-toc-list'>
+    {%- for entry in outline -%}
+      <li class='sdk-toc-item sdk-toc-depth-{{ entry.depth }}'>
+        <a href='#{{ entry.id }}'>{{ entry.text }}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endcapture -%}
+<div class='sdk-shell flex-shrink-0' data-root='{{ release.root }}'>
+  {%- comment -%}
+    The site's own header scrolls away on these pages and this stays: what a
+    reader reaches for in a reference is the search, not the front page.
+  {%- endcomment -%}
+  <div class='sdk-bar' role='region' aria-label='Reference tools'>
+    <button
+      class='sdk-bar-button sdk-nav-open'
+      type='button'
+      popovertarget='sdk-nav'
+      aria-label='Browse the reference'
+    >
+      <svg viewBox='0 0 16 16' aria-hidden='true'>
+        <path d='M2 3.5h12M2 8h12M2 12.5h8' />
+      </svg>
+    </button>
+    <a class='sdk-bar-home' href='{{ release.root }}'>SDK</a>
+    {%- if api_editions.size > 1 -%}
+      <details class='sdk-versions'>
+        <summary aria-label='Version {{ api_version }}, choose another'>
+          {{- api_version -}}
+        </summary>
+        <ul>
+          {%- for edition in api_editions -%}
+            <li>
+              <a
+                href='{{ edition.url | escape }}'
+                {% if edition.version == api_version %}
+                  aria-current='true'
+                {% endif %}
+              >
+                {{- edition.version -}}
+              </a>
+              {%- if edition.moved %}
+                <small>no such page</small>
+              {%- endif -%}
             </li>
-            <li class='breadcrumb-step'>{{ api_version }}</li>
-          </ol>
-        </nav>
-        <p class='sdk-api-kicker'>API reference · {{ api_version }}</p>
-        <h1 class='doc-title'>{{ title | escape }}</h1>
+          {%- endfor -%}
+        </ul>
+      </details>
+    {%- else -%}
+      <span class='sdk-version'>{{ api_version }}</span>
+    {%- endif -%}
+    <button
+      class='sdk-search-open sdk-needs-script'
+      type='button'
+      aria-haspopup='dialog'
+      aria-keyshortcuts='/ Control+K Meta+K'
+    >
+      <svg viewBox='0 0 16 16' aria-hidden='true'>
+        <circle cx='7' cy='7' r='4.5' />
+        <path d='m10.5 10.5 3.5 3.5' />
+      </svg>
+      <span class='sdk-search-label'>
+        Search
+        <span class='sdk-search-count'>{{ release.symbols }} symbols</span>
+      </span>
+      <kbd aria-hidden='true'>/</kbd>
+    </button>
+    <button
+      class='sdk-bar-button sdk-theme sdk-needs-script'
+      type='button'
+      aria-label='Color theme: automatic'
+    >
+      <svg class='sdk-theme-auto' viewBox='0 0 16 16' aria-hidden='true'>
+        <circle cx='8' cy='8' r='5.5' />
+        <path class='is-solid' d='M8 2.5a5.5 5.5 0 0 1 0 11z' />
+      </svg>
+      <svg class='sdk-theme-light' viewBox='0 0 16 16' aria-hidden='true'>
+        <circle cx='8' cy='8' r='2.75' />
+        <path
+          d='M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3'
+        />
+      </svg>
+      <svg class='sdk-theme-dark' viewBox='0 0 16 16' aria-hidden='true'>
+        <path d='M13.5 9.5A5.75 5.75 0 0 1 6.5 2.5a5.75 5.75 0 1 0 7 7z' />
+      </svg>
+    </button>
+    <button
+      class='sdk-bar-button sdk-help-open sdk-needs-script'
+      type='button'
+      aria-label='Keyboard shortcuts'
+      aria-haspopup='dialog'
+      aria-keyshortcuts='?'
+    >
+      ?
+    </button>
+  </div>
+
+  <div class='sdk-grid'>
+    {%- comment -%}
+      A column where there is room for one and a drawer where there is not.
+      As a popover the drawer opens, closes on Escape or a press outside, and
+      gives the focus back, all without a script.
+
+      Every package is here, with the one this page belongs to opened to show
+      the symbols beside it. The script opens the others in place and filters
+      them; without it their names still lead to the same lists.
+    {%- endcomment -%}
+    <nav id='sdk-nav' class='sdk-nav' aria-label='API reference' popover>
+      <div class='sdk-nav-head'>
+        <input
+          class='sdk-nav-filter sdk-needs-script'
+          type='search'
+          placeholder='Filter'
+          aria-label='Filter the list of symbols'
+          aria-keyshortcuts='f'
+          autocomplete='off'
+          spellcheck='false'
+        >
+        <button
+          class='sdk-bar-button sdk-nav-close'
+          type='button'
+          popovertarget='sdk-nav'
+          popovertargetaction='hide'
+          aria-label='Close'
+        >
+          <svg viewBox='0 0 16 16' aria-hidden='true'>
+            <path d='m3.5 3.5 9 9M12.5 3.5l-9 9' />
+          </svg>
+        </button>
       </div>
-    </header>
-
-    <div class='doc-body'>
-      <div class='wrap sdk-api-grid'>
-        <div class='doc-prose'>{{ content | sanitizeSdkHtml }}</div>
-
-        {%- comment -%}
-          Every package, with the one this page belongs to opened beneath it to
-          show the symbols declared alongside it. TypeDoc's own theme keeps
-          that tree in a sidebar and expands it with script; a page here knows
-          its own package from its front matter, so the same reach costs none.
-          A closed package says how many symbols it holds, which its name does
-          not.
-        {%- endcomment -%}
-        {%- if release -%}
-          <nav class='sdk-api-nav' aria-label='API reference'>
-            <p class='sdk-api-nav-title'>Packages</p>
-            <ul class='sdk-api-nav-list'>
-              {%- for package in release.navigation -%}
-                {%- assign is_open = false -%}
-                {%- if package.title == api_package -%}
-                  {%- assign is_open = true -%}
-                {%- endif -%}
-                <li
-                  class='sdk-api-nav-package{% if is_open %} is-open{% endif %}'
+      <ul class='sdk-nav-top'>
+        <li>
+          <a
+            href='{{ release.root }}'
+            {% if page.url == release.root %}
+              aria-current='page'
+            {% endif %}
+            >Overview</a
+          >
+        </li>
+        {%- if release.symbols > 0 -%}
+          <li>
+            <a
+              href='{{ release.root }}all/'
+              {% if api_listing %}
+                aria-current='page'
+              {% endif %}
+              >All symbols</a
+            >
+          </li>
+        {%- endif -%}
+      </ul>
+      <ul class='sdk-nav-packages'>
+        {%- for package in release.navigation -%}
+          {%- assign is_open = false -%}
+          {%- if package.title == api_package -%}
+            {%- assign is_open = true -%}
+          {%- endif -%}
+          {%- assign symbols = 0 -%}
+          {%- for group in package.children -%}
+            {%- assign symbols = symbols | plus: group.children.size -%}
+          {%- endfor -%}
+          <li
+            class='sdk-nav-package'
+            data-package='{{ package.title | escape }}'
+          >
+            <div class='sdk-nav-row'>
+              {%- if package.url -%}
+                <a
+                  class='sdk-nav-name'
+                  href='{{ package.url | escape }}'
+                  {% if package.url == page.url %}
+                    aria-current='page'
+                  {% endif %}
                 >
-                  {%- if package.url -%}
-                    <a
-                      class='sdk-api-nav-package-name'
-                      href='{{ package.url | escape }}'
-                      {% if package.url == page.url %}
-                        aria-current='page'
-                      {% endif %}
-                    >
-                      {{- package.title | escape -}}
-                    </a>
-                  {%- else -%}
-                    <span class='sdk-api-nav-package-name'>
-                      {{- package.title | escape -}}
-                    </span>
+                  {{- package.title | remove_first: '@openinf/' | escape -}}
+                </a>
+              {%- else -%}
+                <span class='sdk-nav-name'>
+                  {{- package.title | escape -}}
+                </span>
+              {%- endif -%}
+              {%- if symbols > 0 -%}
+                <span class='sdk-nav-count'>{{ symbols }}</span>
+              {%- endif -%}
+            </div>
+            {%- if is_open -%}
+              <div class='sdk-nav-symbols'>
+                {%- for group in package.children -%}
+                  {%- if group.children -%}
+                    <p class='sdk-nav-group'>{{ group.title | escape }}</p>
+                    <ul>
+                      {%- for symbol in group.children -%}
+                        {%- if symbol.url -%}
+                          <li>
+                            <a
+                              class='sdk-kind-{{ symbol.label | downcase }}{% if symbol.isDeprecated %} is-deprecated{% endif %}'
+                              href='{{ symbol.url | escape }}'
+                              {% if symbol.url == page.url %}
+                                aria-current='page'
+                              {% endif %}
+                            >
+                              {{- symbol.title | escape -}}
+                            </a>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
                   {%- endif -%}
-                  {%- if is_open -%}
-                    {%- for group in package.children -%}
-                      {%- if group.children -%}
-                        <p class='sdk-api-nav-group'>
-                          {{- group.title | escape -}}
-                        </p>
-                        <ul class='sdk-api-nav-symbols'>
-                          {%- for symbol in group.children -%}
-                            {%- if symbol.url -%}
-                              <li>
-                                <a
-                                  href='{{ symbol.url | escape }}'
-                                  {% if symbol.url == page.url %}
-                                    aria-current='page'
-                                  {% endif %}
-                                >
-                                  {{- symbol.title | escape -}}
-                                </a>
-                              </li>
-                            {%- endif -%}
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- else -%}
-                    {%- assign symbols = 0 -%}
-                    {%- for group in package.children -%}
-                      {%- assign symbols = symbols
-                        | plus: group.children.size
-                      -%}
-                    {%- endfor -%}
-                    {%- if symbols > 0 -%}
-                      <span class='sdk-api-nav-count'>{{ symbols }}</span>
-                    {%- endif -%}
-                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class='sdk-nav-none' role='status' hidden></p>
+    </nav>
+    <script>
+      // Before the first paint, so that the list is where the reader left it
+      // rather than jumping there. The page's own entry wins if it is out of
+      // sight.
+      {
+        const nav = document.getElementById('sdk-nav');
+        try {
+          nav.scrollTop = Number(sessionStorage.getItem('sdk-nav-scroll'));
+        } catch {}
+        const link = nav.querySelector('[aria-current=page]');
+        if (link) {
+          const box = nav.getBoundingClientRect();
+          const at = link.getBoundingClientRect();
+          if (at.top < box.top + 80 || at.bottom > box.bottom - 24) {
+            nav.scrollTop += at.top - box.top - box.height / 3;
+          }
+        }
+      }
+    </script>
+
+    <main id='content' class='sdk-main' tabindex='-1'>
+      <article>
+        {%- if api_latest -%}
+          <p class='sdk-notice'>
+            This page describes {{ api_version }}.
+            <a href='{{ api_latest.url | escape }}'>
+              {%- if api_latest.moved -%}
+                Go to {{ api_latest.version }}, the latest release
+              {%- else -%}
+                Read it for {{ api_latest.version }}, the latest release
+              {%- endif -%}
+            </a>
+          </p>
+        {%- endif -%}
+        <header class='sdk-head'>
+          {%- if api_kind -%}
+            <p class='sdk-kicker'>
+              <span class='sdk-kind sdk-kind-{{ api_kind | downcase }}'>
+                {{- api_kind -}}
+              </span>
+              in
+              <a
+                href='{{ release.root }}packages/{{ api_package | remove_first: '@openinf/' }}/'
+              >
+                {{- api_package -}}
+              </a>
+            </p>
+          {%- endif -%}
+          <h1 class='sdk-title'>{{ title | escape }}</h1>
+          {%- if api_kind -%}
+            <ul class='sdk-facts'>
+              {%- if api_since != blank -%}
+                <li>Since {{ api_since | escape }}</li>
+              {%- endif -%}
+              {%- if api_defined_in -%}
+                <li>
+                  <a href='{{ api_defined_in.url | escape }}'>Source</a>
                 </li>
-              {%- endfor -%}
+              {%- endif -%}
+              <li class='sdk-needs-script'>
+                <button
+                  type='button'
+                  data-copy="import {% if api_kind == 'Type' or api_kind == 'Interface' %}type {% endif %}{ {{ api_name | escape }} } from '{{ api_package }}';"
+                  data-copied='Import copied'
+                >
+                  Copy import
+                </button>
+              </li>
+              <li class='sdk-needs-script'>
+                <button
+                  type='button'
+                  data-copy-from='{{ page.url }}index.md'
+                  data-copied='Page copied as Markdown'
+                >
+                  Copy as Markdown
+                </button>
+              </li>
             </ul>
+          {%- endif -%}
+        </header>
+
+        {%- if outline.size > 1 -%}
+          <details class='sdk-toc-inline'>
+            <summary>On this page</summary>
+            <nav aria-label='On this page'>{{ outline_links }}</nav>
+          </details>
+        {%- endif -%}
+
+        <div class='doc-prose'>{{ body }}</div>
+      </article>
+
+      <footer class='sdk-foot'>
+        {%- if api_previous or api_next -%}
+          <nav class='sdk-pager' aria-label='Previous and next page'>
+            {%- if api_previous -%}
+              <a
+                class='sdk-pager-previous'
+                rel='prev'
+                href='{{ api_previous.url | escape }}'
+                aria-keyshortcuts='p'
+              >
+                <span>Previous</span>
+                {{ api_previous.title | escape }}
+              </a>
+            {%- endif -%}
+            {%- if api_next -%}
+              <a
+                class='sdk-pager-next'
+                rel='next'
+                href='{{ api_next.url | escape }}'
+                aria-keyshortcuts='n'
+              >
+                <span>Next</span>
+                {{ api_next.title | escape }}
+              </a>
+            {%- endif -%}
           </nav>
         {%- endif -%}
-      </div>
+        {%- unless api_listing -%}
+          <p class='sdk-foot-links'>
+            <a href='{{ page.url }}index.md'>View as Markdown</a>
+            <a
+              href='https://github.com/OpenINF/sdk/issues/new?title={{ 'Docs: ' | append: api_package | append: ' ' | append: title | url_encode }}&amp;body={{ siteUrl | append: page.url | url_encode }}'
+              >Report a problem with this page</a
+            >
+          </p>
+        {%- endunless -%}
+      </footer>
+    </main>
+
+    <aside class='sdk-toc'>
+      {%- if outline.size > 1 -%}
+        <nav aria-label='On this page'>
+          <p class='sdk-toc-title'>On this page</p>
+          {{ outline_links }}
+        </nav>
+      {%- endif -%}
+    </aside>
+  </div>
+
+  <dialog class='sdk-search' aria-label='Search the reference'>
+    <div class='sdk-search-field'>
+      <svg viewBox='0 0 16 16' aria-hidden='true'>
+        <circle cx='7' cy='7' r='4.5' />
+        <path d='m10.5 10.5 3.5 3.5' />
+      </svg>
+      <input
+        type='text'
+        role='combobox'
+        aria-label='Search the reference'
+        aria-expanded='false'
+        aria-controls='sdk-results'
+        aria-autocomplete='list'
+        placeholder='isString, gpd, or string -&gt; string'
+        autocomplete='off'
+        autocapitalize='off'
+        spellcheck='false'
+        enterkeyhint='go'
+      >
+      <button
+        class='sdk-search-close'
+        type='button'
+        aria-label='Esc, close the search'
+      >
+        Esc
+      </button>
     </div>
-  </article>
-</main>
+    <p class='sdk-search-heading' role='status'></p>
+    <div
+      id='sdk-results'
+      class='sdk-results'
+      role='listbox'
+      aria-label='Results'
+    ></div>
+    <p class='sdk-search-hints' aria-hidden='true'>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> to choose</span>
+      <span><kbd>Enter</kbd> to open</span>
+      <span><code>fn:</code> <code>type:</code> by kind</span>
+      <span><code>string -&gt; string</code> by signature</span>
+    </p>
+  </dialog>
+
+  <dialog class='sdk-help' aria-labelledby='sdk-help-title'>
+    <h2 id='sdk-help-title'>Keyboard shortcuts</h2>
+    <dl>
+      <div>
+        <dt>Search</dt>
+        <dd><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></dd>
+      </div>
+      <div>
+        <dt>Filter the sidebar</dt>
+        <dd><kbd>F</kbd></dd>
+      </div>
+      <div>
+        <dt>Next page</dt>
+        <dd><kbd>N</kbd></dd>
+      </div>
+      <div>
+        <dt>Previous page</dt>
+        <dd><kbd>P</kbd></dd>
+      </div>
+      <div>
+        <dt>Show this list</dt>
+        <dd><kbd>?</kbd></dd>
+      </div>
+    </dl>
+    <p>
+      <label>
+        <input class='sdk-help-toggle' type='checkbox' checked>
+        Use single-key shortcuts
+      </label>
+    </p>
+    <form method='dialog'>
+      <button type='submit' autofocus>Done</button>
+    </form>
+  </dialog>
+  <div class='sdk-status' role='status'></div>
+</div>

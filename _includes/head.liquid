@@ -8,7 +8,7 @@
   <link rel='icon' type='image/svg+xml' href='/assets/img/logogram.svg'>
   <meta
     name='description'
-    content='{{ description | default: siteDescription }}'
+    content='{{ description | default: siteDescription | escape_once }}'
   >
   <meta name='format-detection' content='telephone=no'>
   {% if status == 'unpublished' %}
@@ -23,7 +23,7 @@
         entity, while an SDK API title such as Guard<T> is plain text that
         the minifier would otherwise read as a tag.
       {%- endcomment -%}
-      {{- title | escape_once }} &middot; {{ siteTitle -}}
+      {{- page_title | default: title | escape_once }} &middot; {{ siteTitle -}}
     {%- endif %}
   </title>
   {% if env == 'production' -%}
@@ -41,6 +41,23 @@
     rel='stylesheet'
     href='/assets/styles/main{% if env == "production" %}.min{% endif %}.css'
   >
+  {%- comment -%}
+    A kind of page with needs of its own names them in its front matter: a
+    stylesheet and a script to add to the shared ones, and markup for here.
+  {%- endcomment -%}
+  {% if stylesheet %}
+    <link
+      rel='stylesheet'
+      href='/assets/styles/{{ stylesheet }}{% if env == "production" %}.min{% endif %}.css'
+    >
+  {% endif %}
+  {% if script %}
+    <script
+      defer
+      src='/assets/js/{{ script }}{% if env == "production" %}.min{% endif %}.js'
+    ></script>
+  {% endif %}
+  {% if head_include %}{% include head_include %}{% endif %}
   <link rel='canonical' href='{{ siteUrl }}{{ page.url }}'>
   {% if page.url == '/' %}
     <script type='application/ld+json'>

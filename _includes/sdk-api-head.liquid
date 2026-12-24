@@ -1,0 +1,34 @@
+{%- comment -%}
+  Before anything is drawn: the theme a reader chose, so that a dark page never
+  flashes parchment first, and the mark that lets the stylesheet show what only
+  works with a script.
+{%- endcomment -%}
+<script>
+  {
+    const root = document.documentElement;
+    root.classList.add('has-script');
+    try {
+      const theme = localStorage.getItem('sdk-theme');
+      if (theme) root.dataset.theme = theme;
+    } catch {}
+  }
+</script>
+<meta name='color-scheme' content='light dark'>
+{% unless api_listing %}
+  <link rel='alternate' type='text/markdown' href='{{ page.url }}index.md'>
+{% endunless %}
+{%- comment -%}
+  Fetches a page as the pointer comes to rest on its link, which makes most of
+  a visit here instant. Fetched and not rendered ahead, so that a page nobody
+  opened is never counted as read.
+{%- endcomment -%}
+<script type='speculationrules'>
+  {
+    "prefetch": [
+      {
+        "where": { "href_matches": "/docs/sdk/*/api/*" },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script>
