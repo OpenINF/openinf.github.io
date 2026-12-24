@@ -39,7 +39,7 @@ a:hover {
 
 // The skip link's target. It takes focus so the next Tab starts there, and a
 // ring around the whole page would point at nothing.
-#content:focus {
+main:focus {
   outline: none;
 }
 
