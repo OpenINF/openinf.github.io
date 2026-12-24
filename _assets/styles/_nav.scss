@@ -41,6 +41,32 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   outline-color: $body-bg;
 }
 
+// The same for the navbar, whose links Bootstrap gives a faint glow instead.
+// Inside the edge, because the navbar touches the top of the window.
+.site-header
+  .navbar
+  :is(.navbar-brand, .nav-link, .navbar-toggler):focus-visible {
+  outline: 2px solid $body-bg;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+// The first thing the Tab key reaches, and out of sight until it does.
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: $zindex-tooltip;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  color: $body-color;
+  background-color: $body-bg;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
 // Under the navbar, so the button keeps its place and the panel never
 // crosses it. Ink, like every surface that meets the navbar head-on.
 .sidebar {

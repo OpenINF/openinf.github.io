@@ -9,6 +9,10 @@ $primary-text-emphasis: $primary;
 $spacer: 1rem;
 $body-color: #1d1916;
 
+// _fonts.scss serves both. What follows each is what shows until it arrives.
+$font-family-sans-serif: 'Geist', system-ui, sans-serif;
+$font-family-monospace: 'Geist Mono', ui-monospace, 'Consolas', monospace;
+
 // The navbar is `bg-dark`, which until now meant Bootstrap's own #212529: a
 // color this palette never chose. Against parchment nobody could tell, but
 // a page with a dark section under the navbar puts a cool grey directly on

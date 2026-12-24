@@ -32,6 +32,10 @@ import { existsSync } from 'node:fs';
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import {
+  type AttestationReader,
+  attestationReader,
+} from '@openinf/portal/build/attestations';
 import { commitObjectDigest } from '@openinf/portal/build/receipt';
 import {
   CACHE_DIR,
@@ -74,6 +78,15 @@ const gitBytes = async (args: string[]) =>
       maxBuffer: 64 * 1024 * 1024,
     })
   ).stdout;
+
+/**
+ * The digest a commit's receipt is about.
+ * @param {string} dir The clone.
+ * @param {string} sha The commit.
+ * @returns {Promise<string>} The SHA-256 of the commit object, in hex.
+ */
+const digestOf = async (dir: string, sha: string) =>
+  commitObjectDigest(await gitBytes(['-C', dir, 'cat-file', 'commit', sha]));
 
 /**
  * Brings a clone of the source's branch up to date, holding commits and no
@@ -160,77 +173,6 @@ async function landedCommits(
     .filter(Boolean);
 }
 
-type Attestation = {
-  bundle: unknown;
-  // biome-ignore lint/style/useNamingConvention: GitHub's name
-  bundle_url?: string;
-};
-
-/**
- * The headers, with `GH_TOKEN` added when there is one. Asking without a
- * token is limited to sixty questions an hour, counted by address, and a
- * hosted runner's address is shared.
- * @param {Record<string, string>} headers The rest.
- * @returns {Record<string, string>} The headers to send.
- */
-const withToken = (headers: Record<string, string>) =>
-  process.env.GH_TOKEN
-    ? { ...headers, authorization: `Bearer ${process.env.GH_TOKEN}` }
-    : headers;
-
-/**
- * Every attestation GitHub keeps in the repository for a digest.
- * @param {ReceiptSource} source The repository.
- * @param {string} digest The SHA-256, in hex.
- * @returns {Promise<Attestation[]>} Them, or none.
- */
-async function attestationsFor(source: ReceiptSource, digest: string) {
-  const found: Attestation[] = [];
-  const headers: Record<string, string> = {
-    accept: 'application/vnd.github+json',
-    'x-github-api-version': '2022-11-28',
-    'user-agent': 'openinf-portal-receipts',
-  };
-
-  let next: string | null =
-    `https://api.github.com/repos/${source.repository}/attestations/sha256:${digest}?per_page=100`;
-
-  let first = true;
-
-  while (next !== null) {
-    const authorized = process.env.GH_TOKEN !== undefined;
-    let response = await fetch(next, { headers: withToken(headers) });
-
-    // A workflow's token belongs to its own repository. GitHub may turn it
-    // away for another one's data, which is public anyway, and answers some
-    // requests it will not serve as not found: so a refusal, or a "none"
-    // given to a token, is asked again without one before it is believed.
-    if (authorized && [401, 403, 404].includes(response.status)) {
-      response = await fetch(next, { headers });
-    }
-
-    // GitHub answers a digest with no attestations as not found. A later
-    // page that is not found is a list cut short, not an empty one.
-    if (response.status === 404 && first) break;
-    if (!response.ok) {
-      throw new Error(`${response.status} ${response.statusText} from ${next}`);
-    }
-
-    const body = (await response.json()) as { attestations?: Attestation[] };
-
-    found.push(...(body.attestations ?? []));
-    first = false;
-    next =
-      // A target cannot hold `<`. Stopping at one keeps a long run of them
-      // from being scanned again from each, in quadratic time.
-      /<([^<>]+)>;\s*rel="next"/.exec(
-        response.headers.get('link') ?? ''
-      )?.[1] ?? null;
-  }
-
-  return found;
-}
-
 /**
  * Runs `work` over `items`, a few at a time, keeping their order.
  * @param {T[]} items The inputs.
@@ -270,17 +212,17 @@ async function inBatches<T, R>(items: T[], work: (item: T) => Promise<R>) {
  * @param {ReceiptSource} source The repository.
  * @param {string} sha The commit.
  * @param {TrustMaterial} trust Sigstore's trust root.
+ * @param {AttestationReader} attestationsFor Asks GitHub about a digest.
  * @returns {Promise<ReceiptCommit>} The commit.
  */
 async function commitWithReceipts(
   dir: string,
   source: ReceiptSource,
   sha: string,
-  trust: TrustMaterial
+  trust: TrustMaterial,
+  attestationsFor: AttestationReader
 ): Promise<Omit<ReceiptCommit, 'beforeSigning'>> {
-  const digest = commitObjectDigest(
-    await gitBytes(['-C', dir, 'cat-file', 'commit', sha])
-  );
+  const digest = await digestOf(dir, sha);
   const [committedAt = '', subject = ''] = (
     await git(['-C', dir, 'log', '-1', '--format=%cI%x00%s', sha])
   )
@@ -288,7 +230,7 @@ async function commitWithReceipts(
     .split('\0');
   const receipts: CheckedReceipt[] = [];
 
-  for (const attestation of await attestationsFor(source, digest)) {
+  for (const attestation of await attestationsFor(digest)) {
     try {
       receipts.push(
         checkReceipt({
@@ -354,10 +296,16 @@ async function fetchAll(): Promise<ReceiptData> {
       );
     }
 
+    const attestationsFor = await attestationReader({
+      repository: source.repository,
+      knownDigest: await digestOf(dir, source.firstReceipt),
+      token: process.env.GH_TOKEN,
+    });
+
     // A commit in the history of the one that brought the workflow, other
     // than that one, landed before there was anything to sign it.
     const commits = await inBatches(shas, async (sha) => ({
-      ...(await commitWithReceipts(dir, source, sha, trust)),
+      ...(await commitWithReceipts(dir, source, sha, trust, attestationsFor)),
       beforeSigning:
         since !== null && sha !== since && (await isAncestor(dir, sha, since)),
     }));

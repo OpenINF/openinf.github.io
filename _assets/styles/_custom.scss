@@ -18,8 +18,21 @@ main > .container {
   padding-top: $navbar-height;
 }
 
+.navbar-brand {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  text-decoration: none;
+}
+
 .navbar-brand svg {
   height: 48px;
+}
+
+.navbar-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 a {
@@ -31,9 +44,15 @@ a:hover {
   text-decoration: none;
 }
 
-:focus {
+:focus-visible {
   outline: rgb(0 0 0 / 50%) solid 0.125rem;
   outline-offset: 0.125rem;
+}
+
+// The skip link's target. It takes focus so the next Tab starts there, and a
+// ring around the whole page would point at nothing.
+#content:focus {
+  outline: none;
 }
 
 h1 {
@@ -56,5 +75,12 @@ h1::after {
   a {
     color: inherit;
     text-decoration: underline;
+  }
+
+  .badges {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: 0.75rem 0 0;
   }
 }

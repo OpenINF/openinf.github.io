@@ -34,6 +34,9 @@ const EXEMPT = new Set([
   '_data/sdkApi.json',
   // The receipt pages read `changeReceipts` the same way.
   '_data/changeReceipts.mjs',
+  // And the home page, `homeExamples` and `homeSamples`.
+  '_data/homeExamples.mjs',
+  '_data/homeSamples.mjs',
 ]);
 
 const files = await glob([

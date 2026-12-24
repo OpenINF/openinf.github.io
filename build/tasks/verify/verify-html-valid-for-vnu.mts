@@ -1,5 +1,6 @@
 /**
- * @file Verify built HTML files are valid according to W3C.
+ * @file Verify built HTML files, and the stylesheet they share, are valid
+ *   according to W3C.
  * @author The OpenINF Authors & Friends
  * @license MIT OR Apache-2.0 OR BlueOak-1.0.0
  * @module {type ES6Module} build/tasks/verify/verify-html-valid-for-vnu
@@ -19,7 +20,11 @@ if (builtPages.length === 0) {
 }
 
 let exitCode = 0;
-const scripts = [`java -jar ${quote(vnu)} ${quote(builtPages)}`];
+const scripts = [
+  `java -jar ${quote(vnu)} ${quote(builtPages)}`,
+  // The footer says so with a badge, on every page this is the only one for.
+  `java -jar ${quote(vnu)} --css ${quote(['_site/assets/styles/main.min.css'])}`,
+];
 
 for (const element of scripts) {
   exitCode = await exec(element);

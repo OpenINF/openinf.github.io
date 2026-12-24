@@ -4,166 +4,334 @@ layout: default
 permalink: /
 body_classes:
   - home
+script: home
+skip_link: true
 eleventyImport:
   collections: ['post']
 ---
-<main class="flex-shrink-0">
-  <!-- ================= masthead: what it is + how to take part ======== -->
+{%- comment -%}
+  The first release is out once its API reference is here, so the page changes
+  over by itself when that lands. A prerelease does not count.
+{%- endcomment -%}
+{%- assign released = false -%}
+{%- for candidate in sdkApi.versions -%}
+  {%- unless released or candidate.version contains '-' -%}
+    {%- assign released = candidate -%}
+  {%- endunless -%}
+{%- endfor -%}
+<main class="flex-shrink-0" id="content" tabindex="-1">
+  <!-- ================= masthead: what it is, and a look at it ======== -->
   <section class="masthead">
     <div class="masthead-ring" aria-hidden="true">
       {% include 'assets/img/ring.svg' %}
     </div>
 
-    <div class="wrap masthead-grid">
-      <div class="masthead-lead">
-        <h1 class="masthead-title">
-          OpenINF is an open source community building tools that help
-          developers <em>aggregate</em>, <em>curate</em>, <em>disseminate</em>,
-          and <em>apply</em> information.
-        </h1>
+    <div class="wrap">
+      <div class="masthead-grid">
+        <h1 class="masthead-title">Software that shows its&nbsp;work.</h1>
 
-        <p class="masthead-lede">
-          Every package, every page of documentation, and the discussion around
-          both are public. It is early, and most of what this becomes is still
-          open to argument.
-        </p>
-      </div>
-
-      <!-- The way in. Same visual weight as the statement beside it. -->
-      <aside class="join" aria-labelledby="join-title">
-        <div class="join-head">
-          {% include 'assets/img/community/discord.svg' %}
-          <h2 class="join-title" id="join-title">Take part</h2>
-          <p class="join-note">Discord preferred</p>
-        </div>
-
-        <ul class="join-channels">
-          <li>
-            <a
-              class="channel channel-primary"
-              href="https://discord.gg/Cgqgwu3FVR">
-              <span class="channel-name">#support</span>
-              <span class="channel-what">Questions and troubleshooting</span>
-            </a>
-          </li>
-          <li>
-            <a class="channel" href="https://discord.gg/uMZ54v4qDm">
-              <span class="channel-name">#general</span>
-              <span class="channel-what">Conversation and collaboration</span>
-            </a>
-          </li>
-          <li>
-            <a class="channel" href="https://discord.gg/TN52kzH9wR">
-              <span class="channel-name">#off-topic</span>
-              <span class="channel-what">Everything else</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="join-row">
-          {% include 'assets/img/community/github.svg' %}
-          <p>
-            <a href="https://github.com/OpenINF">github.com/OpenINF</a> —
-            issues, pull requests, and every repository
+        <div class="masthead-side">
+          <p class="masthead-lede">
+            A TypeScript SDK of small, tested packages. Its type guards say in
+            plain words what they check, and when a check fails, the error says
+            the&nbsp;same.
+          </p>
+          <p class="actions">
+            {%- if released %}
+              <a class="action action-main" href="{{ released.root }}"
+                >Read the docs</a
+              >
+            {%- else %}
+              <a
+                class="action action-main"
+                href="https://github.com/OpenINF/sdk"
+                >View the SDK on GitHub</a
+              >
+            {%- endif %}
+            <a class="action" href="#checks-title">See the evidence</a>
           </p>
         </div>
+      </div>
 
-        <p class="join-coc">
-          Both spaces run under our
-          <a href="/docs/code-of-conduct/">Code of Conduct</a>.
-        </p>
-      </aside>
+      <!-- The headline, shown: a guard's words are the error's words. -->
+      <div class="proof" id="proof">
+        <div
+          class="proof-pick"
+          role="radiogroup"
+          aria-labelledby="proof-pick-label">
+          <p class="label" id="proof-pick-label">Check a value</p>
+          <div class="proof-values">
+            {%- for example in homeExamples %}
+              <label class="proof-value">
+                <input
+                  type="radio"
+                  name="proof"
+                  aria-describedby="proof-result-{{ forloop.index }}"
+                  {% if forloop.first %}
+                    checked
+                  {% endif %}>
+                <code>{{ example.text | escape }}</code>
+              </label>
+            {%- endfor %}
+          </div>
+        </div>
+
+        <div class="proof-answers">
+          {%- for example in homeExamples %}
+            <dl class="proof-answer">
+              <div>
+                <dt class="label">The call</dt>
+                <dd>
+                  <code class="proof-call">
+                    {{- example.code | highlightCode: 'ts' -}}
+                  </code>
+                </dd>
+              </div>
+              <div>
+                <dt class="label">The guard’s words</dt>
+                <dd>
+                  <code class="proof-words"
+                    ><span class="same">
+                      {{- example.words | escape -}}
+                    </span></code
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt class="label">The error</dt>
+                <dd id="proof-result-{{ forloop.index }}">
+                  {%- if example.error %}
+                    <code class="proof-error"
+                      ><span class="rest"
+                        ><span class="proof-name">AssertionError:</span>
+                        {{ example.error.before | escape -}}</span
+                      ><span class="same">{{ example.words | escape }}</span
+                      ><span class="rest">
+                        {{- example.error.after | escape -}}
+                      </span></code
+                    >
+                  {%- else %}
+                    <span class="proof-none rest"
+                      >None. The value is what the guard describes.</span
+                    >
+                  {%- endif %}
+                </dd>
+              </div>
+            </dl>
+          {%- endfor %}
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>Packages</dt>
+          <dd>13</dd>
+        </div>
+        <div class="fact">
+          <dt>Need no third-party package</dt>
+          <dd>12 <span>of 13</span></dd>
+        </div>
+        <div class="fact">
+          <dt>Node.js, Deno, Bun, and most in browsers</dt>
+          <dd>3 <span>runtimes</span></dd>
+        </div>
+        <div class="fact">
+          {%- if released %}
+            <dt>Current version</dt>
+            <dd>{{ released.version }}</dd>
+          {%- else %}
+            <dt>In progress</dt>
+            <dd>3.0.0</dd>
+          {%- endif %}
+        </div>
+      </dl>
     </div>
   </section>
 
-  <!-- ================= what the community is building ================= -->
-  <section class="sdk" aria-labelledby="sdk-title">
-    <div class="sdk-rail">
-      <div class="wrap sdk-rail-inner">
-        <p class="rail-head">
-          <span class="rail-name">OpenINF SDK</span>
-          <span class="tag tag-when">Q4 2026</span>
+  <!-- ================= what is being built ================= -->
+  <section class="band" aria-labelledby="sdk-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="sdk-title">
+          Small packages for the unglamorous middle of TypeScript&nbsp;work
+        </h2>
+        <p class="lede">
+          Coding agents write this code again for every project, a little
+          differently each time. Import it instead, tested and&nbsp;documented.
         </p>
-        <dl class="stats">
-          <div class="stat">
-            <dt>Packages</dt>
-            <dd>13</dd>
-          </div>
-          <div class="stat">
-            <dt>Already on npm</dt>
-            <dd>6 <span class="stat-qual">since January 2021</span></dd>
-          </div>
-          <div class="stat">
-            <dt>Never published, joining them</dt>
-            <dd>7</dd>
-          </div>
-          <div class="stat">
-            <dt>Carry no third-party runtime dependency</dt>
-            <dd>12 <span class="stat-qual">of 13</span></dd>
-          </div>
-          <div class="stat">
-            <dt>Builds per package, both typed</dt>
-            <dd>2 <span class="stat-qual">CJS and ESM</span></dd>
-          </div>
-        </dl>
+      </div>
+
+      <ul class="areas">
+        <li class="area">
+          <h3 class="name">Type guards and argument validation</h3>
+          <p class="what">
+            Narrow unknown input, and reject what does not belong.
+          </p>
+          <pre class="sample"><code>{{ homeSamples.guards | highlightCode: 'ts' }}</code></pre>
+        </li>
+        <li class="area">
+          <h3 class="name">Structured errors</h3>
+          <p class="what">
+            A code for programs to act on, and a message for people to read.
+          </p>
+          <pre class="sample"><code>{{ homeSamples.errors | highlightCode: 'ts' }}</code></pre>
+        </li>
+        <li class="area">
+          <h3 class="name">Object and array helpers</h3>
+          <p class="what">The small operations every project needs.</p>
+          <pre class="sample"><code>{{ homeSamples.objects | highlightCode: 'ts' }}</code></pre>
+        </li>
+        <li class="area">
+          <h3 class="name">Terminal-friendly text</h3>
+          <p class="what">Text that behaves itself in a terminal.</p>
+          <pre class="sample"><code>{{ homeSamples.text | highlightCode: 'ts' }}</code></pre>
+        </li>
+      </ul>
+
+      <div class="install">
+        {%- if released %}
+          <pre class="sample"><code>{{ homeSamples.install | highlightCode: 'bash' }}</code></pre>
+          <p class="what">
+            <code>@openinf/util</code> holds the guards, validators, and
+            assertion helpers. The thirteen share one version, and any of them
+            can be installed alone.
+            <a href="{{ released.root }}">Read the API reference</a>.
+          </p>
+        {%- else %}
+          <p class="what">
+            All thirteen ship together in version 3.0.0, and the
+            <a href="/docs/sdk/">API reference</a> arrives with them. Until
+            then, <a href="https://www.npmjs.com/org/openinf">npm</a> has
+            earlier versions of six.
+          </p>
+        {%- endif %}
       </div>
     </div>
+  </section>
 
-    <div class="sdk-body">
-      <div class="wrap">
-        <h2 class="sdk-title" id="sdk-title">
-          Thirteen small TypeScript packages for the unglamorous middle of
-          Node.js work
+  <!-- ================= how the work is shown ========================= -->
+  <section class="band" aria-labelledby="checks-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="checks-title">
+          See how each change was&nbsp;made
         </h2>
-        <p class="sdk-lede">
-          None of it is the interesting part of your program. All of it is the
-          part you end up writing again on every project.
+        <p class="lede">
+          Most libraries ask you to trust how they were made. We publish
+          the&nbsp;evidence.
         </p>
+      </div>
 
-        <ol class="areas">
-          <li class="area">
-            <span class="area-num">01</span>
-            <h3 class="area-name">Type guards and argument validation</h3>
-            <p class="area-what">
-              Narrow unknown input, and reject what does not belong.
+      <div class="evidence">
+        <ul class="checks">
+          <li class="check">
+            <h3 class="name">Code that explains itself</h3>
+            <p class="what">
+              Type guards say, in plain words, what they test. The same words
+              become the error message.
+              <a
+                href="https://github.com/OpenINF/sdk/blob/main/tools/check-guard-expectations.mts"
+                >See the check that enforces it</a
+              >.
             </p>
           </li>
-          <li class="area">
-            <span class="area-num">02</span>
-            <h3 class="area-name">Structured errors</h3>
-            <p class="area-what">
-              Errors with structure behind them, not just a message.
+          <li class="check">
+            <h3 class="name">Changes with receipts</h3>
+            <p class="what">
+              Changes land with a signed record of the checks that ran, the
+              reviews they got, and any AI help the author declared.
+              <a href="/receipts/">Browse the receipts</a>.
             </p>
           </li>
-          <li class="area">
-            <span class="area-num">03</span>
-            <h3 class="area-name">Object and array helpers</h3>
-            <p class="area-what">The small operations you keep rewriting.</p>
+          <li class="check">
+            <h3 class="name">Packages with proof</h3>
+            <p class="what">
+              {%- if released %}
+                Each release is built in public and signed. Run
+                <code>npm audit signatures</code>, and npm tells you whether
+                what you installed is what we built.
+              {%- else %}
+                From version 3.0.0 on, each package is built in public and
+                signed, so <code>npm audit signatures</code> can tell you
+                whether what you installed is what we built.
+              {%- endif %}
+              <a
+                href="https://github.com/OpenINF/sdk/blob/main/.github/workflows/release.yml"
+                >Read the release workflow</a
+              >.
+            </p>
           </li>
-          <li class="area">
-            <span class="area-num">04</span>
-            <h3 class="area-name">Terminal-friendly text</h3>
-            <p class="area-what">Text that behaves itself in a terminal.</p>
-          </li>
-        </ol>
-        <p class="areas-note">Plus a couple of things that fit nowhere else.</p>
+        </ul>
 
-        <div class="install">
-          <div class="install-head">
-            <span class="install-label">Install</span>
-            <span class="tag tag-soon">Not yet published</span>
+        {%- assign receipt = changeReceipts.latest.summary -%}
+        {%- if receipt %}
+          <div class="record">
+            <p class="record-head">
+              <span class="label">Latest receipt</span>
+              <a href="{{ changeReceipts.latest.url }}">Open it</a>
+            </p>
+            <p class="record-subject">
+              {{ changeReceipts.latest.subject | escape }}
+            </p>
+            <dl class="record-facts">
+              <div>
+                <dt>Repository</dt>
+                <dd>{{ changeReceipts.latest.name }}</dd>
+              </div>
+              <div>
+                <dt>Commit</dt>
+                <dd>
+                  <a href="{{ changeReceipts.latest.commitUrl }}"
+                    ><code>{{ receipt.sha }}</code></a
+                  >
+                </dd>
+              </div>
+              {%- if receipt.pullRequest %}
+                <div>
+                  <dt>Pull request</dt>
+                  <dd>
+                    <a href="{{ changeReceipts.latest.repositoryUrl }}/pull/{{ receipt.pullRequest }}"
+                      ><code>#{{ receipt.pullRequest }}</code></a
+                    >
+                  </dd>
+                </div>
+              {%- endif %}
+              <div>
+                <dt>Checks passed</dt>
+                <dd>{{ receipt.checksPassed }}</dd>
+              </div>
+              {%- if receipt.aiReview %}
+                <div>
+                  <dt>AI review</dt>
+                  <dd>{{ receipt.aiReview | escape }}</dd>
+                </div>
+              {%- endif %}
+              <div>
+                <dt>AI help</dt>
+                <dd>
+                  {{
+                    receipt.aiHelp
+                    | join: ', '
+                    | default: 'None declared'
+                    | escape
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt>Signed off by</dt>
+                <dd>{{ receipt.signedOffBy | join: ', ' | escape }}</dd>
+              </div>
+              <div>
+                <dt>Public log entry</dt>
+                <dd>
+                  <a href="https://search.sigstore.dev/?logIndex={{ receipt.logIndex }}"
+                    ><code>{{ receipt.logIndex }}</code></a
+                  >
+                </dd>
+              </div>
+            </dl>
           </div>
-          <pre class="install-code"><code><span class="prompt">$</span> npm install @openinf/&hellip;</code></pre>
-          <p class="install-note">
-            The thirteen ship together in Q4 2026, and package names are
-            announced at release. Six already live on npm under the
-            <code>@openinf</code> scope, in TypeScript with type declarations
-            from the start.
-          </p>
-          <p class="install-note">
-            <a href="/docs/sdk/">Read the API reference</a> for every package.
-          </p>
-        </div>
+        {%- endif %}
       </div>
     </div>
   </section>
@@ -171,9 +339,9 @@ eleventyImport:
   <!-- ================= latest: collections.posts | first ============== -->
   <section class="band" aria-labelledby="latest-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" id="latest-title">Latest</h2>
-        <a class="section-more" href="/news/">All news</a>
+      <div class="band-head">
+        <h2 class="title-small" id="latest-title">Latest</h2>
+        <a class="band-more" href="/news/">All news</a>
       </div>
 
       {%- assign latest = collections.posts | first -%}
@@ -202,76 +370,86 @@ eleventyImport:
     </div>
   </section>
 
-  <!-- ================= how the community works ======================== -->
+  <!-- ================= how it is run ======================== -->
   <section class="band" aria-labelledby="work-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" id="work-title">How we work</h2>
-        <a class="section-more" href="/about/vision/">Vision</a>
+      <div class="band-head">
+        <h2 class="title-small" id="work-title">How we work</h2>
+        <a class="band-more" href="/about/vision/">Vision</a>
       </div>
 
       <ul class="work-list">
         <li class="work-item">
-          <p class="work-name">
+          <h3 class="name">
             <a href="/docs/dev/internals/contributing/">Contributing</a>
-          </p>
-          <p class="work-what">
+          </h3>
+          <p class="what">
             How issues get claimed, what makes a pull request easy to merge, and
             the sign-off every contribution carries.
           </p>
         </li>
         <li class="work-item">
-          <p class="work-name">
-            <a
-              href="https://github.com/search?q=org%3Aopeninf+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
-              >Good first issues</a
-            >
-          </p>
-          <p class="work-what">
-            Open issues across the organization marked as suitable to pick up.
-            See also
-            <a
-              href="https://github.com/search?q=org%3Aopeninf+is%3Aissue+is%3Aopen+label%3A%22help+wanted%22"
-              >help wanted</a
-            >.
-          </p>
-        </li>
-        <li class="work-item">
-          <p class="work-name">
+          <h3 class="name">
             <a href="/docs/handbook/style/">Style handbook</a>
-          </p>
-          <p class="work-what">
+          </h3>
+          <p class="what">
             The house style our documentation and commit messages follow.
           </p>
         </li>
         <li class="work-item">
-          <p class="work-name">
-            <a href="/docs/code-of-conduct/">Code of Conduct</a>
-          </p>
-          <p class="work-what">
-            Respect people, their identities, their culture, and their work.
-            Listen before responding.
-          </p>
+          <h3 class="name"><a href="/docs/dev/faq/support/">Support</a></h3>
+          <p class="what">Where to ask, in the order worth trying.</p>
         </li>
         <li class="work-item">
-          <p class="work-name">
-            <a href="/docs/dev/faq/support/">Support</a>
-          </p>
-          <p class="work-what">Where to ask, in the order worth trying.</p>
-        </li>
-        <li class="work-item">
-          <p class="work-name">
+          <h3 class="name">
             <a href="/docs/dev/internals/security/">Security</a>
-          </p>
-          <p class="work-what">How to report a vulnerability privately.</p>
+          </h3>
+          <p class="what">How to report a vulnerability privately.</p>
         </li>
       </ul>
+    </div>
+  </section>
 
-      <p class="elsewhere">
-        Elsewhere: <a href="https://twitter.com/OpenINF">@OpenINF on X</a>. A
-        <a href="https://matrix.to/#/%23openinf:matrix.org">Matrix room</a>
-        exists but is mostly defunct in favour of Discord.
-      </p>
+  <!-- ================= the way in ===================================== -->
+  <section class="closing" aria-labelledby="join-title">
+    <div class="wrap closing-grid">
+      <div>
+        <h2 class="title" id="join-title">Take part</h2>
+        <p class="lede">
+          OpenINF builds open source tools to aggregate, curate, disseminate,
+          and apply information. Tell us what is wrong, ask for what is missing,
+          or send a fix. Our
+          <a href="/docs/code-of-conduct/">Code of&nbsp;Conduct</a> applies
+          everywhere.
+        </p>
+      </div>
+
+      <ul class="channels">
+        <li>
+          <a class="channel" href="https://github.com/OpenINF/sdk/issues">
+            <span class="channel-name">Issues</span>
+            <span class="channel-what">Bugs and feature requests</span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href="https://github.com/OpenINF">
+            <span class="channel-name">GitHub</span>
+            <span class="channel-what">The source of everything here</span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href="https://discord.gg/Cgqgwu3FVR">
+            <span class="channel-name">Discord</span>
+            <span class="channel-what">Questions</span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href="https://x.com/OpenINF">
+            <span class="channel-name">X</span>
+            <span class="channel-what">Announcements</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 </main>

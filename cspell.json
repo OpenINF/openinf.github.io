@@ -11,6 +11,7 @@
     "_site/**",
     "node_modules/**",
     ".pnpm-store/**",
+    "_assets/js/vendor/**",
     "**/COPYING.md",
     "**/LICENSE/**",
     "pnpm-lock.yaml",

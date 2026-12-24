@@ -1034,6 +1034,38 @@ export type CommitPage = {
 export type BundleFile = { url: string; json: string };
 
 /**
+ * What the home page shows of a receipt: the few facts from a commit's
+ * newest one that a reader can take in at a glance.
+ * @param {ReceiptCommit} commit A commit with a receipt.
+ * @returns {object | undefined} The facts, or nothing for a version of the
+ *   receipt whose fields are not known here.
+ */
+function receiptSummary(commit: ReceiptCommit) {
+  const receipt = commit.receipts.at(-1);
+
+  if (!receipt?.predicate) return undefined;
+
+  const { checks, aiReview, declared, pullRequest } = receipt.predicate;
+  const valuesOf = (token: string) =>
+    declared.trailers
+      .filter((trailer) => trailer.token.toLowerCase() === token)
+      .map((trailer) => trailer.value.split(' <', 1)[0] ?? '');
+
+  return {
+    sha: short(commit.sha),
+    loggedAt: receipt.loggedAt,
+    logIndex: receipt.logIndex,
+    pullRequest: pullRequest?.number,
+    checksPassed:
+      checks.runs.filter((run) => run.conclusion === 'success').length +
+      checks.statuses.filter((status) => status.state === 'success').length,
+    aiReview: aiReview?.conclusion === 'success' ? aiReview.reviewer : null,
+    aiHelp: valuesOf('assisted-by'),
+    signedOffBy: valuesOf('signed-off-by'),
+  };
+}
+
+/**
  * Everything the templates need, from what the fetching task left.
  * @param {ReceiptData} data Everything fetched.
  * @returns {object} The pages to write.
@@ -1063,7 +1095,21 @@ export function receiptPages(data: ReceiptData) {
     }
   }
 
+  const latest = commits.toSorted(
+    (a, b) =>
+      Date.parse(b.commit.committedAt) - Date.parse(a.commit.committedAt)
+  )[0];
+
   return {
+    /** The newest commit with a receipt, in any repository, for the home page. */
+    latest: latest && {
+      url: latest.url,
+      name: latest.source.name,
+      repositoryUrl: `https://github.com/${latest.source.repository}`,
+      commitUrl: githubCommit(latest.source, latest.commit.sha),
+      subject: latest.commit.subject,
+      summary: receiptSummary(latest.commit),
+    },
     index: renderIndexPage(data),
     repositories: data.repositories.map((repository) => ({
       url: repositoryUrl(repository),

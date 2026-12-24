@@ -123,8 +123,13 @@ eleventyImport:
         <h2 class="section-title" id="sdk-ref-title">The SDK reference</h2>
       </div>
 
-      {%- if sdkApi and sdkApi.versions.size > 0 %}
-        {%- assign newest = sdkApi.versions | first %}
+      {%- assign newest = false -%}
+      {%- for candidate in sdkApi.versions -%}
+        {%- unless newest or candidate.version contains '-' -%}
+          {%- assign newest = candidate -%}
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- if newest %}
         <p class="handbook-lede">
           The API reference for every OpenINF SDK package, generated from the
           source and kept for each release. The newest is

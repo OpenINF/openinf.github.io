@@ -29,6 +29,7 @@ Eich's
 Eleventy
 eleventy
 eleventyignore
+ellipsify
 endcapture
 endcomment
 endfor
@@ -116,5 +117,6 @@ trixie
 unconfigured
 unentitled
 unifiedjs
+urlset
 windir
 zindex
