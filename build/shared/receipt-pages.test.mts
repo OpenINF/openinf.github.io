@@ -10,7 +10,13 @@
  * no network, exactly as they do against a fresh root.
  */
 
-import { match, ok, strictEqual, throws } from 'node:assert/strict';
+import {
+  deepStrictEqual,
+  match,
+  ok,
+  strictEqual,
+  throws,
+} from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, test } from 'node:test';
@@ -387,6 +393,47 @@ describe('pages', () => {
       strictEqual(pages.bundles[n - 1]?.json, `{"n":${n}}`);
     }
     strictEqual(pages.repositories[0]?.url, '/receipts/portal/');
+  });
+
+  test('finds the newest receipted commit across repositories', () => {
+    const commit = (sha: string, committedAt: string, signed = true) => ({
+      sha: sha.repeat(40),
+      subject: `subject ${sha}`,
+      committedAt,
+      beforeSigning: false,
+      receipts: signed ? [receipt()] : [],
+    });
+    const pages = receiptPages({
+      fetchedAt: '2026-12-12T00:00:00Z',
+      repositories: [
+        { ...portal, commits: [commit('1', '2026-12-10T00:00:00Z')] },
+        {
+          ...portal,
+          name: 'SDK',
+          // The later moment, though its text sorts first; the unsigned one
+          // is later still.
+          commits: [
+            commit('3', '2026-12-11T00:00:00Z', false),
+            commit('2', '2026-12-09T23:00:00-05:00'),
+          ],
+        },
+      ],
+    });
+
+    strictEqual(pages.latest?.subject, 'subject 2');
+    strictEqual(pages.latest.name, 'SDK');
+    // Counted by hand in the fixture: ten runs and four statuses.
+    strictEqual(pages.latest.summary?.checksPassed, 14);
+    strictEqual(pages.latest.summary.aiReview, 'coderabbitai');
+    deepStrictEqual(pages.latest.summary.aiHelp, [
+      'Claude-Code:claude-opus-5-5',
+    ]);
+    // The address stays in the receipt; the home page has no use for it.
+    deepStrictEqual(pages.latest.summary.signedOffBy, ['Derek Lewis']);
+    strictEqual(
+      receiptPages({ fetchedAt: null, repositories: [] }).latest,
+      undefined
+    );
   });
 
   test('gives each bundle a command with its own version', () => {

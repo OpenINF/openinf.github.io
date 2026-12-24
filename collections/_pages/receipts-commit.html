@@ -8,8 +8,8 @@ pagination:
 permalink: '{{ receipt.url }}'
 eleventyComputed:
   title: '{{ receipt.title }}'
+  lede: '{{ receipt.commit.subject | escape }}'
   description: 'The signed record of how a {{ receipt.source.name }} commit landed.'
-editable: false
 ---
 {%- comment -%}
   The body is built and escaped in build/shared/receipt-pages.mts, where its

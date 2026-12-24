@@ -1,17 +1,30 @@
 ---
 title: Error 404 (Not Found)!!1
 layout: default.liquid
-permalink: /404/
+permalink: /404.html
 body_classes:
   - error
+skip_link: true
 ---
-<main class="text-center">
-  <h1>404</h1>
-  <div class="wrapper">
-    <h2 class="mb-4">Page not found</h2>
-    <a class="error-home" href="/">
-      <span class="error-home-arrow" aria-hidden="true">&larr;</span>
-      Back to Home
-    </a>
-  </div>
+<main class="flex-shrink-0" id="content" tabindex="-1">
+  <section class="masthead masthead-page masthead-fill">
+    <div class="masthead-ring" aria-hidden="true">
+      {% include 'assets/img/ring.svg' %}
+    </div>
+    <div class="wrap">
+      <div class="masthead-grid">
+        <h1 class="masthead-title">Page not found</h1>
+        <div class="masthead-side">
+          <p class="masthead-lede">
+            Nothing is published at this address. It may have moved, or the link
+            may be wrong.
+          </p>
+          <p class="actions">
+            <a class="action action-main" href="/">Go home</a>
+            <a class="action" href="/docs/">Browse the docs</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>

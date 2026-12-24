@@ -1,19 +1,8 @@
 @use 'sass:color';
 
-// A documentation page: the head band and the foot read at the same 1200px
-// width as the rest of the site; the prose between them sits at a reading
-// measure instead, because these fourteen pages are for reading. Covers both
-// docs.liquid's thirteen pages and deep-page.liquid's /about/vision/, which
-// carries the same doc-page body class but renders no breadcrumb, no Key
-// Point, and no foot.
+// What people read at length: the docs, the handbook, posts, receipts, and the
+// license. The SDK reference builds on the same prose, in its own colors.
 
-// Colors come from _sublime-theme.scss and reuse the exact tones
-// _news-item.scss and _docs.scss give a reading page and a quiet section, so
-// a handbook page agrees with the rest of the site on what a link, a muted
-// caption, and an aside look like.
-
-$doc-wrap: 1200px;
-$doc-gutter: clamp(1rem, 4vw, 3rem);
 $doc-link: shade-color($primary, 25%);
 $doc-muted: #4b433c;
 $doc-hairline: rgb(167 151 139 / 55%);
@@ -32,97 +21,101 @@ $doc-quiet: color.mix($tertiary, $body-bg, 12%);
 // has to clear the lower non-text minimum.
 $doc-bad-text: shade-color($quaternary, 25%);
 
-// Scoped to `main` to keep the resets off the navbar and footer, which are
-// its siblings under the same body class. The padding replaces what
-// `main > .container` gives the footer elsewhere.
-
-/* --- Head: breadcrumb, title, Key Point ---------------------------------
-  A flat stack, not a grid: unlike the masthead, there is no second panel
-  beside it.
+/* --- The page -----------------------------------------------------------
+  The prose starts where the title does, and what is on the page sits beside
+  it, under the masthead's own second column.
 */
 
-// Ink, so it carries on from the navbar rather than leaving a pale band
-// between the two.
-.doc-page .doc-head {
-  padding-top: calc(#{$navbar-height} + clamp(2rem, 5vw, 3.5rem));
-  padding-bottom: clamp(2.25rem, 5vw, 3.5rem);
-  color: $body-bg;
-  background-color: $body-color;
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-// The band opens flush, with no borrowed margin above its first element.
-.doc-page .doc-head .wrap > :first-child {
-  margin-top: 0;
+.reading-wide {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.doc-page .breadcrumb-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0;
-  padding: 0;
-  margin: 0;
-  font-family: $font-family-monospace;
-  font-size: 0.8125rem;
-  list-style: none;
+.aside {
+  position: sticky;
+  top: calc(#{$navbar-height} + 2rem);
+  max-height: calc(100vh - #{$navbar-height} - 4rem);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
-.doc-page .breadcrumb-step + .breadcrumb-step::before {
-  margin-inline: 0.4375em;
-  content: '›';
+.aside-block + .aside-block {
+  margin-top: 2.5rem;
 }
 
-// Links on the ink. `.doc-page main a` is (0,1,2), so this needs `main` too.
-.doc-page main .breadcrumb-step a {
-  color: rgb(231 231 214 / 82%);
+.site .aside-title {
+  padding-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--on-parchment);
 }
 
-.doc-page main .breadcrumb-step a:hover {
-  color: $body-bg;
+.aside-list {
+  border-top: 1px solid var(--line-parchment);
 }
 
-// _custom.scss makes every h1 a flex row and draws a rule after it, which is
-// right for a page heading and wrong at this scale.
-.doc-page .doc-title {
+.site main .aside-link {
   display: block;
-  max-width: 40ch;
-  margin-top: 1rem;
-  font-size: clamp(1.875rem, 4.5vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  padding-block: 0.5rem;
+  color: var(--on-parchment);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-parchment);
+  transition: color 150ms ease;
 }
 
-.doc-page .doc-title::after {
-  content: none;
+.site main .aside-link:hover,
+.site main .aside-link:is([aria-current]) {
+  color: var(--ink);
 }
 
-// The measure sits on the element that carries the font-size, so the `ch` it
-// reads is the one the Key Point is actually set in.
-.doc-page .doc-key {
-  max-width: 42ch;
-  margin-top: 1rem;
-  font-size: clamp(1rem, 1.6vw, 1.0625rem);
-  line-height: 1.6;
-  color: rgb(231 231 214 / 76%);
+.site main .aside-link:is([aria-current]) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* --- Body: the prose ------------------------------------------------------
-  The measure sits on `.doc-prose` itself, alongside its own font-size, for
-  the same reason.
-*/
-
-.doc-page .doc-body {
-  padding-block: clamp(2.5rem, 6vw, 4rem);
+.site main .aside-link-sub {
+  padding-inline-start: 1rem;
 }
+
+@media (width < 960px) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // The page itself is a thumb's flick long, and the list would only stand
+  // between a reader and its first line.
+  .aside {
+    display: none;
+  }
+}
+
+/* --- The prose ----------------------------------------------------------- */
 
 // contributing.md autolinks a couple of bare GitHub label URLs; as visible
 // link text they are one unbroken token long enough to push past 390px.
 .doc-page .doc-prose {
-  max-width: 65ch;
-  margin-inline: auto;
+  max-width: 42rem;
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.7;
   overflow-wrap: break-word;
+}
+
+.site .reading-wide .doc-prose {
+  max-width: none;
+}
+
+.site .reading-wide .doc-prose > p {
+  max-width: 42rem;
 }
 
 .doc-page .doc-prose > :first-child {
@@ -143,21 +136,22 @@ $doc-bad-text: shade-color($quaternary, 25%);
 
 .doc-page .doc-prose h2,
 .doc-page .doc-prose h3 {
-  font-weight: 700;
-  line-height: 1.3;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .doc-page .doc-prose h2 {
   margin-top: 2.5em;
-  margin-bottom: 0.75em;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+  margin-bottom: 0.625em;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
 }
 
 .doc-page .doc-prose h3 {
   margin-top: 1.75em;
-  margin-bottom: 0.625em;
-  font-size: 1.1875rem;
+  margin-bottom: 0.5em;
+  font-size: 1.25rem;
 }
 
 // Headings carry an id and no visible affordance; a cross-page anchor link
@@ -171,6 +165,29 @@ $doc-bad-text: shade-color($quaternary, 25%);
 .doc-page .doc-prose ul,
 .doc-page .doc-prose ol {
   padding-inline-start: 1.25em;
+}
+
+.site .doc-prose ul {
+  list-style: disc;
+}
+
+.site .doc-prose ol {
+  list-style: decimal;
+}
+
+.site .doc-prose li::marker {
+  color: var(--on-parchment);
+}
+
+.doc-page .doc-prose blockquote {
+  padding-inline-start: 1.25em;
+  margin: 1.375em 0;
+  border-inline-start: 1px solid $doc-rule;
+}
+
+.doc-page .doc-prose img {
+  max-width: 100%;
+  height: auto;
 }
 
 .doc-page .doc-prose li + li {
@@ -214,17 +231,31 @@ $doc-bad-text: shade-color($quaternary, 25%);
   font-size: 0.875em;
   color: $body-color;
   background-color: $doc-quiet;
+  border-radius: 4px;
 }
 
 .doc-page .doc-prose pre {
   padding: 1rem;
   overflow-x: auto;
-  background-color: $secondary;
+}
+
+.site .doc-prose pre {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--parchment);
+  background-color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.site .doc-prose pre:focus-visible {
+  outline-offset: 3px;
 }
 
 .doc-page .doc-prose pre code {
   padding: 0;
   font-size: 0.875em;
+  color: inherit;
   background-color: transparent;
 }
 
@@ -237,7 +268,7 @@ $doc-bad-text: shade-color($quaternary, 25%);
 .doc-page .doc-prose .example {
   padding-inline-start: 1.25em;
   margin-block: 1.375em;
-  border-inline-start: 3px solid $doc-rule;
+  border-inline-start: 2px solid $doc-rule;
 }
 
 // A pair reads as one comparison, not two paragraphs in the ordinary rhythm.
@@ -277,7 +308,7 @@ $doc-bad-text: shade-color($quaternary, 25%);
   margin-block: 1.375em;
   color: $doc-muted;
   background-color: $doc-quiet;
-  border-inline-start: 3px solid $doc-rule;
+  border-inline-start: 2px solid $doc-rule;
 }
 
 .doc-page .doc-prose .markdown-alert > :first-child {
@@ -293,12 +324,9 @@ $doc-bad-text: shade-color($quaternary, 25%);
   gap: 0.4375rem;
   align-items: center;
   margin-bottom: 0.375em;
-  font-family: $font-family-monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: $body-color;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 // The octicons carry no fill of their own, so they take the title's color
@@ -353,7 +381,23 @@ $doc-bad-text: shade-color($quaternary, 25%);
 
 .doc-page .doc-prose th {
   font-weight: 700;
-  border-bottom: 2px solid $body-color;
+  border-bottom: 1px solid $body-color;
+}
+
+.site .doc-prose :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+@media (width >= 680px) {
+  .site .doc-prose table {
+    display: table;
+    width: 100%;
+  }
+
+  // A real table grows past its column to fit a long word, and can't scroll.
+  .site .doc-prose td {
+    overflow-wrap: anywhere;
+  }
 }
 
 /* --- Footnotes -------------------------------------------------------- */
@@ -383,98 +427,164 @@ $doc-bad-text: shade-color($quaternary, 25%);
   text-decoration: none;
 }
 
-/* --- Foot: license, attribution, edit link --------------------------------
-  Absent on /about/vision/: deep-page.liquid renders no foot at all.
-*/
+/* --- Foot: license, attribution, edit link ------------------------------ */
 
-.doc-page .doc-foot {
-  padding-block: clamp(1.5rem, 3vw, 2rem);
-  border-top: 1px solid $doc-hairline;
+.doc-foot {
+  padding-top: clamp(3rem, 6vw, 5rem);
 }
 
-.doc-page .doc-foot-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  align-items: baseline;
-  justify-content: space-between;
+.doc-foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-parchment);
 }
 
 // The buttons name the same terms the sentence under them states, so they
 // sit at caption weight rather than as a badge.
-.doc-page .doc-cc {
+.site .doc-cc {
   display: flex;
   gap: 0.3125rem;
   align-items: center;
   margin-bottom: 0.5rem;
-  color: $doc-muted;
+  color: var(--on-parchment);
 }
 
-.doc-page .doc-cc svg {
+.doc-cc svg {
   width: 1.375rem;
   height: 1.375rem;
 }
 
-.doc-page .doc-terms {
-  max-width: 58ch;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: $doc-muted;
+.doc-terms,
+.doc-updated {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--on-parchment);
 }
 
-.doc-page .doc-foot-aside {
+.doc-foot-aside {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  align-items: baseline;
-}
-
-.doc-page .doc-updated {
-  font-family: $font-family-monospace;
-  font-size: 0.75rem;
-  color: $doc-muted;
-}
-
-// The one thing in the foot a reader can act on, so it takes a button's
-// shape while the terms beside it stay at caption weight.
-.doc-page .doc-edit a {
-  display: inline-flex;
-  gap: 0.4375rem;
+  gap: 0.75rem 1.5rem;
   align-items: center;
-  padding: 0.4375rem 0.875rem;
-  font-family: $font-family-monospace;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  justify-content: space-between;
+}
+
+// The one thing in the foot a reader can act on, so it takes a button's shape.
+.site .doc-edit a {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
   text-decoration: none;
-  border: 1px solid $doc-link;
+  border: 1px solid var(--line-parchment);
+  border-radius: 6px;
+  transition: border-color 150ms ease;
 }
 
-.doc-page .doc-edit a:hover {
-  color: $body-bg;
-  background-color: $doc-link;
+.site .doc-edit a:hover {
+  border-color: var(--ink);
 }
 
-.doc-page .doc-edit svg {
+.doc-edit svg {
   flex: none;
   width: 0.9375rem;
   height: 0.9375rem;
   fill: currentcolor;
 }
 
-.doc-page .doc-edit {
-  flex: none;
-  font-family: $font-family-monospace;
-  font-size: 0.8125rem;
+/* --- What sits either side ----------------------------------------------- */
+
+.steps {
+  padding-top: clamp(3rem, 6vw, 5rem);
 }
 
-/* --- Narrow ---------------------------------------------------------------
-  Below 480px the foot's two columns no longer both fit on one line even
-  wrapped; `space-between` would otherwise justify a single stacked item
-  away from the text it follows.
-*/
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line-parchment);
+}
 
-@media (width < 480px) {
-  .doc-page .doc-foot-grid {
-    justify-content: flex-start;
+.site main .step {
+  display: block;
+  padding-block: 1.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.step-next {
+  grid-column: 2;
+  padding-inline-start: 1.5rem;
+  text-align: end;
+  border-inline-start: 1px solid var(--line-parchment);
+}
+
+.step-dir {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--on-parchment);
+}
+
+.step-title {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.step:hover .step-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* --- Receipts ------------------------------------------------------------ */
+
+.site .receipt-facts {
+  margin-block: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border-top: 1px solid var(--line-parchment);
+}
+
+.receipt-facts > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--line-parchment);
+}
+
+.receipt-facts dt {
+  font-weight: 400;
+  color: var(--on-parchment);
+}
+
+.receipt-facts dd {
+  overflow-wrap: anywhere;
+}
+
+.doc-page .receipt-facts code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.site .doc-prose summary {
+  padding-block: 0.75rem;
+  cursor: pointer;
+}
+
+@media (width < 680px) {
+  .doc-foot-grid,
+  .receipt-facts > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

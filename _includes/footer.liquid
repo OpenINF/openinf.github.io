@@ -3,6 +3,26 @@
     &copy; {{ buildTime | date: '%Y' }} The OpenINF Authors &amp; Friends
     &middot; <a href='/license/'>License</a>
   </p>
+  {%- comment -%}
+    The verify task checks every page and the stylesheet they share. The SDK
+    reference adds a newer stylesheet that the validator can't read yet.
+  {%- endcomment -%}
+  {%- unless body_classes contains 'sdk-api' %}
+    <p class='badges'>
+      <img
+        src='/assets/img/valid-html5.svg'
+        width='81'
+        height='21'
+        alt='Valid HTML5'
+      >
+      <img
+        src='/assets/img/valid-css3.svg'
+        width='81'
+        height='21'
+        alt='Valid CSS3'
+      >
+    </p>
+  {%- endunless %}
 </footer>
 
 <script>

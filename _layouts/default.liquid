@@ -1,6 +1,9 @@
 {%- if body_classes -%}
   {%- assign classes = body_classes | join: ' ' -%}
 {%- endif -%}
+{%- unless classes contains 'sdk-api' -%}
+  {%- assign classes = classes | append: ' site' -%}
+{%- endunless -%}
 <!doctype html>
 <html
   class='h-100'
@@ -20,6 +23,9 @@
   >
     {%- include 'header' -%}
     {{- content -}}
+    {%- unless classes contains 'sdk-api' -%}
+      {%- include 'closing' -%}
+    {%- endunless -%}
     {%- include 'footer' -%}
   </body>
 </html>

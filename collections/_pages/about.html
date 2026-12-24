@@ -7,85 +7,88 @@ description:
   things currently stand.
 body_classes:
   - about
+skip_link: true
 ---
-<main class="flex-shrink-0">
+<main class="flex-shrink-0" id="content" tabindex="-1">
   <!-- ================= the question =================================== -->
-  <section class="about-head">
+  <header class="masthead masthead-page">
     <div class="about-pattern" aria-hidden="true"></div>
-
-    <div class="wrap about-head-inner">
-      <h1 class="about-title">About</h1>
-      <p class="about-lede">
-        OpenINF formed around a question. The tools to answer it did not exist,
-        so building them became the work.
-      </p>
-
+    <div class="wrap">
+      {% include 'breadcrumb.liquid' %}
+      <div class="masthead-grid">
+        <h1 class="masthead-title">About</h1>
+        <p class="masthead-lede">
+          OpenINF formed around a question. The tools to answer it did not
+          exist, so building them became the work.
+        </p>
+      </div>
       <p class="about-question">
         How can we help open source developers <em>aggregate</em>,
         <em>curate</em>, <em>disseminate</em>, and <em>apply</em> information
         more effectively?
       </p>
     </div>
-  </section>
+  </header>
 
   <!--
     ================= how it is organized ============================
-    Three things true of the community itself, rather than of anything it
+    Three things true of OpenINF itself, rather than of anything it
     publishes. The home page covers what is being built.
   -->
-  <section
-    class="band band-quiet"
-    id="practice"
-    aria-labelledby="practice-title">
+  <section class="band" id="practice" aria-labelledby="practice-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title" id="practice-title">In practice</h2>
-        <a class="section-more" href="/about/vision/">Vision</a>
+      <div class="intro">
+        <h2 class="title" id="practice-title">In practice</h2>
+        <p class="lede">
+          The way we work is public, down to the record of each change.
+          <a href="/about/vision/">Read the vision</a>
+        </p>
       </div>
-
-      <dl class="tenet-list">
-        <div class="tenet">
-          <dt class="tenet-name">The rules are written down</dt>
-          <dd class="tenet-what">
+      <ul class="work-list work-list-three">
+        <li class="work-item">
+          <h3 class="name">The rules are written down</h3>
+          <p class="what">
             How prose is styled, how a commit is worded, how a change gets
             reviewed. It lives in the
             <a href="/docs/handbook/style/">handbook</a>, not in the head of
             whoever reviews you.
-          </dd>
-        </div>
-        <div class="tenet">
-          <dt class="tenet-name">The community documents have one home</dt>
-          <dd class="tenet-what">
+          </p>
+        </li>
+        <li class="work-item">
+          <h3 class="name">The shared documents have one home</h3>
+          <p class="what">
             The code of conduct, security policy, and the rest are written once,
             in
-            <a href="https://github.com/OpenINF/.github">OpenINF/.github</a>,
-            then mirrored into each repository as it builds. They cannot drift
-            apart from one another.
-          </dd>
-        </div>
-        <div class="tenet">
-          <dt class="tenet-name">The portal is built in the open</dt>
-          <dd class="tenet-what">
+            <a href="https://github.com/OpenINF/.github">OpenINF/.github</a>.
+            GitHub applies them to every repository, and this site publishes the
+            same text.
+          </p>
+        </li>
+        <li class="work-item">
+          <h3 class="name">The portal is built in the open</h3>
+          <p class="what">
             Its
             <a href="https://github.com/OpenINF/openinf.github.io">source</a>,
-            its issues, and the review behind every change are public. That
-            includes how this page came to be.
-          </dd>
-        </div>
-      </dl>
+            its issues, and the review behind every change are public. Each
+            change that lands also leaves a
+            <a href="/receipts/">signed receipt</a> of how it got there.
+          </p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- ================= the honest bit ================================= -->
-  <section class="band band-tail" aria-labelledby="standing-title">
+  <section class="band" aria-labelledby="standing-title">
     <div class="wrap">
-      <h2 class="tail-title" id="standing-title">Where it stands</h2>
-      <p class="tail-what">
-        In its infancy, and it shows: gaps, half-finished pages, rules with
-        nothing written under them yet. What we know about is marked as such.
-        Finding something we have missed is a good reason to
-        <a href="/docs/dev/internals/contributing/">open a pull request</a>.
-      </p>
+      <div class="intro">
+        <h2 class="title" id="standing-title">Where it stands</h2>
+        <p class="lede">
+          In its infancy, and it shows. There are gaps and unfinished pages, and
+          we mark the ones we know about. If you find one we missed,
+          <a href="/docs/dev/internals/contributing/">open a pull request</a>.
+        </p>
+      </div>
     </div>
   </section>
 </main>

@@ -1,0 +1,50 @@
+{%- comment -%}
+  The page's own headings, and what sits beside it, if it belongs to a set.
+  A long outline lists its sections and leaves out what is under them, so both
+  lists fit in the window.
+{%- endcomment -%}
+{%- assign outline = content | sdkOutline -%}
+{%- if outline.size > 1 or siblings.size > 1 -%}
+  <div class='aside'>
+    {%- if outline.size > 1 %}
+      <nav class='aside-block' aria-labelledby='outline-title'>
+        <h2 class='aside-title' id='outline-title'>On this page</h2>
+        <ul class='aside-list' data-outline>
+          {%- for entry in outline %}
+            {%- if outline.size > 14 and entry.depth > 1 -%}
+              {%- continue -%}
+            {%- endif %}
+            <li>
+              <a
+                class='aside-link{% if entry.depth > 1 %} aside-link-sub{% endif %}'
+                href='#{{ entry.id }}'
+              >
+                {{- entry.text -}}
+              </a>
+            </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    {%- endif %}
+    {%- if siblings.size > 1 %}
+      <nav class='aside-block' aria-labelledby='siblings-title'>
+        <h2 class='aside-title' id='siblings-title'>{{ siblings_title }}</h2>
+        <ul class='aside-list'>
+          {%- for doc in siblings %}
+            <li>
+              <a
+                class='aside-link'
+                href='{{ doc.url }}'
+                {% if doc.url == page.url %}
+                  aria-current='page'
+                {% endif %}
+              >
+                {{- doc.data.title -}}
+              </a>
+            </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    {%- endif %}
+  </div>
+{%- endif -%}

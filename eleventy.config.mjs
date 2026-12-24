@@ -95,6 +95,10 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('linkSdkCode', linkCode);
   eleventyConfig.addFilter('linkSdkHeadings', linkHeadings);
   eleventyConfig.addFilter('sdkOutline', outlineOf);
+  // For code in an HTML page, which never passes through markdown-it.
+  eleventyConfig.addFilter('highlightCode', (code, flag) =>
+    highlight(code, flag)
+  );
 
   eleventyConfig.amendLibrary('md', (md) => {
     md.set({ highlight });
@@ -201,6 +205,9 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     [`${PATHS.assetsDir}${PATHS.imageFolder}`]: `${PATHS.eleventyAssetsDir}${PATHS.imageFolder}`,
     [`${PATHS.assetsDir}${PATHS.scriptFolder}`]: `${PATHS.eleventyAssetsDir}${PATHS.scriptFolder}`,
+    [`${PATHS.assetsDir}fonts`]: `${PATHS.eleventyAssetsDir}fonts`,
+    // Crawlers look for it at the root and nowhere else.
+    [`${PATHS.assetsDir}robots.txt`]: 'robots.txt',
   });
 
   // Ignoring these directories outright, as .eleventyignore used to, also
@@ -416,7 +423,7 @@ export default async function (eleventyConfig) {
 
           // A name that already says `.min` was minified by whoever wrote it.
           if (!entry.isFile() || squeeze === undefined) return;
-          if (entry.name.endsWith('.min.js')) return;
+          if (/\.min\.m?js$/.test(entry.name)) return;
 
           await squeeze(join(entry.parentPath, entry.name));
         })
@@ -458,7 +465,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addGlobalData('siteTitle', 'OpenINF');
   eleventyConfig.addGlobalData(
     'siteDescription',
-    'Aggregate, curate, disseminate, and apply information derived from diverse sources.'
+    'Software that shows its work: open source tools that say what they check, and signed records of how they were made.'
   );
   eleventyConfig.addGlobalData('siteUrl', 'https://open.inf.is');
   // The branch an "Improve this page" link opens against. Fixed rather than

@@ -17,6 +17,12 @@
  */
 
 import { readFile } from 'node:fs/promises';
+import {
+  contentHash,
+  HEALTH_FILES,
+  healthFileUrl,
+  upstreamOf,
+} from '@openinf/portal/build/health-files';
 
 /** One vendored file and where it comes from. */
 type Vendored = {
@@ -136,6 +142,45 @@ for (const { file, upstream, project } of VENDORED) {
       '',
       '```bash',
       `curl -fsSL ${upstream} -o ${file}`,
+      '```',
+    ].join('\n')
+  );
+}
+
+// These are not upstream's bytes: the copy gets front matter and loses its
+// heading. It keeps the hash of what it was made from, so that is compared.
+for (const { name, copy } of HEALTH_FILES) {
+  const upstream = healthFileUrl(name);
+
+  try {
+    const response = await fetch(upstream, {
+      signal: AbortSignal.timeout(TIMEOUT),
+    });
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    if (
+      upstreamOf(await readFile(copy, 'utf8')) ===
+      contentHash(await response.text())
+    ) {
+      console.log(`\`${copy}\` matches ${upstream}`);
+      continue;
+    }
+  } catch (error) {
+    unchecked.push(`\`${copy}\`: ${upstream} — ${reasonOf(error)}`);
+    continue;
+  }
+
+  drifted.push(
+    [
+      `### \`${copy}\``,
+      '',
+      `Upstream: ${upstream}`,
+      '',
+      'It was made from an older version. To make it again:',
+      '',
+      '```bash',
+      'pnpm exec nps compile.siteifyHealthFiles',
       '```',
     ].join('\n')
   );

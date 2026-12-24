@@ -1,34 +1,91 @@
 ---
 title: OpenINF SDK
-layout: deep-page.liquid
+layout: default
 permalink: /docs/sdk/
-description: API reference and package guides for the OpenINF SDK.
-body_classes: docs doc-page sdk-overview sdk-section
-editable: false
+description:
+  Thirteen small TypeScript packages for type guards, argument validation,
+  structured errors, and object, array, and text helpers.
+body_classes:
+  - docs
+  - sdk-section
+skip_link: true
 ---
-<p>
-  The OpenINF SDK is the shared foundation for building dependable integrations
-  with OpenINF. Its API reference is generated from the package source and
-  rendered here in the same documentation system as the rest of the portal.
-</p>
+{%- assign released = false -%}
+{%- for candidate in sdkApi.versions -%}
+  {%- unless released or candidate.version contains '-' -%}
+    {%- assign released = candidate -%}
+  {%- endunless -%}
+{%- endfor -%}
+<main class="flex-shrink-0" id="content" tabindex="-1">
+  {% include 'page-head.liquid' %}
 
-<h2>API reference</h2>
+  <!-- ================= the idea ======================================= -->
+  <section class="band" aria-labelledby="idea-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="idea-title">A guard says what it&nbsp;checks</h2>
+        <p class="lede">
+          Every type guard carries its own description. Combine two, and the
+          description combines too. The error messages are built from it, so the
+          words and the check cannot drift&nbsp;apart.
+        </p>
+      </div>
+      <div class="samples">
+        <pre class="sample"><code>{{ homeSamples.compose | highlightCode: 'ts' }}</code></pre>
+        <pre class="sample"><code>{{ homeSamples.guards | highlightCode: 'ts' }}</code></pre>
+      </div>
+    </div>
+  </section>
 
-{% if sdkApi and sdkApi.versions.size > 0 %}
-  <ul>
-    {% for release in sdkApi.versions %}
-      <li>
-        <a href="{{ release.root }}">Version {{ release.version }}</a>, with
-        {{ release.symbols }} symbols, built from
-        <a href="https://github.com/OpenINF/sdk/tree/{{ release.commit }}"
-          ><code>{{ release.commit | slice: 0, 7 }}</code></a
-        >
-      </li>
-    {% endfor %}
-  </ul>
-{% else %}
-  <p>
-    The complete reference for all OpenINF SDK packages will appear here with
-    the public SDK release.
-  </p>
-{% endif %}
+  <!-- ================= the packages =================================== -->
+  <section class="band" aria-labelledby="packages-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="packages-title">
+          Thirteen packages, one&nbsp;version
+        </h2>
+        <p class="lede">
+          Install only what you need. Twelve of them bring in no
+          third-party&nbsp;code.
+        </p>
+      </div>
+      {% include 'sdk-packages.liquid' %}
+    </div>
+  </section>
+
+  <!-- ================= the reference ================================== -->
+  <section class="band" aria-labelledby="reference-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="title" id="reference-title">API reference</h2>
+        <p class="lede">
+          {%- if released %}
+            Generated from the source, and kept for each&nbsp;release.
+          {%- else %}
+            The complete reference for all thirteen appears here with version
+            3.0.0. Until then, the packages above lead to their source
+            on&nbsp;GitHub.
+          {%- endif %}
+        </p>
+      </div>
+      {%- if sdkApi.versions.size > 0 %}
+        <dl class="record-facts">
+          {%- for release in sdkApi.versions %}
+            <div>
+              <dt>
+                <a href="{{ release.root }}">Version {{ release.version }}</a>
+              </dt>
+              <dd>
+                {{ release.symbols }} symbols, built from
+                <a
+                  href="https://github.com/OpenINF/sdk/tree/{{ release.commit }}"
+                  ><code>{{ release.commit | slice: 0, 7 }}</code></a
+                >
+              </dd>
+            </div>
+          {%- endfor %}
+        </dl>
+      {%- endif %}
+    </div>
+  </section>
+</main>

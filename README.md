@@ -48,8 +48,10 @@ pass.
 | `_assets/`                | Sass, browser JavaScript, and images  |
 | `build/`                  | The build and verify tasks            |
 
-The code of conduct, contributing guide, security policy, and support document
-are not edited here. They come from [OpenINF/.github][] as the site builds.
+The code of conduct, contributing guide, security policy, support document, and
+vision are not edited here. They are copies of the ones in [OpenINF/.github][],
+which `pnpm exec nps compile.siteifyHealthFiles` brings up to date. A weekly
+check opens an issue when a copy falls behind.
 
 <br /><br />
 
@@ -74,8 +76,9 @@ If you spot something to fix but cannot patch it yourself, [open an issue][].
 | What                           | License                              |
 | :----------------------------- | :----------------------------------- |
 | Source code                    | `MIT OR Apache-2.0 OR BlueOak-1.0.0` |
-| OpenINF SDK reference docs     | CC BY-NC-SA 4.0                      |
+| OpenINF SDK reference docs     | MIT                                  |
 | Code samples inside those docs | 0BSD                                 |
+| Guides on taking part          | CC BY-NC-SA 4.0                      |
 | Style handbook                 | CC BY-SA 4.0                         |
 
 Read the license that applies before reusing anything here, because source,

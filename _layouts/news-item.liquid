@@ -2,71 +2,66 @@
 layout: default
 permalink: "/news/{{ page.date | date: '%Y/%m/%d' }}/{{ page.fileSlug }}/"
 body_classes:
-  - news-item
+  - news
+  - doc-page
+skip_link: true
+script: outline
 ---
 {%- assign author = authors[author] -%}
-<main class='flex-shrink-0'>
+<main class='flex-shrink-0' id='content' tabindex='-1'>
   <article itemscope itemtype='http://schema.org/Article'>
     <!-- ================= title and byline ============================ -->
-    <header class='entry-head'>
+    <header class='masthead masthead-page'>
+      <div class='masthead-ring' aria-hidden='true'>
+        {% include 'assets/img/ring.svg' %}
+      </div>
       <div class='wrap'>
-        <p class='entry-meta'>
-          <span class='entry-cat'>{{ category }}</span>
-          <time
-            class='entry-date'
-            itemprop='datePublished'
-            datetime='{{ page.date | date: '%Y-%m-%d' }}'
-          >
-            {{- page.date | date_to_string -}}
-          </time>
-        </p>
-        <h1 class='entry-title' itemprop='headline'>{{ title }}</h1>
-        <a
-          class='entry-author'
-          href='{{ author.url }}'
-          itemprop='author'
-          itemscope
-          itemtype='http://schema.org/Person'
-        >
-          <img
-            class='entry-avatar'
-            src='{{ author.avatar }}'
-            alt=''
-            width='24'
-            height='24'
-          >
-          <span itemprop='name'>{{ author.name }}</span>
-        </a>
+        {% include 'breadcrumb.liquid' %}
+        <div class='masthead-grid'>
+          <h1 class='masthead-title' itemprop='headline'>{{ title }}</h1>
+          <p class='byline'>
+            <a
+              class='byline-author'
+              href='{{ author.url }}'
+              itemprop='author'
+              itemscope
+              itemtype='http://schema.org/Person'
+            >
+              <img
+                class='byline-avatar'
+                src='{{ author.avatar }}'
+                alt=''
+                width='32'
+                height='32'
+              >
+              <span itemprop='name'>{{ author.name }}</span>
+            </a>
+            <time
+              itemprop='datePublished'
+              datetime='{{ page.date | date: '%Y-%m-%d' }}'
+            >
+              {{- page.date | date_to_string -}}
+            </time>
+            <span class='latest-cat'>{{ category }}</span>
+          </p>
+        </div>
       </div>
     </header>
 
     <!-- ================= the post ==================================== -->
-    <div class='entry-body' itemprop='articleBody'>
-      <div class='wrap'>
-        <div class='entry-prose'>{{ content }}</div>
-      </div>
+    <div class='wrap reading'>
+      <div class='doc-prose' itemprop='articleBody'>{{ content }}</div>
+      {% include 'on-this-page.liquid' %}
     </div>
   </article>
 
-  {%- assign prev_post = collections.posts | getPreviousCollectionItem -%}
-  {%- assign next_post = collections.posts | getNextCollectionItem -%}
-  {%- if prev_post or next_post %}
-    <!-- ================= what sits either side ======================= -->
-    <nav class='entry-nav' aria-label='Other posts'>
-      <div class='wrap entry-nav-grid'>
-        {%- if next_post %}
-          <a class='entry-step entry-step-older' href='{{ next_post.url }}'>
-            <span class='entry-step-dir'>Older</span>
-            <span class='entry-step-title'>{{ next_post.data.title }}</span>
-          </a>
-        {%- endif %}
-        {%- if prev_post %}
-          <a class='entry-step entry-step-newer' href='{{ prev_post.url }}'>
-            <span class='entry-step-dir'>Newer</span>
-            <span class='entry-step-title'>{{ prev_post.data.title }}</span>
-          </a>
-        {%- endif %}
-      </div>
-    </nav>
-  {%- endif %}
+  <!-- ================= what sits either side ========================= -->
+  {%- comment -%}The collection is newest first.{%- endcomment -%}
+  {%- assign later = collections.posts | getPreviousCollectionItem -%}
+  {%- assign earlier = collections.posts | getNextCollectionItem -%}
+  {% include 'steps.liquid',
+    label: 'Other posts',
+    earlier_label: 'Older',
+    later_label: 'Newer'
+  %}
 </main>

@@ -1,0 +1,16 @@
+// Geist, for the whole site. Both files are variable, Latin only, and served
+// from here, so a visit tells nobody else about itself.
+
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  src: url('/assets/fonts/geist.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-weight: 100 900;
+  src: url('/assets/fonts/geist-mono.woff2') format('woff2');
+  font-display: swap;
+}

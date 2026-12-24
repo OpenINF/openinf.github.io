@@ -619,8 +619,11 @@ export function linkCode(
 /** The start of a link. */
 const LINK = /<a /;
 
-/** The start of a heading with an anchor, as the sanitizer writes it. */
-const HEADING = /^<h([2-4]) id="([^"]*)">/;
+/**
+ * The start of a heading with an anchor. The sanitizer writes nothing else on
+ * it, and Markdown lets it take the focus.
+ */
+const HEADING = /^<h([2-4]) id="([^"]*)"[^>]*>/;
 
 /** A stretch of a page that a heading opens. */
 type Section = { level: string; id: string; text: string; rest: string };

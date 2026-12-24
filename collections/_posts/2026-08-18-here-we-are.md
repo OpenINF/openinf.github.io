@@ -7,6 +7,11 @@ excerpt:
   small TypeScript packages for the unglamorous middle of Node.js work.
 ---
 
+> [!NOTE]
+>
+> The SDK has grown since this was written. It ships as thirteen packages: the
+> six described below, and seven that are new.
+
 Hello everyone! I'm passionate about building tools that empower the open-source
 community, and this is where I'll be sharing what comes of that. Updates about
 the journey, from the inception of OpenINF to the exciting tools and projects
@@ -28,7 +33,7 @@ of it is the interesting part of your program. All of it is the part you end up
 writing again on every project.
 
 It is not starting from nothing, either. Six of these packages have lived on npm
-since April 2022, already written in TypeScript, with type declarations from day
+since early 2021, already written in TypeScript, with type declarations from day
 one. What they had not done since then is change. Several leaned on small
 third-party modules nobody was maintaining, so I wrote replacements, checked
 each against the original, and dropped the dependency. Nine of the ten now carry

@@ -1,0 +1,387 @@
+// The lists, rows, and samples pages are built from.
+
+/* --- Code -------------------------------------------------------------- */
+
+.site main .sample {
+  padding: 1rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--parchment);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background-color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.site main .sample code {
+  font-size: inherit;
+}
+
+// The same roles as in the SDK reference, tinted for ink instead of
+// shaded for parchment. Sand is the one color from outside the palette, because
+// a string in any of the others reads as something else.
+.site main .token {
+  &:is(.punctuation, .operator, .entity, .url, .output, .shell-symbol) {
+    color: var(--on-ink);
+  }
+
+  // Here a comment is the result, which is the point of the sample.
+  &:is(.comment, .prolog, .cdata) {
+    color: rgba($body-bg, 0.86);
+  }
+
+  &:is(.keyword, .number, .boolean, .constant, .important, .tag, .deleted) {
+    color: var(--quaternary-tint);
+  }
+
+  &:is(
+    .function,
+    .class-name,
+    .builtin,
+    .atrule,
+    .attr-name,
+    .property,
+    .selector,
+    .symbol,
+    .inserted
+  ) {
+    color: var(--primary-tint);
+  }
+
+  &:is(.string, .char, .regex, .attr-value) {
+    color: var(--sand);
+  }
+}
+
+/* --- How the work is shown ----------------------------------------- */
+
+.evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.check {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line-parchment);
+}
+
+.check:last-child {
+  padding-bottom: 0;
+}
+
+.site .check .what {
+  margin-top: 0.375rem;
+}
+
+.record {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  border-top: 1px solid var(--ink);
+}
+
+.record-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+}
+
+.site .record .label {
+  color: var(--on-parchment);
+}
+
+.site .record-subject {
+  padding-block: 0.5rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.record-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  justify-content: space-between;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--line-parchment);
+}
+
+.record-facts dt {
+  flex: none;
+  font-weight: 400;
+  color: var(--on-parchment);
+}
+
+.record-facts dd {
+  font-feature-settings: 'tnum';
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* --- Latest, and how we work --------------------------------------- */
+
+.band-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.band-more {
+  font-size: 0.9375rem;
+}
+
+.site main .latest {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem 0;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid var(--line-parchment);
+}
+
+.latest-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--on-parchment);
+}
+
+.latest-cat {
+  text-transform: capitalize;
+}
+
+.latest-title,
+.latest-excerpt {
+  display: block;
+}
+
+.latest-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.site .latest:hover .latest-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.latest-excerpt {
+  max-width: 42rem;
+  margin-top: 0.5rem;
+  line-height: 1.55;
+  color: var(--on-parchment);
+}
+
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.work-item {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line-parchment);
+}
+
+.site .work-item .name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site .work-item .name a:hover {
+  text-decoration: underline;
+}
+
+.site .work-item .what {
+  margin-top: 0.25rem;
+}
+
+/* --- Lists that fill a page --------------------------------------------- */
+
+.work-list-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+// A package is known by the name an import asks for.
+.site .work-item .package {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+}
+
+.package-names .work-item {
+  padding-block: 0.875rem;
+}
+
+.samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.site main .samples .sample {
+  margin-top: 0;
+}
+
+.site .byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  font-size: 0.9375rem;
+  color: var(--on-ink);
+}
+
+.site main .byline-author {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site main .byline-author:hover {
+  text-decoration: underline;
+}
+
+.byline-avatar {
+  display: block;
+  border-radius: 50%;
+}
+
+// The newest post leads the page it is on.
+.site main .latest-lead {
+  padding-block: 0 clamp(2.5rem, 5vw, 4rem);
+  border-top: 0;
+}
+
+.latest-lead .latest-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.latest-lead .latest-excerpt {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.site main .latest-row {
+  padding-block: 1.75rem;
+}
+
+.site .band .intro:last-child {
+  margin-bottom: 0;
+}
+
+.site .note {
+  max-width: 38rem;
+  padding-top: 1.75rem;
+  color: var(--on-parchment);
+  border-top: 1px solid var(--line-parchment);
+}
+
+.pager-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site .pager {
+  margin-block: 0 2rem;
+}
+
+.site main .pager-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line-parchment);
+  border-radius: 6px;
+}
+
+.site main .pager-link:hover {
+  border-color: var(--ink);
+}
+
+.site main .pager-link[aria-current] {
+  color: var(--parchment);
+  background-color: var(--ink);
+}
+
+/* --- About: the question --------------------------------------------------- */
+
+// The flower of life, run off the corner so an arc of it lands on the page.
+// Offset by transform, which resolves against the pattern; `inset` would
+// resolve against the section and move as the section grows.
+.about-pattern {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: min(88vw, 760px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background-image: url('/assets/img/sublime-theme/flower-of-life.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.1;
+  transform: translate(24%, -20%);
+}
+
+.site .about-question {
+  max-width: 24ch;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(1.875rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.about-question em {
+  font-style: normal;
+  color: var(--primary-tint);
+}
+
+/* --- Narrower ------------------------------------------------------------- */
+
+@media (width < 960px) {
+  .evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 680px) {
+  .samples,
+  .work-list,
+  .site main .latest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .package-names {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site main .sample {
+    font-size: 0.8125rem;
+  }
+}

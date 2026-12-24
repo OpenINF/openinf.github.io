@@ -1,0 +1,26 @@
+{%- comment -%}
+  Every package in the SDK. A name leads to the package's own reference once
+  its release is out, and to its source until then. The page sets `released`.
+{%- endcomment -%}
+<ul class='work-list {% if brief %}package-names{% else %}work-list-three{% endif %}'>
+  {%- for package in sdkPackages -%}
+    {%- assign name = '@openinf/' | append: package.name -%}
+    {%- assign entry = released.navigation | where: 'title', name | first -%}
+    {%- capture source -%}
+      https://github.com/OpenINF/sdk/tree/main/packages/{{ package.name }}
+    {%- endcapture -%}
+    <li class='work-item'>
+      <h3 class='name'>
+        <a class='package' href='{{ entry.url | default: source }}'
+          ><code>
+            {%- unless brief %}@openinf/{% endunless -%}
+            {{- package.name -}}
+          </code></a
+        >
+      </h3>
+      {%- unless brief %}
+        <p class='what'>{{ package.what }}</p>
+      {%- endunless %}
+    </li>
+  {%- endfor -%}
+</ul>

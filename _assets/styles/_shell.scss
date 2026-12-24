@@ -1,59 +1,393 @@
-// The shell every page reads in: a centered column of a fixed maximum width,
-// the sections that stack down it, and the resets that keep a page's own
-// styling from reaching the navbar and the footer.
+// What every page but the SDK reference is made of: the column it reads in, the
+// type, the ink masthead it opens on, the bands that stack down it, and the way
+// in that closes it. The reference carries its own chrome, and has no `site`
+// class.
 
-$wrap-width: 1200px;
-$wrap-gutter: clamp(1rem, 4vw, 3rem);
-$shell-link: shade-color($primary, 25%);
+// Two surfaces, ink and parchment, and one accent. Hairlines and space do the
+// dividing, so nothing here has a shadow.
 
-// The footer carries `margin-top: -60px !important`, so a page has to leave
-// the room itself.
-main {
-  padding-bottom: 104px;
+:root {
+  --primary: #{$primary};
+  --ink: #{$body-color};
+  --parchment: #{$body-bg};
+  --primary-tint: #{tint-color($primary, 38%)};
+  --sand: #dcb877;
+  --quaternary-tint: #{tint-color($quaternary, 45%)};
+  --primary-deep: #{shade-color($primary, 28%)};
+  --on-ink: #{rgba($body-bg, 0.68)};
+  --on-parchment: #{rgba($body-color, 0.76)};
+  --line-ink: #{rgba($body-bg, 0.15)};
+  --line-parchment: #{rgba($body-color, 0.16)};
+  --mono: #{$font-family-monospace};
+  --wrap: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(3.5rem, 6.5vw, 5.5rem);
+  --radius: 8px;
 }
 
-// The error page centers its content absolutely against the viewport and has
-// no flow to pad.
-.error main {
-  padding-bottom: 0;
+.site main {
+  flex: 1 0 auto;
 }
 
-main a {
-  color: $shell-link;
+// Scoped to `main` so the page's own resets stay inside the page. The navbar
+// and footer come from the layout and are styled with the rest of the site.
+.site :is(main, .closing) :where(h1, h2, h3, p, ul, ol, dl, dd, pre) {
+  margin: 0;
 }
 
-main :focus-visible {
-  outline: 2px solid $body-color;
-  outline-offset: 2px;
+.site :is(main, .closing) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
 }
 
-.wrap {
-  max-width: $wrap-width;
-  padding-inline: $wrap-gutter;
+// The mark and the links line up with the page under them.
+.site .site-header .navbar {
+  border-bottom: 1px solid var(--line-ink);
+}
+
+.site .site-header .navbar > .container-fluid {
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  padding-inline: var(--gutter);
+}
+
+.site .wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  padding-inline: var(--gutter);
   margin-inline: auto;
 }
 
-.band {
-  padding-block: clamp(2.5rem, 6vw, 4rem);
+/* --- Type ---------------------------------------------------------- */
+
+.site .masthead-title {
+  font-size: clamp(2.75rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
-.section-head {
+// Clear of the fixed navbar, with some air, for links that point at one.
+.site .title {
+  font-size: clamp(2rem, 3.9vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  scroll-margin-top: 2rem;
+}
+
+.site .title-small {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.site .name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.site .lede,
+.site .masthead-lede {
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.site .lede,
+.site .what {
+  color: var(--on-parchment);
+}
+
+.site .what {
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.site .label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.site main code {
+  font-size: 0.9375em;
+  color: inherit;
+}
+
+.site main a {
+  color: var(--primary-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.site main :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* --- Masthead ------------------------------------------------------ */
+
+.masthead,
+.closing {
+  position: relative;
+  overflow: hidden;
+  color: var(--parchment);
+  background-color: var(--ink);
+}
+
+.site :is(main .masthead, .closing) a {
+  color: var(--parchment);
+}
+
+.site :is(.masthead, .closing) :is(.lede, .masthead-lede, .label) {
+  color: var(--on-ink);
+}
+
+.site :is(.masthead, .closing) :focus-visible {
+  outline-color: var(--parchment);
+}
+
+// The navbar is fixed, so the room for it is taken here rather than on `main`,
+// where the body's parchment would show between two dark surfaces.
+.masthead {
+  padding-top: calc(#{$navbar-height} + clamp(3rem, 6.5vw, 5.5rem));
+}
+
+// The ring off the mark, run off the corner. Offset by transform, because a
+// percentage of itself does not move when the section around it grows.
+.masthead-ring {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(72vw, 620px);
+  aspect-ratio: 1;
+  color: var(--primary-tint);
+  pointer-events: none;
+  opacity: 0.09;
+  transform: translate(66%, -56%);
+}
+
+.masthead-ring svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.masthead .wrap {
+  position: relative;
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: end;
+}
+
+.site .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid $body-color;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
 }
 
-.section-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.site main .action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--line-ink);
+  border-radius: 6px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
-.section-more {
-  font-family: $font-family-monospace;
-  font-size: 0.8125rem;
+.site main .action:hover {
+  background-color: rgba($body-bg, 0.08);
+  border-color: rgba($body-bg, 0.3);
+}
+
+.site main .masthead .action-main {
+  color: var(--ink);
+  background-color: var(--parchment);
+  border-color: var(--parchment);
+}
+
+.site main .action-main:hover {
+  background-color: #{tint-color($body-bg, 60%)};
+  border-color: #{tint-color($body-bg, 60%)};
+}
+
+/* --- The masthead of every other page -------------------------------- */
+
+.site .masthead-page {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.site .masthead-page .masthead-title {
+  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+  line-height: 1.04;
+  overflow-wrap: break-word;
+}
+
+// A sentence for a title: a post's, or a commit's.
+.site .masthead-page .masthead-title-long {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+}
+
+.site .masthead-page .actions {
+  margin-top: 1.5rem;
+}
+
+.site .breadcrumb {
+  margin-bottom: 1.5rem;
+}
+
+.site .breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--on-ink);
+}
+
+.site .breadcrumb-step + .breadcrumb-step::before {
+  margin-inline: 0.625em;
+  content: '/';
+  opacity: 0.6;
+}
+
+.site main .masthead .breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site main .masthead .breadcrumb a:hover {
+  color: var(--parchment);
+  text-decoration: underline;
+}
+
+/* --- Bands --------------------------------------------------------- */
+
+.site .band {
+  padding-block: var(--section);
+}
+
+.site .band + .band > .wrap::before {
+  display: block;
+  margin-bottom: var(--section);
+  content: '';
+  border-top: 1px solid var(--line-parchment);
+}
+
+.site .band:has(+ .band) {
+  padding-bottom: 0;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* --- The way in ---------------------------------------------------- */
+
+.closing {
+  flex: none;
+  padding-block: var(--section);
+}
+
+// Room between the page and the way in. A band brings its own, and a page that
+// is all ink needs none.
+.site main:not(:has(> :is(.masthead, .band):last-child)) {
+  padding-bottom: var(--section);
+}
+
+.closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.site .closing .lede {
+  margin-top: 1rem;
+}
+
+.channels {
+  border-bottom: 1px solid var(--line-ink);
+}
+
+.site .closing .channel {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-block: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-decoration: none;
+  border-top: 1px solid var(--line-ink);
+}
+
+.channel-name {
+  font-weight: 500;
+}
+
+.channel-what {
+  color: var(--on-ink);
+  transition: color 150ms ease;
+}
+
+.channel:hover .channel-what {
+  color: var(--parchment);
+}
+
+// The last ink on the page breaks up into the footer's parchment. The pattern
+// is a mask, so its color is the page's ink and not the file's. The box is a
+// pixel shorter than the pattern, whose top row otherwise shows again as a
+// faint line at the bottom on screens with a fractional scale.
+.closing-fade {
+  flex: none;
+  height: 125px;
+  background-color: var(--ink);
+  mask-image: url('/assets/img/sublime-theme/prism-outro.svg');
+  mask-repeat: repeat-x;
+  mask-position: top center;
+  mask-size: 10px 126px;
+}
+
+@media (width < 960px) {
+  .masthead-grid,
+  .intro,
+  .closing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site .masthead-page .masthead-grid {
+    gap: 1rem;
+  }
+}
+
+/* --- A masthead that is the whole page ------------------------------------ */
+
+.site .masthead-fill {
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
 }
