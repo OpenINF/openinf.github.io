@@ -6,17 +6,23 @@
   {%- endcomment -%}
   <meta name='viewport' content='width=device-width,initial-scale=1'>
   <link rel='icon' type='image/svg+xml' href='/assets/img/logogram.svg'>
-  <meta
-    name='description'
-    content='{{ description | default: siteDescription | escape_once }}'
-  >
+  {%- comment -%}
+    What a search result shows, and what a chat or a social network shows when
+    somebody shares the page. A handbook page's rule is its description.
+  {%- endcomment -%}
+  {%- assign summary = description
+    | default: excerpt
+    | default: key_point
+    | default: siteDescription
+  -%}
+  <meta name='description' content='{{ summary | escape_once }}'>
   <meta name='format-detection' content='telephone=no'>
   {% if status == 'unpublished' %}
     <meta name='robots' content='noindex, nofollow, noarchive'>
   {% endif %}
   <title>
     {% if page.url == '/' -%}
-      {{- siteTitle -}}
+      {{- siteTitle }}: {{ page_title -}}
     {%- else -%}
       {%- comment -%}
         Once, not plain escape: a hand-written title may already carry an
@@ -72,13 +78,6 @@
     title='{{ siteTitle }} news'
     href='/feed.xml'
   >
-  {%- comment -%}
-    What a chat or a social network shows when somebody shares the page.
-  {%- endcomment -%}
-  {%- assign card_text = description
-    | default: excerpt
-    | default: siteDescription
-  -%}
   {%- assign card_title = page_title | default: title -%}
   {%- if page.url == '/' -%}
     {%- assign card_title = siteTitle -%}
@@ -89,7 +88,7 @@
     content='{% if category %}article{% else %}website{% endif %}'
   >
   <meta property='og:title' content='{{ card_title | escape_once }}'>
-  <meta property='og:description' content='{{ card_text | escape_once }}'>
+  <meta property='og:description' content='{{ summary | escape_once }}'>
   <meta property='og:url' content='{{ siteUrl }}{{ page.url }}'>
   <meta property='og:image' content='{{ siteUrl }}/assets/img/social-card.png'>
   <meta property='og:image:width' content='1200'>
@@ -99,11 +98,21 @@
   {% if page.url == '/' %}
     <script type='application/ld+json'>
       {
-        "@context": "http://schema.org",
+        "@context": "https://schema.org",
         "@type": "WebSite",
-        "license": "https://open.inf.is/license",
-        "about": {
-          "description": "{{ siteDescription }}"
+        "name": "{{ siteTitle }}",
+        "url": "{{ siteUrl }}/",
+        "description": "{{ summary }}",
+        "license": "{{ siteUrl }}/license/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "{{ siteTitle }}",
+          "url": "{{ siteUrl }}/",
+          "logo": "{{ siteUrl }}/assets/img/logogram.svg",
+          "sameAs": [
+            "https://github.com/OpenINF",
+            "https://www.npmjs.com/org/openinf"
+          ]
         }
       }
     </script>
