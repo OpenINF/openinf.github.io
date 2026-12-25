@@ -32,6 +32,9 @@ script: outline
 {%- if inHandbook -%}
   {%- assign siblings = collections.handbook -%}
   {%- assign siblings_title = 'In the handbook' -%}
+{%- elsif page.url contains '/docs/sdk/guides/' -%}
+  {%- assign siblings = collections.sdkGuides -%}
+  {%- assign siblings_title = 'SDK guides' -%}
 {%- else -%}
   {%- assign siblings = collections.communityDocs -%}
   {%- assign siblings_title = 'Taking part' -%}

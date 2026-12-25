@@ -103,6 +103,7 @@ Servagility
 Shai
 signingkey
 Sigstore
+sindresorhus
 siteify
 sitewide
 skipcq
