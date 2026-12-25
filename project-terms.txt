@@ -20,6 +20,7 @@ deepsource
 describedby
 distros
 Dockerfiles
+domutils
 dorny
 dotdir
 dsse
@@ -56,6 +57,7 @@ itemscope
 itemtype
 jorgebucaran
 jsonify
+katex
 Katjana
 keygen
 keyshortcuts
@@ -64,6 +66,7 @@ labelledby
 lede
 llms
 middot
+minimatch
 mktemp
 nistp
 noarchive
@@ -80,6 +83,7 @@ onclosetag
 onopentag
 openinf
 openpgp
+ossf
 Pinchart
 popovertarget
 popovertargetaction
@@ -94,6 +98,7 @@ retargets
 returntocorp
 rowspan
 rubocop
+SARIF
 screencap
 sdcard
 SEMGREP

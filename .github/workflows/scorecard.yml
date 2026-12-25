@@ -1,0 +1,50 @@
+# Grading this repository's security practices, the same way the SDK does.
+#
+# OpenSSF Scorecard reads branch protection, pinned dependencies, token
+# permissions, SAST coverage and the rest, and publishes the result to the
+# Security tab. The packages are documented here and change receipts are
+# published here, so the site is graded like the repositories it speaks for.
+#
+# It needs a public repository: the checks read history through an API the
+# default token cannot reach on a private one, and publishing a result is
+# public by definition. The job waits for that rather than failing until then.
+#
+# Actions are pinned by commit, never by tag.
+name: Scorecard
+
+on:
+  branch_protection_rule:
+  push:
+    branches: [live]
+  schedule:
+    # Monday, clear of the other scheduled runs.
+    - cron: '17 5 * * 1'
+
+permissions: {}
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # upload the SARIF result
+      id-token: write # sign the result so it can be published
+    steps:
+      - name: Check out project repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run analysis
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+
+      - name: Upload result to the Security tab
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: results.sarif

@@ -21,9 +21,7 @@ on:
     - cron: '0 5 * * 3'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 # A scheduled run and a hand-started one should not both file the same report.
 concurrency:
@@ -34,6 +32,9 @@ jobs:
   check:
     name: Check vendored files
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # file the report
     steps:
       - name: Check out project repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

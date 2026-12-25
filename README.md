@@ -83,8 +83,8 @@ If you spot something to fix but cannot patch it yourself, [open an issue][].
 
 Read the license that applies before reusing anything here, because source,
 docs, and the handbook do not share one. Source files name theirs in an
-`@license` tag, and the docs and the handbook each keep the full text beside
-them.
+`@license` tag, with the full texts in `LICENSE/`, and the docs and the handbook
+each keep the full text beside them.
 
 <br /><br />
 
