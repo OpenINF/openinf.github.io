@@ -183,6 +183,108 @@ export function liftFacts(markdown: string) {
   return { content, since, source: sources[0] };
 }
 
+/** How settled a symbol is, for one that is not simply stable. */
+export type Stability = '' | 'Deprecated' | 'Experimental';
+
+/** The line TypeDoc writes above the explanation of an experimental symbol. */
+const EXPERIMENTAL = /^\*\*`Experimental`\*\*\n*/m;
+
+/** What a symbol says of its deprecation, with the heading above it. */
+const DEPRECATED = /^(#{2,3}) Deprecated\n\n((?:(?!#)[^\n]+\n?)+)\n*/gm;
+
+/**
+ * Takes out of the body that a symbol is deprecated or experimental, for a
+ * notice above everything else. TypeDoc puts the one under the parameters,
+ * where it is found too late, and the other where the explanation begins. What
+ * holds for a single member or overload stays with it.
+ * @param {string} markdown A page's body.
+ * @returns The rest of the body, how settled the symbol is, and the notice, in
+ *   Markdown.
+ */
+export function liftStability(markdown: string): {
+  content: string;
+  stability: Stability;
+  notice: string;
+} {
+  const overloads = withoutCode(markdown)
+    .split(/^## Call Signature$/m)
+    .slice(1);
+  const total = overloads.length || 1;
+  const level = overloads.length > 0 ? '###' : '##';
+
+  const notes: string[] = [];
+  const withoutNotes = splitCode(markdown)
+    .map((part, index, parts) =>
+      index % 2 === 1
+        ? part
+        : part.replace(DEPRECATED, (whole, marks, note, at) => {
+            // A note of more than one paragraph, or with code in it, is not
+            // whole without the rest, so it stays where it is.
+            const rest = part.slice(at + whole.length);
+            const isWhole =
+              /^#{1,6} /.test(rest) ||
+              (rest === '' && index === parts.length - 1);
+            if (marks !== level || !isWhole) return whole;
+            notes.push(note.trim());
+            return '';
+          })
+    )
+    .join('');
+  const [note] = notes;
+
+  if (
+    note !== undefined &&
+    notes.length === total &&
+    notes.every((other) => other === note)
+  ) {
+    return {
+      content: withoutNotes,
+      stability: 'Deprecated',
+      notice: `**Deprecated.** ${note}`,
+    };
+  }
+
+  // Notes that cannot be moved are pointed to, so that the page still opens
+  // on the fact.
+  const headings = [
+    ...withoutCode(markdown).matchAll(/^(#{2,3}) Deprecated$/gm),
+  ].filter(([, marks]) => marks === level);
+  if (headings.length === total) {
+    return {
+      content: markdown,
+      stability: 'Deprecated',
+      notice:
+        '**Deprecated.** What to use instead is under ' +
+        '[Deprecated](#deprecated).',
+    };
+  }
+
+  // Past the first heading, the line is about a member.
+  const isExperimental = (part: string) =>
+    EXPERIMENTAL.test(part.split(/^#{2,3} /m)[0] ?? '');
+  const parts = overloads.length > 0 ? overloads : [withoutCode(markdown)];
+
+  if (parts.every(isExperimental)) {
+    let left = total;
+    const content = aroundCode(markdown, (prose) =>
+      prose.replace(new RegExp(EXPERIMENTAL, 'gm'), (whole) => {
+        left -= 1;
+        return left < 0 ? whole : '';
+      })
+    );
+
+    return {
+      content,
+      stability: 'Experimental',
+      notice:
+        '**Experimental.** This may change or be removed in any release, ' +
+        'minor and patch releases included.',
+    };
+  }
+
+  return { content: markdown, stability: '', notice: '' };
+}
+
 /**
  * Tells the ways of calling one function apart. TypeDoc heads every one of
  * them "Call Signature", which in an outline is the same entry six times.
@@ -293,6 +395,7 @@ export function summaryOf(markdown: string) {
     .join('\n\n')
     .replace(/^Defined in: .*$/gm, '')
     .replace(/^<p class="sdk-api-source">.*$/gm, '')
+    .replace(/^\*\*`Experimental`\*\*$/gm, '')
     // A line across the page.
     .replace(/^([-*_])(?: *\1){2,} *$/gm, '')
     // A list needs no empty line before it, if it counts from one.
