@@ -528,7 +528,6 @@
     ['pnpm', (name) => `pnpm add ${name}`],
     ['yarn', (name) => `yarn add ${name}`],
     ['bun', (name) => `bun add ${name}`],
-    ['deno', (name) => `deno add npm:${name}`],
   ]);
 
   // Every command on the page follows the one choice.
