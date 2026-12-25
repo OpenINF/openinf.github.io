@@ -156,14 +156,13 @@ jobs:
           node build/tasks/unpack-sdk-api-artifact.mts \
             --from "$RUNNER_TEMP/sdk-api-docs"
 
+      # The version comes from `packageManager` in package.json. Taken from an
+      # action pinned by commit rather than by `npm install --global`, which
+      # checks no hash of what it downloads.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Install
         run: |
-          # No corepack: node is unbundling it, and pnpm reads
-          # `packageManager` and fetches that version itself. Installing the
-          # named one rather than the newest saves fetching pnpm twice. Its
-          # install script swaps the bins for pnpm's native binary, and npm
-          # wants that script allowed by name.
-          npm install --global --allow-scripts=pnpm "pnpm@$(node -p "require('./package.json').packageManager.replace('pnpm@','').split('+')[0]")"
           pnpm install
           echo "$(pwd)/node_modules/.bin" >> $GITHUB_PATH
 

@@ -44,6 +44,9 @@ const files = await glob([
   '**/*',
   '!_site/',
   '!node_modules/',
+  // SPDX identifiers, which are neither kebab-case nor shouted and are not
+  // ours to rename: the name is the identifier.
+  '!LICENSE/',
   // The SDK's API reference: TypeDoc's output, vendored as the release
   // published it, and the pages the import task derives from that. Every
   // name and word in it belongs to the SDK, and nothing here can change one.
