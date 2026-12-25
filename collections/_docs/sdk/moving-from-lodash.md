@@ -21,7 +21,7 @@ SDK:
 | Lodash    | Its size | SDK           | Its size |
 | --------- | -------: | ------------- | -------: |
 | `omit`    |   7.0 KB | `omit`        |   0.2 KB |
-| `isEqual` |   5.0 KB | `isDeepEqual` |   2.1 KB |
+| `isEqual` |   5.0 KB | `isDeepEqual` |   2.2 KB |
 | `merge`   |   4.9 KB | `deepMerge`   |   2.3 KB |
 | `isMap`   |   1.6 KB | `isMap`       |   0.4 KB |
 | `isDate`  |   0.9 KB | `isDate`      |   0.4 KB |
@@ -65,8 +65,9 @@ These have another name, or another answer for some values:
 
 - `isEqual` is `isDeepEqual`: a hole differs from `undefined`, and `Object(1)`
   from `1`. Inherited properties count, and so do properties added to an array,
-  an error, a `Date` or a `Map`, and the `cause` of an error. A
-  `Symbol.toStringTag` counts only if it is enumerable.
+  an error, a `Date` or a `Map`, the `cause` of an error, and the order of an
+  array inside a `Map` or a `Set`. A `Symbol.toStringTag` counts only if it is
+  enumerable.
 - `merge` is `deepMerge`: takes one source, and a depth after it, so call it
   once for each source. An array replaces an array, and `undefined` replaces a
   value. Inherited properties are left out, and the second argument has to be an

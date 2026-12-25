@@ -35,6 +35,16 @@ script: outline
 {%- elsif page.url contains '/docs/sdk/guides/' -%}
   {%- assign siblings = collections.sdkGuides -%}
   {%- assign siblings_title = 'SDK guides' -%}
+  {%- comment -%}
+    The guides are online before the packages they install. A version with a
+    hyphen is a prerelease.
+  {%- endcomment -%}
+  {%- assign awaiting_release = true -%}
+  {%- for candidate in sdkApi.versions -%}
+    {%- unless candidate.version contains '-' -%}
+      {%- assign awaiting_release = false -%}
+    {%- endunless -%}
+  {%- endfor -%}
 {%- else -%}
   {%- assign siblings = collections.communityDocs -%}
   {%- assign siblings_title = 'Taking part' -%}
@@ -43,7 +53,16 @@ script: outline
   <article>
     {% include 'page-head.liquid' %}
     <div class='wrap reading'>
-      <div class='doc-prose'>{{ content }}</div>
+      <div class='doc-prose'>
+        {%- if awaiting_release %}
+          <p>
+            <strong>Coming with version 3.0.0.</strong>
+            This guide is for the next release of the packages, which is not on
+            npm yet.
+          </p>
+        {%- endif %}
+        {{ content }}
+      </div>
       {% include 'on-this-page.liquid' %}
     </div>
   </article>
