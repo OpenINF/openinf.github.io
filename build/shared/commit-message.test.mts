@@ -446,8 +446,6 @@ describe('validateCommitMessage: the trailers', () => {
   });
 
   test('refuses a long run of spaces after [bot] in linear time', () => {
-    // Two runs of `\s*` side by side once split these spaces between them every
-    // possible way before giving up on the `x` at the end.
     const spaces = ' '.repeat(200_000);
     const started = performance.now();
     const problems = validateCommitMessage(
@@ -455,6 +453,27 @@ describe('validateCommitMessage: the trailers', () => {
     );
     ok(performance.now() - started < 1000);
     ok(!problems.some((problem) => /credits a tool/.test(problem)));
+  });
+
+  test('refuses many unclosed addresses after [bot] in linear time', () => {
+    const value = '[bot]<'.repeat(100_000);
+    const started = performance.now();
+    const problems = validateCommitMessage(
+      `🏗️🔧：fix it\n\nCo-authored-by: Ada ${value}x`
+    );
+    ok(performance.now() - started < 1000);
+    ok(problems.some((problem) => /credits a tool/.test(problem)));
+  });
+
+  test('refuses a [bot] whose address holds another <', () => {
+    for (const trailer of ['Co-authored-by', 'Signed-off-by', 'Reviewed-by']) {
+      ok(
+        validateCommitMessage(
+          `🏗️🔧：fix it\n\n${trailer}: Ada [bot] <a<b>`
+        ).some((problem) => /(?:credits|as|names) a tool/.test(problem)),
+        trailer
+      );
+    }
   });
 
   test('leaves a person at one of those companies signing off alone', () => {
