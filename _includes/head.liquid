@@ -52,7 +52,7 @@
   >
   <link
     rel='stylesheet'
-    href='/assets/styles/main{% if env == "production" %}.min{% endif %}.css'
+    href='/assets/styles/main{% if env == 'production' %}.min{% endif %}.css'
   >
   {%- comment -%}
     A kind of page with needs of its own names them in its front matter: a
@@ -61,13 +61,13 @@
   {% if stylesheet %}
     <link
       rel='stylesheet'
-      href='/assets/styles/{{ stylesheet }}{% if env == "production" %}.min{% endif %}.css'
+      href='/assets/styles/{{ stylesheet }}{% if env == 'production' %}.min{% endif %}.css'
     >
   {% endif %}
   {% if script %}
     <script
       defer
-      src='/assets/js/{{ script }}{% if env == "production" %}.min{% endif %}.js'
+      src='/assets/js/{{ script }}{% if env == 'production' %}.min{% endif %}.js'
     ></script>
   {% endif %}
   {% if head_include %}{% include head_include %}{% endif %}
