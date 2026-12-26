@@ -77,6 +77,10 @@ jobs:
           # being landed. A paused or rate-limited review reports as skipped,
           # which the checks above count as no complaint.
           LAND_AI_REVIEWER: coderabbitai
+          # The reviewer turns away anything a bot opens, so a release's API
+          # reference could not land if it had to have that review.
+          LAND_GENERATED_BY: openinf-sdk-docs-sync[bot]
+          LAND_GENERATED_PATH: vendor/sdk-api
           LAND_REQUIRED_CHECKS: >-
             Lint and test,Analyze (javascript-typescript),CodeQL,Title and
             description,Scan

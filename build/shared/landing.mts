@@ -255,6 +255,96 @@ export function aiReviewVerdict(all: readonly CheckRun[], app: string) {
     : `${app} did not review this commit (${newest.title || newest.conclusion}); ask it for a review`;
 }
 
+export type ChangedFile = { path: string; status: string };
+
+export type Push = { login: string; after: string };
+
+export type GeneratedRelease = {
+  author: string;
+  head: string;
+  ownBranch: boolean;
+  changedFiles: number;
+  files: readonly ChangedFile[];
+  pushes: readonly Push[];
+  existing: readonly string[];
+};
+
+const RELEASE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+/**
+ * Says why a pull request may not land without the automated review.
+ *
+ * A generated release may, because the reviewer turns away anything a bot
+ * opens. Skipping a review is only safe while nobody can put anything else
+ * into the gap, so no condition trusts what the pull request says of itself:
+ * a login ending in `[bot]` cannot be registered, and a push carries the
+ * account GitHub authenticated, while the author of a commit is whatever its
+ * writer typed. New Markdown and JSON are nothing a build would run.
+ * @param {GeneratedRelease} change What GitHub reports about it.
+ * @param {string} app The login of the app that brings releases.
+ * @param {string} directory Where releases are kept, one directory each.
+ * @returns {string} The reason, or an empty string if it may.
+ */
+export function generatedReleaseVerdict(
+  change: GeneratedRelease,
+  app: string,
+  directory: string
+) {
+  if (app === '' || directory === '') return 'no app may bring one here';
+
+  if (!app.endsWith('[bot]')) return `${app} is not an app`;
+
+  if (change.author !== app) return `${app} did not open it`;
+
+  if (!change.ownBranch) return 'its branch is in another repository';
+
+  const stranger = change.pushes.find((push) => push.login !== app);
+
+  if (stranger !== undefined) {
+    return `${stranger.login || 'someone unknown'} pushed to its branch`;
+  }
+
+  if (!change.pushes.some((push) => push.after === change.head)) {
+    return `GitHub has no record of ${app} pushing this commit`;
+  }
+
+  // GitHub lists no more than 3000 files, so the list can be incomplete.
+  if (
+    change.files.length === 0 ||
+    change.files.length !== change.changedFiles
+  ) {
+    return `it changes ${change.changedFiles} files and GitHub listed ${change.files.length}`;
+  }
+
+  const releases = new Set<string>();
+
+  for (const { path, status } of change.files) {
+    if (status !== 'added') return `${path} is ${status}, not added`;
+
+    const [release = '', ...rest] = path.startsWith(`${directory}/`)
+      ? path.slice(directory.length + 1).split('/')
+      : [];
+
+    if (
+      !RELEASE.test(release) ||
+      rest.length === 0 ||
+      !/\.(?:json|md)$/.test(path)
+    ) {
+      return `${path} is not a release's Markdown or JSON`;
+    }
+
+    releases.add(release);
+  }
+
+  const [release = ''] = releases;
+
+  if (releases.size > 1) return 'it adds more than one release';
+
+  return change.existing.includes(release)
+    ? `${directory}/${release} already exists`
+    : '';
+}
+
 /** What GitHub reports about one commit status, which is the older kind. */
 export type CommitStatus = { context: string; state: string };
 

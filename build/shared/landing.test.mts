@@ -13,6 +13,8 @@ import {
   aiReviewVerdict,
   checksVerdict,
   composeLandingMessage,
+  type GeneratedRelease,
+  generatedReleaseVerdict,
   partsOfMessage,
   type Review,
   reviewedByLine,
@@ -595,5 +597,112 @@ describe('a folded trailer', () => {
     );
     deepStrictEqual(parts.body, ['A body line.', '    an indented one']);
     deepStrictEqual(parts.trailers, ['PR-URL: x']);
+  });
+});
+
+describe('generatedReleaseVerdict', () => {
+  const app = 'docs-sync[bot]';
+  const directory = 'vendor/sdk-api';
+  const added = (path: string) => ({ path, status: 'added' });
+  const release: GeneratedRelease = {
+    author: app,
+    head: 'abc',
+    ownBranch: true,
+    changedFiles: 3,
+    files: [
+      added('vendor/sdk-api/3.0.0/manifest.json'),
+      added('vendor/sdk-api/3.0.0/docs/navigation.json'),
+      added('vendor/sdk-api/3.0.0/docs/util/README.md'),
+    ],
+    pushes: [{ login: app, after: 'abc' }],
+    existing: ['2.0.0', 'README.md'],
+  };
+  const verdict = (change: Partial<GeneratedRelease> = {}) =>
+    generatedReleaseVerdict({ ...release, ...change }, app, directory);
+  const withFile = (file: { path: string; status: string }) =>
+    verdict({ changedFiles: 4, files: [...release.files, file] });
+
+  test('accepts one new release the app brought', () => {
+    deepStrictEqual(verdict(), '');
+  });
+
+  test('is closed to everybody unless a repository opens it', () => {
+    ok(generatedReleaseVerdict(release, '', directory));
+    ok(generatedReleaseVerdict(release, app, ''));
+    // Anybody can register a login without `[bot]`.
+    ok(
+      generatedReleaseVerdict(
+        {
+          ...release,
+          author: 'ada',
+          pushes: [{ login: 'ada', after: 'abc' }],
+        },
+        'ada',
+        directory
+      )
+    );
+  });
+
+  test('refuses a pull request anybody else opened', () => {
+    ok(verdict({ author: 'ada' }).includes('did not open it'));
+    ok(verdict({ author: 'renovate[bot]' }).includes('did not open it'));
+  });
+
+  test('refuses a branch anybody else pushed to, before or after', () => {
+    const pushes = [
+      { login: app, after: 'abc' },
+      { login: 'ada', after: 'def' },
+    ];
+
+    ok(verdict({ pushes, head: 'def' }).startsWith('ada pushed'));
+    ok(verdict({ pushes, head: 'abc' }).startsWith('ada pushed'));
+  });
+
+  test('refuses a commit GitHub has no push for', () => {
+    ok(verdict({ head: 'def' }).includes('no record'));
+    ok(verdict({ pushes: [] }).includes('no record'));
+    ok(verdict({ ownBranch: false }).includes('another repository'));
+  });
+
+  test('refuses a list of files that is not all of them', () => {
+    ok(verdict({ changedFiles: 3001 }).includes('3001'));
+    ok(verdict({ changedFiles: 0, files: [] }));
+  });
+
+  test('refuses a change to a file that already exists', () => {
+    for (const status of ['modified', 'removed', 'renamed', 'copied']) {
+      ok(
+        withFile({
+          path: 'vendor/sdk-api/3.0.0/docs/a.md',
+          status,
+        }).includes(status)
+      );
+    }
+  });
+
+  test('refuses a file anywhere else, or of any other kind', () => {
+    for (const path of [
+      '.github/workflows/deploy.yml',
+      'package.json',
+      'vendor/sdk-api/README.md',
+      'vendor/sdk-api/3.0.0.md',
+      'vendor/sdk-api/latest/docs/a.md',
+      'vendor/sdk-api-other/3.0.0/docs/a.md',
+      'x/vendor/sdk-api/3.0.0/docs/a.md',
+      'vendor/sdk-api/3.0.0/docs/a.mjs',
+      'vendor/sdk-api/3.0.0/docs/a.html',
+      'vendor/sdk-api/3.0.0/.gitattributes',
+    ]) {
+      ok(withFile(added(path)).startsWith(path), path);
+    }
+  });
+
+  test('refuses two releases, or one that is already there', () => {
+    ok(
+      withFile(added('vendor/sdk-api/3.0.1/docs/a.md')).includes(
+        'more than one'
+      )
+    );
+    ok(verdict({ existing: ['3.0.0'] }).includes('already exists'));
   });
 });
