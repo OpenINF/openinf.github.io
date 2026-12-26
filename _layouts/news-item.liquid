@@ -8,6 +8,12 @@ skip_link: true
 script: outline
 ---
 {%- assign author = authors[author] -%}
+{%- if sdk_release -%}
+  {%- capture changelog -%}
+    {% include 'sdk-changelog.liquid' %}
+  {%- endcapture -%}
+  {%- assign content = content | append: changelog -%}
+{%- endif -%}
 <main class='flex-shrink-0' id='content' tabindex='-1'>
   <article itemscope itemtype='http://schema.org/Article'>
     <!-- ================= title and byline ============================ -->

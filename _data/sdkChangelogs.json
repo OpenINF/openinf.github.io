@@ -1,0 +1,121 @@
+{
+  "3.0.0": [
+    {
+      "name": "util",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: everything in `@openinf/util-core`, `@openinf/util-number`,\n`@openinf/util-date` and `@openinf/util-string` under one name, together with\nvalidators for function arguments, such as `validateString` and `validateOneOf`,\nand `isTruthy` and `isBrowser`. A validator throws one of the errors in\n`@openinf/util-errors`, and narrows the argument when it passes."
+        }
+      ]
+    },
+    {
+      "name": "util-types",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release from the OpenINF SDK repository.\n\n**Breaking changes:**\n\n- Node.js 22.12.0 or newer is required, and the package can only be imported\n  from its root. Both `import` and `require` work.\n- `isArray`, `isObject` and `isFiniteNumber` are in `@openinf/util`. `isObject`\n  accepts any object that is not a function; use `isPlainObject` from\n  `@openinf/util-object` for the old meaning, a plain object.\n- `toArray` is in `@openinf/util-array`, where it wraps a single value and\n  leaves an array alone. Use `Array.from` to turn an array-like into an array.\n- `isOrdinaryFunction` and `toString` are gone. `isFunction` from\n  `@openinf/util` also accepts async and generator functions, so rule those out\n  with `isAsyncFunction`, `isGeneratorFunction` and `isAsyncGeneratorFunction`\n  if it matters. For `toString`, use `Object.prototype.toString.call`.\n- Guards check what an object is rather than what its `Symbol.toStringTag` says,\n  so a look-alike is refused. Where the language offers no way to tell, as with\n  generators and iterators, the documentation says so.\n- `isTypedArray` accepts `BigInt64Array` and `BigUint64Array`.\n\n**Added:**\n\n- Guards for a built-in object narrow the value they accept, so `value.get(key)`\n  compiles after `isMap(value)`. Each carries an `expectation` that\n  `assertValue` from `@openinf/assert` puts in its message.\n- Guards for iteration: `isIterable`, `isAsyncIterable`, `isIterator`,\n  `isArrayIterator`, `isStringIterator`, `isRegExpStringIterator` and\n  `isIteratorHelper`.\n- Guards for memory and resource management: `isWeakRef`,\n  `isFinalizationRegistry`, `canBeHeldWeakly`, `isDisposableStack` and\n  `isAsyncDisposableStack`.\n- Guards for buffers: `isResizableArrayBuffer`, `isGrowableSharedArrayBuffer`,\n  `isDetachedArrayBuffer` and `isFloat16Array`.\n- Guards for what browsers and Node.js share: `isURL`, `isURLSearchParams`,\n  `isBlob`, `isFile`, `isFormData`, `isReadableStream` and `isWritableStream`,\n  and `isHTMLElement` for browsers.\n- `isJSONValue`, for a value that JSON can carry without loss, and guards for\n  whether a map or a set is empty: `isEmptyMap`, `isNonEmptyMap`, `isEmptySet`\n  and `isNonEmptySet`.\n- `isAsyncGenerator`, `isAsyncGeneratorFunction`, `isRawJSON`, `isProxy`,\n  `isExternal`, `isWebAssemblyCompiledModule` and `getExpectation`."
+        }
+      ]
+    },
+    {
+      "name": "util-object",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release from the OpenINF SDK repository.\n\n**Breaking changes:**\n\n- Node.js 22.12.0 or newer is required, and the package can only be imported\n  from its root. Both `import` and `require` work.\n- `map` is gone. Use `Object.assign(Object.create(null), initial)`.\n- `deepMerge` merges plain objects only. Any other object on the source, such as\n  a class instance, replaces what the target holds. Its properties were copied\n  into the target's object.\n- `omit` returns the type of the object without the properties removed, rather\n  than a `Record`.\n- `objectsEqualShallow` tells a property set to `undefined` from a missing one.\n\n**Security:**\n\n- `deepMerge` and `omit` skip `__proto__`, `constructor` and `prototype`, so a\n  parsed JSON document can no longer replace the prototype of an object they\n  write to. An object they pass along whole is not searched for such keys.\n\n**Fixed:**\n\n- `deepMerge` accepts a source that holds the same object at two paths. It took\n  that for a circular reference and threw. Coming back to an object it is\n  already merging still throws.\n- `deepMerge` and `omit` take time in proportion to their input. Both slowed\n  down with the square of it.\n\n**Added:**\n\n- `deepMerge` and `omit` accept an object typed with an `interface`, and what\n  `deepMerge` returns has the types of both objects.\n- `hasOwn` narrows the object it is given, so the property can be read without a\n  cast.\n- Copying and merging: `clone`, `create`, `mixin`, `deepMixin` and `deepAssign`.\n- Reading properties: `has`, `hasProperties`, `getProperty`, `getAllKeys`,\n  `getOwnKeys`, `getOwnValues`, `getEntries`, `getPropertyDescriptor` and\n  `equalOwnProperties`.\n- Guards: `isPlainObject`, `isMapLike`, `isEmptyObject`, `isNonEmptyObject`,\n  `isClass`, `isError`, `isNativeError`, `isConstructor`, `isNamed`,\n  `isDataDescriptor`, `isAccessorDescriptor`, `isBooleanObject`,\n  `isSymbolObject` and `isArgumentsObject`.\n- Naming the type of a value: `type`, `getObjectType`, `isOfType`,\n  `isObjectOfType`, and the lists of names they use.\n- `assertIsNamed`, `createClassWrapper`, `getConstructorOf` and\n  `getFunctionName`."
+        }
+      ]
+    },
+    {
+      "name": "util-array",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: a guard for every typed array, `isArrayLike`, `isEmptyArray`,\n`isNonEmptyArray` and `isHomogeneousArray`, and helpers for arrays and\narray-likes, such as `copyArray`, `arraysEqual`, `merge` and `pushIfUnique`."
+        }
+      ]
+    },
+    {
+      "name": "assert",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: assertions that narrow, such as `assert`, `assertValue` and\n`assertIsDefined`, the `Assert` decorator for an `accessor`, and guards that\ncompare, such as `isEqualTo`, `isDeepEqualTo`, `isGreaterThan` and `isMatch`.\n`isDeepEqual` compares two values directly, `Temporal` objects included. A\nfailure throws an `AssertionError` whose message says what was expected and what\narrived."
+        }
+      ]
+    },
+    {
+      "name": "util-core",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: the types and guards the other packages are built on. It has the\n`Guard` and `Validator` types, `Tagged` for branded types, guards for the\nlanguage types such as `isString` and `isObject`, and `and`, `or`, `not`,\n`optional`, `isOneOf`, `isArrayOf`, `isTupleOf`, `isRecordOf` and `hasInterface`\nto build guards from. `toStandardSchema` makes a guard work in any library that\ntakes a [Standard Schema](https://standardschema.dev). It has no dependencies."
+        }
+      ]
+    },
+    {
+      "name": "util-number",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: guards for numbers. It covers integers, their sign and their\nranges, such as `isInteger`, `isEvenInteger`, `isPositive`, `isInt32` and\n`isUint8`, along with `Number` and `BigInt` objects, and `maybeUnboxNumber`."
+        }
+      ]
+    },
+    {
+      "name": "util-errors",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release from the OpenINF SDK repository.\n\n**Breaking changes:**\n\n- Node.js 22.12.0 or newer is required, and the package can only be imported\n  from its root. Both `import` and `require` work.\n- The stack and `toString()` include the code, as Node.js errors do:\n  `InvalidArgTypeError [ERR_INVALID_ARG_TYPE]: ...`.\n- `InvalidArgValueError` begins `The argument \"x\"`, the wording Node.js uses,\n  rather than `The \"x\" argument`.\n- `InvalidReturnTypeError` and `InvalidReturnValueError` no longer take an\n  unused first argument. The name of the function comes first.\n\n**Fixed:**\n\n- Messages no longer cut the first and last characters off the value received,\n  which reported `1` as an empty string. A string, bigint or symbol longer than\n  25 characters is still shortened.\n\n**Added:**\n\n- The package can be bundled for a browser.\n- `OutOfRangeError`, for a value outside the accepted range.\n- `MissingArgsError` accepts an array of alternatives for an argument."
+        }
+      ]
+    },
+    {
+      "name": "util-date",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: guards for dates. `isDate` detects a `Date`, `isValidDate` one\nthat holds a usable time, and there is a guard for each `Temporal` type."
+        }
+      ]
+    },
+    {
+      "name": "util-text",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release from the OpenINF SDK repository.\n\n**Breaking changes:**\n\n- Node.js 22.12.0 or newer is required, and the package can only be imported\n  from its root. Both `import` and `require` work.\n\n**Security:**\n\n- `mdCodeSpans2html` escapes HTML inside a code span, and takes time in\n  proportion to its input. Crafted backticks could stall it for seconds.\n\n**Fixed:**\n\n- `mdCodeSpans2html` converts each code span to its own text. It repeated the\n  text of the first one in every other, and threw where there was none.\n\n**Added:**\n\n- The package can be bundled for a browser, where `curlyQuote` and `ellipsify`\n  use Unicode characters.\n- `blueify`, `italicize`, `redden`, `underline` and `yellow` style text in the\n  console of Chromium browsers. Text for a page should not go through them.\n- `stringify`, a short, readable representation of any value.\n\nThe package no longer depends on `cli-color`, `has-unicode` or `supports-ansi`."
+        }
+      ]
+    },
+    {
+      "name": "util-string",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release: guards for strings and regular expressions, among them\n`isNonEmptyString`, `isBlankString`, `isNumericString`, `isStringContaining`,\n`isEmail`, `isURLString`, `isJSONString`, `isWellFormedString` and `isRegExp`."
+        }
+      ]
+    },
+    {
+      "name": "gh-file-importer",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release from the OpenINF SDK repository.\n\n**Breaking changes:**\n\n- Node.js 22.12.0 or newer is required, and the package can only be imported\n  from its root. Both `import` and `require` work.\n- The methods that read a repository take one `RepoLocation` object,\n  `{ owner, repo, path, ref }`, instead of four arguments. The ones that read a\n  URL still take it as a string.\n- Methods have new names:\n  - `fetchMetadata` is `fetchContent`\n  - `fetchFileContents` is `fetchFileText`\n  - `fetchFileContentsFromUrl` is `fetchUrlText`\n  - `importContents` is `importFile`\n  - `importContentsFromUrl` is `importUrl`\n- `fetchContent` returns what GitHub answered with, which was the `data` of the\n  response `fetchMetadata` returned.\n- `importFile` and `importUrl` return the path they wrote to, instead of the\n  contents of the file.\n- `octokit` and `options` are no longer public, and Octokit is no longer a\n  dependency. An error from GitHub is a `GhRequestError`, which has a `status`\n  as Octokit's had.\n- Requests to GitHub are logged at the `debug` level.\n- A download that does not succeed throws, instead of writing the error page to\n  disk.\n\n**Security:**\n\n- `importFile` and `importUrl` refuse a destination outside `destDir`, whether\n  it gets there through `..`, an absolute path or a symbolic link. Use a\n  `destDir` that nobody less trusted than you can change while an import runs:\n  the README says what a directory swapped at that moment can still do.\n\n**Fixed:**\n\n- Files are written byte for byte, so images and other binary files arrive\n  intact.\n- Repository files larger than 1 MB can be fetched and imported, up to the 100\n  MB that GitHub's API allows.\n- The default file name leaves out the query string and fragment of the URL.\n- Parent directories are created as needed.\n\n**Added:**\n\n- `options.auth`, an access token to use instead of the `GITHUB_TOKEN`\n  environment variable.\n- A second argument to `importFile` and `importUrl`, the path to write to inside\n  `destDir`.\n- `isContentFile`, which tells a file from a directory, a submodule or a\n  symbolic link that GitHub does not follow.\n- Types for everything `fetchContent` returns: `GetContentData`, `ContentFile`,\n  `ContentDirectoryEntry`, `ContentSymlink` and `ContentSubmodule`. Using them\n  does not need `@types/node`."
+        }
+      ]
+    },
+    {
+      "name": "util-md-table",
+      "changes": [
+        {
+          "commit": "a13c5a2",
+          "text": "First release from the OpenINF SDK repository.\n\n**Breaking changes:**\n\n- Node.js 22.12.0 or newer is required, and the package can only be imported\n  from its root. Both `import` and `require` work.\n- A row with fewer cells than the header leaves the remaining properties out,\n  rather than setting them to `undefined`.\n\n**Fixed:**\n\n- An empty cell is an empty string in its own column. It was dropped, which\n  moved every cell after it one column to the left.\n- A pipe escaped as `\\|` no longer ends the cell, and is returned as `|`."
+        }
+      ]
+    }
+  ]
+}
