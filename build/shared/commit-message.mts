@@ -109,12 +109,11 @@ const countGraphemes = (text: string) => [...SEGMENTER.segment(text)].length;
  * rather than taken from a list of known tokens, so that a line *meant* as a
  * trailer is recognized as one and can be reported as misspelt.
  */
-// The value starts on its first non-blank character, or is empty, so the
-// blanks before it can be matched only one way. Written as `[ \t]*(.*)`, a
-// run of blanks ending on a character `.` stops at, such as U+2028, is
-// retried at every split between the two, in quadratic time. The first
-// character excludes those same line terminators, so such a line still
-// fails, as it did before.
+// The value starts on its first non-blank character, or is empty, so the blanks
+// before it can be matched only one way. Written as `[ \t]*(.*)`, a run of
+// blanks ending on a character `.` stops at, such as U+2028, is retried at
+// every split between the two, in quadratic time. The first character excludes
+// those same line terminators, so such a line is no trailer.
 const TRAILER_LINE =
   /^(?<token>[A-Za-z][\w-]*):[ \t]*(?<value>(?:[^ \t\r\n\u2028\u2029].*)?)$/;
 
@@ -139,14 +138,14 @@ const ASSISTED_BY_VALUE = /^[^\s:]+:\S+( \S+)*$/;
  * recognize a bot author. It is matched where an account name ends -- before
  * the `@` of an address, or at the end of the value -- because a trailer is
  * free text and not an account name, so an unanchored `[bot]` would also find
- * one sitting inside somebody's name. That mattered little while only a
- * co-author was read this way and matters now: a sign-off cannot be dropped to
- * get around a false positive, the way a co-author credited in error could be.
- * The agents' noreply addresses are theirs alone. Only
- * the product names can reach a person, and only one of them realistically:
- * Claude is a name people have. That is the trade accepted here, since the
- * alternative is a tool standing in the history as an author. If it ever
- * refuses a real contributor, narrow the pattern rather than drop the trailer.
+ * one sitting inside somebody's name. A false positive costs most on a
+ * sign-off, which cannot be dropped to get around it the way a co-author
+ * credited in error can be. The agents' noreply addresses are theirs alone.
+ * Only the product names can reach a person, and only one of them
+ * realistically: Claude is a name people have. That is the trade accepted here,
+ * since the alternative is a tool standing in the history as an author. If it
+ * ever refuses a real contributor, narrow the pattern rather than drop the
+ * trailer.
  *
  * The whitespace after `[bot]` is matched once, with the address taking its
  * own trailing whitespace along, because two runs of `\s*` side by side can
@@ -540,9 +539,9 @@ export function validateCommitMessage(message: string) {
       : rest.length;
 
   for (const [index, line] of rest.entries()) {
-    // A line of dashes is why the trailers in this project have been going
-    // unread: `---` is where git stops looking for them, and any longer run
-    // splits the block in two so that only the half below it counts.
+    // A line of dashes leaves trailers unread: `---` is where git stops looking
+    // for them, and any longer run splits the block in two so that only the
+    // half below it counts.
     if (/^-{3,}$/.test(line)) {
       problems.push(
         `“${line}” separates the trailers from the message; git reads only one side of it`

@@ -6,12 +6,11 @@ import { fromZodError } from 'zod-validation-error';
  * @param {object} data The data cascade for a single template.
  */
 const validate = (data) => {
-  // Draft content, validate `draft` front matter
   const result = z
     .object({
-      // `.optional()` rather than `.or(z.undefined())`: as of zod 4 a union
-      // with `undefined` no longer makes the key itself optional, so pages
-      // without `draft` front matter were rejected as "expected nonoptional".
+      // `.optional()` rather than `.or(z.undefined())`: a union with
+      // `undefined` does not make the key itself optional, so pages without
+      // `draft` front matter would be rejected as "expected nonoptional".
       draft: z.boolean().optional(),
     })
     .safeParse(data);
@@ -23,6 +22,6 @@ const validate = (data) => {
 
 // A file in `_data/` is named after the key it provides, and Eleventy calls
 // whatever it exports to find the value. So this exports a function that
-// returns the validator; exporting the validator itself made Eleventy run it
-// once, against the global data, and store the undefined that came back.
+// returns the validator; given the validator itself, Eleventy would run it
+// once, against the global data, and store the undefined that comes back.
 export default () => validate;

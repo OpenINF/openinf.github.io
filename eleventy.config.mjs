@@ -210,11 +210,11 @@ export default async function (eleventyConfig) {
     [`${PATHS.assetsDir}robots.txt`]: 'robots.txt',
   });
 
-  // Ignoring these directories outright, as .eleventyignore used to, also
-  // takes them out of the watch, so an edited image sat there until the next
-  // restart. Only the license notice among the icons needs keeping out, and
-  // only from being rendered as a page -- passthrough still publishes it
-  // beside the icons it covers.
+  // Ignoring these directories outright would also take them out of the
+  // watch, so an edited image would not show until the next restart. Only the
+  // license notice among the icons needs keeping out, and only from being
+  // rendered as a page -- passthrough still publishes it beside the icons it
+  // covers.
   eleventyConfig.ignores.add(`${PATHS.assetsDir}**/*.md`);
   // SDK release artifacts are transformed into the generated collection by a
   // build task. Rendering their raw Markdown directly would publish every
@@ -459,8 +459,7 @@ export default async function (eleventyConfig) {
     });
   }
 
-  // 3000 is where the previous server sat, so it is what the devcontainer
-  // forwards and what the docs tell people to open.
+  // The devcontainer forwards 3000.
   eleventyConfig.setServerOptions({ port: 3000 });
   eleventyConfig.addGlobalData('siteTitle', 'OpenINF');
   eleventyConfig.addGlobalData(
@@ -473,10 +472,8 @@ export default async function (eleventyConfig) {
   // under review; GitHub's editor also wants a branch it can commit to, and
   // takes no symbolic ref.
   eleventyConfig.addGlobalData('repoBranch', 'live');
-  // What Jekyll called `site.time`: the moment the site was generated. The
-  // footer still asks for it through a `date` filter, so this is the instant
-  // rather than a formatted year, and anything else wanting a build date can
-  // format it its own way.
+  // An instant rather than a formatted year, so that whatever wants a build
+  // date can format it its own way.
   eleventyConfig.addGlobalData('buildTime', () => new Date());
   eleventyConfig.addGlobalData(
     'env',

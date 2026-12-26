@@ -122,9 +122,8 @@ const siteifyFile = (
 
     title = heading[1];
     // Lifting the title out leaves the layout to render it, so it goes. Only
-    // the first heading does: the `g` this once carried would take every
-    // heading of the same level with it, which since OpenINF/.github#885 is
-    // every section in the document.
+    // the first heading does: with a `g` flag, every section heading at these
+    // levels would go with it.
     healthFileContents = healthFileContents.replace(/^#{1,2} (.*)\n\n/m, '');
   } catch {
     let tokens = nodePath.basename(file, '.md').toLowerCase().split('_');

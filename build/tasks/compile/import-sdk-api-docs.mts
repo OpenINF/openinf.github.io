@@ -132,10 +132,9 @@ const addUrls = (
   where: string
 ): NavigationNode[] =>
   nodes.map((node) => {
-    // Every other malformed thing in an artifact is refused rather than
-    // worked around, and this was the exception: a path naming no imported
-    // page left `url` undefined, `JSON.stringify` dropped the key, and the
-    // build went on to publish a navigation entry that goes nowhere.
+    // A path naming no imported page would leave `url` undefined, and
+    // `JSON.stringify` drops such a key, so the build would publish a
+    // navigation entry that goes nowhere.
     if (node.path !== undefined && !urls.has(node.path)) {
       throw new Error(
         `${where} names a page that is not imported: ${node.path}`

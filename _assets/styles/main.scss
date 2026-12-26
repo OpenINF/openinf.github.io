@@ -31,8 +31,9 @@
 @import 'bootstrap/scss/helpers';
 
 // The API below generates a class for every value of every utility it is
-// handed, which came to two thirds of the stylesheet. Handing it only the
-// groups the markup uses costs a line here when a new one is wanted.
+// handed, and all of them together are most of a stylesheet. Handing it
+// only the groups the markup uses costs a line here when a new one is
+// wanted.
 $utilities: (
   'background-color': map.get($utilities, 'background-color'),
   'color': map.get($utilities, 'color'),

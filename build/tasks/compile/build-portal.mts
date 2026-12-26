@@ -21,13 +21,12 @@ const scripts = [
   'eleventy',
 ];
 
-// Only siteify health files in _this_ task if they're missing.
 if (!existsSync('collections/_docs/support.md')) {
   scripts.unshift('nps compile.siteifyHealthFiles');
 }
 
-// Normally the site dir is auto-cleaned by Jekyll, but if we don't
-// clean it ourselves using Node, it produces unlink errors from Ruby.
+// Eleventy writes into the site dir without emptying it, so a page whose
+// source is gone would stay in the build.
 if (existsSync(PATHS.siteDir))
   rmSync(PATHS.siteDir, { recursive: true, force: true });
 

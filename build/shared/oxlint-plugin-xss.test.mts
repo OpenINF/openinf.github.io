@@ -49,8 +49,6 @@ const lint = (name: string, source: string) => {
   return report.diagnostics.map(({ code, message }) => `${code}: ${message}`);
 };
 
-// The footnote heading from the section headings pull request, as it was
-// when it was first reported: renderer output with constants spliced in.
 const footnotes = (marker: string) => `
 export function addFootnotesHeading(md) {
   const footnotesOpenHtml = '<section class="footnotes">\\n';

@@ -65,9 +65,7 @@ echo "==> fish tooling"
 # stdin is closed because postCreateCommand leaves it open on a pipe that never
 # delivers, and fisher fetches in background jobs and then `wait`s -- with no
 # job control, a child that reads that pipe stops and the wait never returns.
-# It hung container creation for ten minutes at 0% CPU; at /dev/null the same
-# install takes 0.7s. The curl is bounded so a stalled connection cannot
-# imitate that.
+# The curl is bounded so a stalled connection cannot hang it either.
 fish -c "
   curl -fsSL --connect-timeout 10 --max-time 120 https://raw.githubusercontent.com/jorgebucaran/fisher/${FISHER_COMMIT}/functions/fisher.fish | source
   and fisher install jorgebucaran/fisher@${FISHER_COMMIT} jorgebucaran/nvm.fish@${NVM_FISH_COMMIT}

@@ -9,11 +9,11 @@
     "mergeConfidence:all-badges",
     "schedule:earlyMondays",
   ],
-  // `config:best-practices` pulls in `abandonments:recommended`, which calls a
-  // package abandoned after a year without a release. Most of what that flags
-  // here is the unified ecosystem, where packages are small and finished
-  // rather than neglected -- 23 of the 49 it listed had shipped within the
-  // previous two years. Per-package community overrides still apply.
+  // `config:best-practices` pulls in `abandonments:recommended`, which calls
+  // a package abandoned after a year without a release. Most of what that
+  // flags here is the unified ecosystem, where packages are small and
+  // finished rather than neglected. Per-package community overrides still
+  // apply.
   abandonmentThreshold: "2 years",
   groupName: "all",
   ignorePresets: [":prHourlyLimit2"],
@@ -45,9 +45,9 @@
   commitMessageTopic: "{{depName}}",
   // Nothing else watches these two files. Everything installed through npm is
   // covered by the managers above, but a version pinned in a URL or a shell
-  // variable is invisible to renovate without being told -- which is how the
-  // dprint dockerfile plugin reached four years out of date and stopped being
-  // able to parse a digest-pinned FROM line.
+  // variable is invisible to renovate without being told. It matters: a
+  // dprint dockerfile plugin left to go out of date cannot parse a
+  // digest-pinned FROM line.
   customManagers: [
     {
       customType: "regex",
