@@ -1,0 +1,320 @@
+// The post for an SDK release: a masthead led by the version, and panels that
+// show what the text says. The panels take their pickers from the home page.
+
+/* --- Masthead ------------------------------------------------------ */
+
+.site .masthead-release {
+  padding-top: 0;
+}
+
+// The picture shows through the glass header, and melts into the ink so that
+// the title can start on it.
+.masthead-banner {
+  display: block;
+  width: 100%;
+  height: calc(clamp(15rem, 34vw, 30rem) + #{$navbar-height});
+  object-fit: cover;
+  object-position: 60% 50%;
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.masthead-release .wrap {
+  margin-top: clamp(-7rem, -8vw, -3rem);
+}
+
+.masthead-release .breadcrumb {
+  display: none;
+}
+
+.masthead-release .masthead-grid {
+  grid-template-areas:
+    'title title'
+    'lead byline';
+  align-items: end;
+}
+
+.site .masthead-release .masthead-title {
+  grid-area: title;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1;
+}
+
+.release-lead {
+  grid-area: lead;
+}
+
+.site .masthead-release .byline {
+  grid-area: byline;
+  justify-content: flex-end;
+}
+
+/* --- Before and after ---------------------------------------------- */
+
+.release .doc-prose table {
+  font-size: 1rem;
+}
+
+.release .doc-prose > table td {
+  vertical-align: baseline;
+}
+
+.release .doc-prose > table :is(th, td):not(:first-child) {
+  text-align: right;
+}
+
+.release .doc-prose > table td:not(:first-child) {
+  font-feature-settings: 'tnum';
+  color: var(--on-parchment);
+}
+
+.release .doc-prose > table td strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --- Panels -------------------------------------------------------- */
+
+// What a panel points at is teal, as on the home page. Parchment is the page's
+// own color, so a parchment block on the panel looks like a hole in it.
+
+.demo {
+  --proof-gutter: clamp(1.125rem, 2.5vw, 1.5rem);
+  --proof-label: 8rem;
+
+  margin-block: 2rem;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--parchment);
+  background-color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.site .demo .proof-pick {
+  --proof-gutter: inherit;
+
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.125rem var(--proof-gutter);
+}
+
+.site .demo .proof-pick .label {
+  width: auto;
+}
+
+.site .demo .label {
+  color: var(--on-ink);
+}
+
+.site .doc-prose .demo code {
+  padding: 0;
+  font-size: 0.9375em;
+  color: inherit;
+  background-color: transparent;
+}
+
+.site .doc-prose .demo :is(dl, dd, p, pre) {
+  margin: 0;
+}
+
+.demo .proof-answer {
+  align-content: start;
+}
+
+.demo .proof-error {
+  font-size: 1rem;
+}
+
+.site .doc-prose .demo .demo-large {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.site .doc-prose .demo .demo-good {
+  color: var(--parchment);
+}
+
+.site .doc-prose .demo .demo-bad {
+  color: var(--quaternary-tint);
+}
+
+// The words a panel is about, as if gone over with a marker.
+.demo mark {
+  padding: 0.1em 0.3em;
+  margin-inline: -0.05em;
+  color: var(--ink);
+  box-decoration-break: clone;
+  background-color: var(--primary-tint);
+  border-radius: 3px;
+}
+
+.site main .demo mark .token {
+  color: inherit;
+}
+
+.demo .mark-bad {
+  background-color: var(--quaternary-tint);
+}
+
+.demo .proof-error mark {
+  padding: 0;
+  margin: 0;
+  color: var(--primary-tint);
+  background-color: transparent;
+}
+
+@for $i from 1 through 4 {
+  .demo:has(.proof-value:nth-child(#{$i}) :checked)
+    .proof-answer:nth-child(#{$i}) {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo .proof-answer {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  @for $i from 1 through 4 {
+    .demo:has(.proof-value:nth-child(#{$i}) :checked)
+      .proof-answer:nth-child(#{$i}) {
+      opacity: 1;
+    }
+  }
+}
+
+/* --- A guard, and what the compiler says ---------------------------- */
+
+.site .doc-prose .demo .demo-code {
+  padding: 1.25rem var(--proof-gutter);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  border-top: 1px solid var(--line-ink);
+  border-radius: 0;
+}
+
+.site .proof-answer > .demo-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 1rem var(--proof-gutter);
+  border-top: 1px solid var(--line-ink);
+}
+
+/* --- Who tells two dates apart -------------------------------------- */
+
+.site .doc-prose .verdicts {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 0.9375rem;
+  table-layout: fixed;
+  caption-side: top;
+}
+
+.verdicts caption {
+  padding: 1.125rem var(--proof-gutter) 0.5rem;
+}
+
+.site .doc-prose .verdicts :is(th, td) {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  font-weight: 400;
+  vertical-align: baseline;
+  border-color: var(--line-ink);
+}
+
+.site .doc-prose .verdicts :is(th, td):first-child {
+  width: 44%;
+  padding-inline-start: var(--proof-gutter);
+}
+
+.site .doc-prose .verdicts thead th {
+  font-size: 0.875rem;
+  color: var(--parchment);
+}
+
+.verdicts thead span {
+  display: block;
+  color: var(--on-ink);
+}
+
+.site .doc-prose .verdicts td {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.verdicts td span {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.site .doc-prose .verdicts tr:last-child > * {
+  border-bottom: 0;
+}
+
+.site .doc-prose .verdicts .verdict-ours > * {
+  font-weight: 600;
+  color: var(--primary-tint);
+}
+
+/* --- Two sizes ------------------------------------------------------ */
+
+.bars {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem var(--proof-gutter);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.bar dt {
+  font-weight: 400;
+}
+
+.bar::after {
+  grid-column: 1 / -1;
+  height: 0.875rem;
+  margin-top: 0.5rem;
+  content: '';
+  background-color: rgba($body-bg, 0.28);
+  border-radius: 3px;
+}
+
+// 2,232 bytes against 4,110.
+.bar-ours::after {
+  width: 54.3%;
+  background-color: var(--primary);
+}
+
+.site .doc-prose .bar-ours :is(dt, dd) {
+  font-weight: 600;
+}
+
+/* --- Narrower ------------------------------------------------------- */
+
+@media (width < 760px) {
+  .masthead-release .masthead-grid {
+    grid-template-areas: 'title' 'lead' 'byline';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site .masthead-release .byline {
+    justify-content: flex-start;
+  }
+
+  .demo {
+    margin-inline: calc(var(--gutter) * -0.5);
+  }
+
+  .site .doc-prose .verdicts tbody th code {
+    display: block;
+    font-size: 0.8125rem;
+  }
+}

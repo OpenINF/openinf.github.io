@@ -38,6 +38,10 @@ const EXEMPT = new Set([
   '_data/homeExamples.mjs',
   '_data/homeSamples.mjs',
   '_data/sdkPackages.mjs',
+  // And the posts that announce an SDK release, `sdkChangelogs`.
+  '_data/sdkChangelogs.json',
+  // And the release post, `releaseDemos`.
+  '_data/releaseDemos.mjs',
 ]);
 
 const files = await glob([

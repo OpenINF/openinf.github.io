@@ -100,7 +100,12 @@ export default async function (eleventyConfig) {
     highlight(code, flag)
   );
 
+  // For Markdown that arrives as data, such as the SDK's changelogs.
+  let renderMarkdown = () => '';
+  eleventyConfig.addFilter('markdown', (text) => renderMarkdown(text));
+
   eleventyConfig.amendLibrary('md', (md) => {
+    renderMarkdown = (text) => md.render(text);
     md.set({ highlight });
     md.use(markdownItAnchor, { slugify: headingSlug });
     md.use(markdownItFootnote);

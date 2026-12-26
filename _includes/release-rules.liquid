@@ -1,0 +1,57 @@
+{%- comment -%}One value and four rules: the type, the test and the error.{%- endcomment -%}
+<div class='demo' id='demo-rules'>
+  <div class='proof-pick' role='radiogroup' aria-labelledby='demo-rules-label'>
+    <p class='label' id='demo-rules-label'>Change the rule</p>
+    <div class='proof-values'>
+      {%- for rule in releaseDemos.rules %}
+        <label class='proof-value'>
+          <input
+            type='radio'
+            name='demo-rules'
+            aria-describedby='demo-rule-{{ forloop.index }}'
+            {% if forloop.first %}
+              checked
+            {% endif %}
+          >
+          <code>{{ rule.code | escape }}</code>
+        </label>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class='proof-answers'>
+    {%- for rule in releaseDemos.rules %}
+      <dl class='proof-answer' id='demo-rule-{{ forloop.index }}'>
+        <div>
+          <dt class='label'>The type</dt>
+          <dd>
+            <code class='demo-large'>{{ rule.type | escape }}</code>
+          </dd>
+        </div>
+        <div>
+          <dt class='label'>
+            The check of <code>{{ releaseDemos.value }}</code>
+          </dt>
+          <dd>
+            <code class='demo-large {% if rule.passes %}demo-good{% else %}demo-bad{% endif %}'>
+              {{- rule.passes -}}
+            </code>
+          </dd>
+        </div>
+        <div>
+          <dt class='label'>The message</dt>
+          <dd class='proof-error'>
+            {%- if rule.error %}
+              <code>
+                {{- rule.error.before | escape }}
+                <mark>{{ rule.error.words | escape }}</mark>
+                {{ rule.error.after | escape -}}
+              </code>
+            {%- else %}
+              <span class='proof-none'>None. The value passes.</span>
+            {%- endif %}
+          </dd>
+        </div>
+      </dl>
+    {%- endfor %}
+  </div>
+</div>

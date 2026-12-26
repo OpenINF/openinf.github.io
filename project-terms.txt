@@ -40,6 +40,7 @@ enterkeyhint
 esbenp
 extensionless
 extensionpack
+fetchpriority
 forloop
 frontmatter
 Fulcio
@@ -54,6 +55,7 @@ haspopup
 hrefs
 htmlparser
 Hulud
+isequal
 isequalwith
 itemprop
 itemscope
@@ -72,6 +74,7 @@ middot
 minimatch
 mktemp
 modelcontextprotocol
+nbsp
 nistp
 noarchive
 noindex
@@ -118,6 +121,7 @@ sitewide
 skipcq
 softbreak
 speculationrules
+srcset
 stylesheet
 Sysnative
 tabindex
@@ -128,5 +132,6 @@ unconfigured
 unentitled
 unifiedjs
 urlset
+webp
 windir
 zindex

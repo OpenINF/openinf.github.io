@@ -28,7 +28,8 @@
 *.webp filter=lfs diff=lfs merge=lfs -text
 # Kept as an ordinary file: the deploy's checkout does not fetch LFS objects,
 # and would publish the pointer in its place.
-_assets/img/social-card.png !filter !diff !merge -text
+_assets/img/*-card.png !filter !diff !merge -text
+_assets/img/*.webp !filter !diff !merge -text
 
 # Fonts
 *.otf filter=lfs diff=lfs merge=lfs -text
