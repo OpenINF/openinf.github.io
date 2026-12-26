@@ -516,8 +516,11 @@ export default async function (eleventyConfig) {
   eleventyConfig.addCollection('sdkGuides', (collectionApi) => {
     const order = [
       'checking-data',
+      'checking-tool-input',
+      'guards-that-hold-up',
       'where-it-runs',
       'size-and-speed',
+      'replacing-lodash-isequal',
       'moving-from-lodash',
       'moving-from-es-toolkit',
       'moving-from-is',

@@ -22,7 +22,7 @@ import by itself, bundled and minified with esbuild and compressed with gzip:
 | `isMap` from `@openinf/util-types`          | 0.4 KB |
 | `assert` from `@openinf/assert`             | 0.5 KB |
 | `isPlainObject` from `@openinf/util-object` | 1.4 KB |
-| `isDeepEqual` from `@openinf/assert`        | 2.1 KB |
+| `isDeepEqual` from `@openinf/assert`        | 2.2 KB |
 | `deepMerge` from `@openinf/util-object`     | 2.3 KB |
 | `assertValue` from `@openinf/assert`        | 2.7 KB |
 | `validateString` from `@openinf/util`       | 3.8 KB |

@@ -17,6 +17,7 @@ coderabbitai
 davidanson
 dbaeumer
 deepsource
+dequal
 describedby
 distros
 Dockerfiles
@@ -52,6 +53,7 @@ haspopup
 hrefs
 htmlparser
 Hulud
+isequalwith
 itemprop
 itemscope
 itemtype
@@ -68,6 +70,7 @@ llms
 middot
 minimatch
 mktemp
+modelcontextprotocol
 nistp
 noarchive
 noindex
