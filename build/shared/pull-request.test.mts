@@ -24,7 +24,7 @@ describe('visibleText', () => {
 
   test('leaves nothing behind that could form another comment', () => {
     // A repeated replacement turns this into `<!-- sneaky -->`, which renders
-    // as nothing -- so a description made of it would have counted as one.
+    // as nothing -- so a description made of it would count as one.
     deepStrictEqual(visibleText('<!<!-- x -->-- sneaky -->'), '');
   });
 

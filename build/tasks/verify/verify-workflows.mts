@@ -4,10 +4,9 @@
  * @license MIT OR Apache-2.0 OR BlueOak-1.0.0
  * @module {type ES6Module} build/tasks/verify/verify-workflows
  *
- * Two of these files say "Actions are pinned by commit, never by tag" and
- * nothing has been checking it. A tag is a name its owner can move, so an
- * action referenced by one is code that can change under a workflow holding a
- * token -- which for `commit-queue.yml` is a token that can merge.
+ * A tag is a name its owner can move, so an action referenced by one is code
+ * that can change under a workflow holding a token -- which for
+ * `commit-queue.yml` is a token that can merge.
  *
  * Actions are read as text, because the version a commit belongs to lives in
  * a trailing comment, which parsing throws away, and that comment is both how

@@ -52,8 +52,7 @@ const run = (command: string, args: string[]) =>
 /**
  * Runs `gh`, and tries a second time before giving up. A read that fails
  * because GitHub returned a 502 or throttled the request is not a reason to
- * refuse to land, and it happens often enough to have happened here: an
- * earlier version crashed on one and worked when run again unchanged.
+ * refuse to land, and the same read usually works when run again unchanged.
  * @param {...string} args What to pass to `gh`.
  * @returns {string} Its output.
  */

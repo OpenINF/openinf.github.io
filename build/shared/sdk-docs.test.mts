@@ -154,7 +154,7 @@ describe('rewriteTypeDocLinks', () => {
 
   test('finishes the CodeQL repeated-link input within a bounded process', () => {
     // A child process timeout can interrupt a synchronous regexp. A test
-    // timeout in the same process cannot. The old expression takes minutes.
+    // timeout in the same process cannot.
     execFileSync(
       process.execPath,
       [

@@ -375,8 +375,8 @@ describe('checksVerdict', () => {
   });
 
   test('refuses to land when GitHub reports no checks', () => {
-    // An empty answer read as a passing one. `main` carries no branch
-    // protection, so nothing else stood between the label and the merge.
+    // An empty answer is not a passing one: read as one, it would let the label
+    // land a change that nothing has checked.
     match(checksVerdict([], []), /reported no checks/);
   });
 

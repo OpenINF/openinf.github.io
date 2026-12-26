@@ -39,10 +39,10 @@ export const quote = (paths: string | string[]) =>
   [paths]
     .flat()
     .map((path) => {
-      // Quoting settles what the shell does with a name and nothing about
-      // what the tool then makes of it: `'--write.md'` arrives at prettier as
-      // `--write.md`, which it reads as an option. It answered that one by
-      // printing an error and exiting 0 -- a check that passed having checked
+      // Quoting settles what the shell does with a name and nothing about what
+      // the tool then makes of it: `'--write.md'` arrives at prettier as
+      // `--write.md`, which it reads as an option. It answers that one by
+      // printing an error and exiting 0 -- a check that passes having checked
       // nothing. A leading `./` says the argument is a path and costs a
       // relative name two characters.
       const safe = path.startsWith('-') ? `./${path}` : path;
@@ -60,9 +60,6 @@ export const quote = (paths: string | string[]) =>
  * Either way the task reports success over nothing, which is the one answer a
  * check must never give -- a glob that stopped matching, because a directory
  * was renamed or an extension changed, would go green for ever.
- *
- * `verify.unit` has guarded itself this way from the start. This is the same
- * guard, said once.
  *
  * A project that genuinely has none of a kind should delete the task rather
  * than leave it matching nothing. Deleting it is how a repository says so out
@@ -94,11 +91,11 @@ const expandDirPattern = (pattern: string) =>
   pattern.endsWith('/') ? `${pattern}**` : pattern;
 
 /**
- * Widens a pattern so that wildcards also match dot-prefixed names. Neither
- * `*` nor `**` will do so on its own, which quietly kept every dot-config
- * file out of the checks: `**` walked past `.github/`, and `*.mjs` never saw
- * `.remarkrc.mjs`. Brace alternation is the way back in -- one alternative
- * for descending through a dot directory, one for the dot file itself.
+ * Widens a pattern so that wildcards also match dot-prefixed names. Neither `*`
+ * nor `**` will do so on its own, which would quietly keep every dot-config
+ * file out of the checks: `**` walks past `.github/`, and `*.mjs` never sees
+ * `.remarkrc.mjs`. Brace alternation is the way in -- one alternative for
+ * descending through a dot directory, one for the dot file itself.
  *
  * A dot directory nested inside another (`.a/.b/`) is past what the syntax
  * can express; there is none here, and one would have to be named outright.

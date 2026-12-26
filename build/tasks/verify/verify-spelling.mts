@@ -10,9 +10,8 @@ import { exec, glob, matched, quote } from '@openinf/portal/build/utils';
 // Comments and template prose are read as often as the documentation is, and
 // cspell's `en` dictionary is the American one, so this is also what holds the
 // project to American spelling: a British variant is an unknown word to it.
-// Named once rather than written twice. The glob and the complaint about it
-// matching nothing were separate copies of this string, and they had already
-// drifted apart by an extension.
+// Named once, so that the glob and the complaint about it matching nothing
+// cannot drift apart.
 const SPELLCHECKED =
   '**/*.{md,html,liquid,scss,mts,mjs,json,json5,jsonc,yml,yaml,sh}';
 

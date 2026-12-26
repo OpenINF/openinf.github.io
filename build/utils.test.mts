@@ -71,10 +71,10 @@ describe('glob', () => {
   });
 
   test('a trailing slash covers a whole subtree, not one entry', async () => {
-    // `sub/` on its own matches the directory and nothing in it, which is
-    // never what naming a directory is meant to mean. Dot files included:
-    // the pattern this expands to has no basename for the dot alternative to
-    // attach to, so they went missing until it was given one of its own.
+    // `sub/` on its own matches the directory and nothing in it, which is never
+    // what naming a directory is meant to mean. Dot files included: the pattern
+    // this expands to has no basename for the dot alternative to attach to, so
+    // they need a pattern of their own.
     deepStrictEqual(sorted(await glob('sub/')), [
       'sub/.hidden-too.md',
       'sub/b.md',

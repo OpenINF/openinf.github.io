@@ -3,9 +3,9 @@
 {
   "name": "OpenINF portal",
 
-  // A stock image plus features. The Dockerfile beside this file adds exactly
-  // one thing on top of that image -- fish, which trixie packages itself -- and
-  // is not a return to maintaining a base image.
+  // A stock image plus features. The Dockerfile beside this file adds only
+  // what needs no feature: fish and ripgrep, both of which trixie packages
+  // itself.
   "build": {
     "dockerfile": "Dockerfile"
   },
@@ -41,11 +41,10 @@
   "forwardPorts": [3000],
 
   // So `dprint`, `biome`, `nps`, `eleventy` and friends work when typed
-  // directly, not only under `pnpm exec`. The old setup did this with
-  // `fish_add_path (pnpm bin)` in config.fish, which left every non-fish
-  // caller -- CI, editor tasks, agents -- without them. Here it applies to the
-  // whole container, which is also how the workflows do it (they append
-  // node_modules/.bin to GITHUB_PATH).
+  // directly, not only under `pnpm exec`. Set here rather than in config.fish,
+  // so that it reaches every caller -- editor tasks and agents as well as fish
+  // -- which is also how the workflows do it (they append node_modules/.bin to
+  // GITHUB_PATH).
   "remoteEnv": {
     "PATH": "${containerWorkspaceFolder}/node_modules/.bin:${containerEnv:PATH}"
   },
@@ -60,8 +59,8 @@
     "vscode": {
       "settings": {
         // Declared, not just selected. VS Code can usually discover fish from
-        // /etc/shells on its own, but the previous configuration named it
-        // explicitly and there is no reason to depend on the discovery.
+        // /etc/shells on its own, but there is no reason to depend on the
+        // discovery.
         "terminal.integrated.profiles.linux": {
           "fish": {
             "path": "fish"

@@ -1,6 +1,3 @@
-// Sublime Theme Variables
-
-// Bootstrap Variable Overrides
 $primary: #089;
 $secondary: #dae5e7;
 $tertiary: #a7978b;
@@ -13,10 +10,9 @@ $body-color: #1d1916;
 $font-family-sans-serif: 'Geist', system-ui, sans-serif;
 $font-family-monospace: 'Geist Mono', ui-monospace, 'Consolas', monospace;
 
-// The navbar is `bg-dark`, which until now meant Bootstrap's own #212529: a
-// color this palette never chose. Against parchment nobody could tell, but
-// a page with a dark section under the navbar puts a cool grey directly on
-// our warm ink and it reads as a mistake. Our dark is the ink.
+// The navbar is `bg-dark`, which is Bootstrap's own #212529 unless set
+// here. On a page with a dark section under the navbar, that cool grey sits
+// directly on our warm ink and reads as a mistake. Our dark is the ink.
 $dark: $body-color;
 $body-bg: #e7e7d6;
 

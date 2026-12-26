@@ -10,7 +10,7 @@
  * each comment ending at the first `-->` after it. Removing them with a
  * repeated replacement instead lets what is left over form a new comment --
  * `<!<!-- x -->-- sneaky -->` becomes `<!-- sneaky -->`, which a reader still
- * cannot see, so a description made of nothing would have counted as one.
+ * cannot see, so a description made of nothing would count as one.
  * @param {string} text The description as written.
  * @returns {string} What is left once the comments are gone.
  */

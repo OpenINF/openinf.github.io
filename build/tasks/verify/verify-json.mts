@@ -19,9 +19,8 @@ const EXCLUDED = [
 
 const jsonFiles = await glob(['**/*.json', '**/*.jsonc', ...EXCLUDED]);
 // Biome has no JSON5 parser. Handed one it reports the path as ignored and
-// carries on with the rest, so listing `**/*.json5` beside the others read as
-// coverage while being none: nothing looked at `.renovaterc.json5` at all.
-// Prettier does have the parser.
+// carries on with the rest, so listing `**/*.json5` beside the others would
+// read as coverage while being none. Prettier does have the parser.
 const json5Files = await glob(['**/*.json5', ...EXCLUDED]);
 
 let exitCode = 0;
