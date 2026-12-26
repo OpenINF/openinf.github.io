@@ -64,11 +64,13 @@ const CALLS: Call[] = [
  * Splits an error's message around the guard's own words.
  * @param {Error} error The error the SDK threw.
  * @param {string} words The guard's words.
+ * @param {string} name What the value is called in the error.
  * @returns {{ before: string, after: string }} What stands on either side.
  */
-function splitMessage(error: Error, words: string) {
-  // The quotes are curly or straight by what the terminal can show.
-  const message = error.message.replaceAll(/[\u201c\u201d]/g, '"');
+function splitMessage(error: Error, words: string, name: string) {
+  // The SDK picks the quotes by the locale, and the page must not depend on the
+  // one of the machine that builds it.
+  const message = error.message.replace(`"${name}"`, `“${name}”`);
   const start = message.indexOf(words);
 
   if (start === -1) throw error;
@@ -96,7 +98,7 @@ function answer(call: Call): Example {
   try {
     assertValue(guard, call.value, call.name);
   } catch (error) {
-    shown.error = splitMessage(error as Error, shown.words);
+    shown.error = splitMessage(error as Error, shown.words, call.name);
   }
 
   return shown;
