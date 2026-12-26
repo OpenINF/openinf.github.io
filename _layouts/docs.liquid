@@ -107,7 +107,7 @@ script: outline
           {%- if updated %}
             <p class='doc-updated'>
               Last updated
-              <time datetime='{{ updated | date: "%Y-%m-%d" }}'>
+              <time datetime='{{ updated | date: '%Y-%m-%d' }}'>
                 {{- updated | date: '%Y-%m-%d' -}}
               </time>
               UTC
