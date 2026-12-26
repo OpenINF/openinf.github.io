@@ -20,6 +20,7 @@
     "./build/pull-request": "./build/shared/pull-request.mts",
     "./build/receipt": "./build/shared/receipt.mts",
     "./build/receipt-pages": "./build/shared/receipt-pages.mts",
+    "./build/sdk-changelog": "./build/shared/sdk-changelog.mts",
     "./build/sdk-docs": "./build/shared/sdk-docs.mts",
     "./build/sdk-reference": "./build/shared/sdk-reference.mts",
     "./build/sdk-release": "./build/shared/sdk-release.mts",
