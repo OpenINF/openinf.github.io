@@ -14,6 +14,13 @@ long-term support. Both `import` and `require` work.
 
 Every package also runs in Bun, where the guards give the same answers.
 
+### Quotes in error messages
+
+Error messages put names in curly quotes, as in `The value of “port”`, in a
+browser and in a terminal whose locale is UTF-8. On Windows, and under any other
+locale, the quotes are straight. Do not compare a whole message in a test.
+Compare the `code` of the error, or its class.
+
 ## Browsers
 
 Every package except `@openinf/gh-file-importer`, which writes files, can be

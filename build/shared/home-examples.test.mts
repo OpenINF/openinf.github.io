@@ -16,7 +16,7 @@ describe('home page examples', () => {
       text: '-3',
       code: "assertValue(isPositiveInteger, -3, 'count');",
       words: 'be a positive integer',
-      error: { before: 'Expected "count" to ', after: ' but received: -3' },
+      error: { before: 'Expected “count” to ', after: ' but received: -3' },
     });
   });
 
