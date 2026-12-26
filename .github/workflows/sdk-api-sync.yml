@@ -2,10 +2,7 @@
 #
 # The SDK generates its reference as TypeDoc Markdown and attaches it to the
 # run that published, as `sdk-api-docs`. This portal renders it from
-# `vendor/sdk-api/<version>/`. Carrying it between the two was a person
-# downloading a zip and unpacking it here, and nothing failed when nobody did:
-# the packages went to the registry either way and the reference simply stayed
-# a release behind.
+# `vendor/sdk-api/<version>/`.
 #
 # This portal pulls rather than the SDK pushing. The SDK's Release job holds
 # the credential that publishes to the registry, and giving that same job a
@@ -232,13 +229,15 @@ jobs:
           # account can be named with it -- and is what `verify.commits` reads
           # to leave a machine's commit messages alone.
           APP_SLUG: ${{ steps.write-token.outputs.app-slug }}
-          APP_ID: ${{ secrets.SDK_SYNC_APP_ID }}
         run: |
           branch="sdk-api/$(printf '%s' "$VERSIONS" | tr -d ' ' | tr ',' '-')"
 
+          # GitHub links a commit to the app by the ID of its bot account in
+          # this address.
+          bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
           git config user.name "${APP_SLUG}[bot]"
           git config user.email \
-            "${APP_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
+            "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
 
           # The checkout kept no credentials, so the push is given one here.
           # Through the credential helper rather than in the remote URL: a URL
@@ -261,6 +260,8 @@ jobs:
           A release adds a version rather than replacing one, so a link into
           an older reference keeps describing the release it was published
           with.
+
+          Refs: https://github.com/${SDK}/actions/runs/${RUN_ID}
           COMMIT
 
           git push -u origin "$branch"
