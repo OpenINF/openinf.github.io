@@ -15,7 +15,7 @@
 {%- endif -%}
 <header class='site-header'>
   <nav
-    class='navbar navbar-expand-md navbar-dark fixed-top bg-dark'
+    class='navbar navbar-expand-md navbar-dark fixed-top'
     aria-label='Main'
   >
     <div class='container-fluid'>
@@ -23,20 +23,8 @@
         {% include 'assets/img/logogram-color.svg' %}
         <span class='navbar-name'>OpenINF</span>
       </a>
-      <button
-        id='sidebar-toggle'
-        class='navbar-toggler'
-        type='button'
-        aria-label='Toggle navigation'
-        aria-controls='sidebar'
-        aria-expanded='false'
-      >
-        {% include 'assets/img/sublime-theme/hamburger-secondary.svg' %}
-      </button>
-      <div
-        class='d-md-flex d-none'
-      >
-        <ul class='navbar-nav me-auto mb-2 mb-md-0'>
+      <div class='d-md-flex d-none'>
+        <ul class='navbar-nav'>
           {% for link in menu %}
             <li class='nav-item'>
               <a
@@ -52,6 +40,28 @@
           {% endfor %}
         </ul>
       </div>
+      <a
+        class='navbar-source'
+        href='https://github.com/OpenINF/sdk'
+        aria-label='The SDK on GitHub'
+      >
+        {% include 'assets/img/community/github.svg' %}
+      </a>
+      <button
+        id='sidebar-toggle'
+        class='navbar-toggler'
+        type='button'
+        aria-label='Toggle navigation'
+        aria-controls='sidebar'
+        aria-expanded='false'
+      >
+        <span class='toggler-open'>
+          {% include 'assets/img/sublime-theme/hamburger-secondary.svg' %}
+        </span>
+        <span class='toggler-close'>
+          {% include 'assets/img/sublime-theme/close-secondary.svg' %}
+        </span>
+      </button>
     </div>
   </nav>
 </header>
@@ -61,6 +71,9 @@
 <div class='sidebar-backdrop' hidden></div>
 <div id='sidebar' class='sidebar' tabindex='-1' hidden>
   <div class='sidebar-body'>
+    <div class='sidebar-ring' aria-hidden='true'>
+      {% include 'assets/img/ring.svg' %}
+    </div>
     <p class='sidebar-kicker'>Navigate</p>
     <nav class='navbar py-0' aria-label='Sidebar'>
       <ul class='navbar-nav me-auto mb-2 mb-md-0 w-100'>
@@ -73,15 +86,11 @@
                 aria-current='page'
               {% endif %}
             >
-              <span class='nav-link-text'>{{ link.text }}</span>
+              {{ link.text }}
             </a>
           </li>
         {% endfor %}
       </ul>
     </nav>
-    <p class='sidebar-sign'>
-      {% include 'assets/img/logogram.svg' %}
-      OpenINF
-    </p>
   </div>
 </div>

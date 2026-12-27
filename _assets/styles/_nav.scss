@@ -1,3 +1,6 @@
+// Ink with some light in it, so a pane of glass stands off a dark page as well.
+$glass-tint: #342d27;
+
 // A sharp decelerate: the panel arrives, then settles.
 $sidebar-slide-time: 350ms;
 $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
@@ -23,7 +26,13 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
 }
 
 .navbar-toggler svg {
+  display: block;
   height: 24px;
+}
+
+.navbar-toggler[aria-expanded='false'] .toggler-close,
+.navbar-toggler[aria-expanded='true'] .toggler-open {
+  display: none;
 }
 
 // Focus lands on both of these without a press. Only a keyboard needs the
@@ -36,18 +45,20 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   outline: none;
 }
 
-// The default ring is tuned for parchment and vanishes on ink.
-.sidebar :focus-visible {
-  outline-color: $body-bg;
+// The default ring is tuned for parchment and vanishes on ink, and Bootstrap
+// gives the links a faint glow in its place.
+.sidebar .nav-link:focus-visible {
+  outline: 2px solid $body-bg;
+  outline-offset: -2px;
+  box-shadow: none;
 }
 
 // The same for the navbar, whose links Bootstrap gives a faint glow instead.
-// Inside the edge, because the navbar touches the top of the window.
 .site-header
   .navbar
-  :is(.navbar-brand, .nav-link, .navbar-toggler):focus-visible {
+  :is(.navbar-brand, .nav-link, .navbar-source, .navbar-toggler):focus-visible {
   outline: 2px solid $body-bg;
-  outline-offset: -2px;
+  outline-offset: 0;
   box-shadow: none;
 }
 
@@ -67,26 +78,23 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   transform: translateY(-200%);
 }
 
-// Under the navbar, so the button keeps its place and the panel never
-// crosses it. Ink, like every surface that meets the navbar head-on.
+// Hangs under the bar, as a second pane of the same glass. More tint and more
+// blur than the bar, because its links cross whole paragraphs.
 .sidebar {
   position: fixed;
-  inset-block: 0;
-  inset-inline-end: 0;
+  inset-block: $navbar-height 0.5rem;
+  inset-inline-end: 0.5rem;
   z-index: $zindex-fixed - 5;
   visibility: hidden;
   width: min(20rem, 82vw);
-  padding-top: $navbar-height;
   overflow: hidden auto;
   overscroll-behavior: contain;
   color: $body-bg;
-  background-color: $body-color;
-
-  // Ink on a dimmed ink page is one mass, so the panel marks its own edge.
-  // The shadow is symmetric so it holds when the page reads right to left.
-  border-inline-start: 1px solid rgba($body-bg, 0.14);
-  box-shadow: 0 0 2.5rem rgb(0 0 0 / 55%);
-  transform: translateX(100%);
+  background-color: rgba($glass-tint, 0.72);
+  border: 1px solid rgba($body-bg, 0.16);
+  border-radius: 1.125rem;
+  box-shadow: 0 1rem 2.5rem rgba($body-color, 0.4);
+  transform: translateX(calc(100% + 1rem));
   transition:
     transform $sidebar-slide,
     visibility 0s linear $sidebar-slide-time;
@@ -95,7 +103,7 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
 // The trailing edge is the left one when the page reads right to left. Only
 // the transform is physical; `inset-inline-end` handles the rest.
 [dir='rtl'] .sidebar {
-  transform: translateX(-100%);
+  transform: translateX(calc(-100% - 1rem));
 }
 
 .sidebar.is-open {
@@ -104,70 +112,130 @@ $sidebar-slide: $sidebar-slide-time cubic-bezier(0, 0, 0.21, 1);
   transition: transform $sidebar-slide;
 }
 
-// Fills the panel below the navbar offset, so the sign-off sits at the foot
-// on a short menu.
+// Fills the panel, so the ring sits in its corner on a short menu.
 .sidebar-body {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+// Chrome lets sharp text through at the edges of a blurred backdrop, so the blur
+// reaches past the panel, which clips it.
+.sidebar-body::before {
+  position: absolute;
+  inset: -4rem;
+  z-index: -2;
+  content: '';
+  backdrop-filter: blur(20px);
+}
+
+// The lit rim, above the blur that would smear it.
+.sidebar-body::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border-radius: 1.0625rem;
+  box-shadow:
+    inset 1px 1px 0 rgba($body-bg, 0.3),
+    inset -1px -1px 0 rgba($body-bg, 0.14),
+    inset 0 0 1.5rem rgba($body-bg, 0.08);
+}
+
+// The home page's ring, run off the other corner.
+.sidebar-ring {
+  position: absolute;
+  inset-block-end: -8rem;
+  inset-inline-end: -10rem;
+  z-index: -1;
+  width: 22rem;
+  color: tint-color($primary, 30%);
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.sidebar-ring svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .sidebar-kicker {
   padding: 1.5rem 1.75rem 0.5rem;
   font-size: 0.875rem;
-  color: $tertiary;
+  color: rgba($body-bg, 0.72);
 }
 
-// Aligned by hand, and 56px clears the 48px tap target.
+// The bar's links at a thumb's size. The margin and the padding put the words
+// under the panel's other text.
 .sidebar .nav-link {
   display: flex;
-  gap: 0.875rem;
   align-items: center;
-  min-height: 56px;
-  padding-inline: 1.75rem;
-  font-size: 1.0625rem;
+  min-height: 3.25rem;
+  padding: 0 calc(1rem - 1px);
+  margin: 0 0.75rem 0.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: $body-bg;
+  letter-spacing: -0.0125em;
   text-decoration: none;
-  border-inline-start: 3px solid transparent;
+  background-clip: padding-box;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 
-.sidebar .nav-link:hover,
-.sidebar .nav-link:focus-visible {
-  background-color: rgba($body-bg, 0.06);
+.sidebar .nav-link:hover {
+  background-color: rgba($body-bg, 0.05);
+  box-shadow:
+    inset 1px 1px 0 rgba($body-bg, 0.2),
+    inset -1px -1px 0 rgba($body-bg, 0.08);
 }
 
-// Color backs up the border and `aria-current`; it never stands alone.
-.sidebar .nav-link.active {
-  background-color: rgba($primary, 0.1);
-  border-inline-start-color: $primary;
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar .nav-link:active {
+    transform: scale(0.98);
+  }
 }
 
-.sidebar .nav-link.active .nav-link-text {
-  color: tint-color($primary, 30%);
+// The links follow the panel in, one after the other.
+.sidebar .nav-item {
+  opacity: 0;
+  transform: translateX(1.5rem);
+  transition:
+    opacity $sidebar-slide,
+    transform $sidebar-slide;
 }
 
-// A quiet signature at the foot. No `text-transform`: the name is written
-// OpenINF everywhere else.
-.sidebar-sign {
-  display: flex;
-  gap: 0.625rem;
-  align-items: center;
-  padding: 1.25rem 1.75rem;
-  margin-top: auto;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: rgba($body-bg, 0.6);
-  border-block-start: 1px solid rgba($body-bg, 0.14);
+[dir='rtl'] .sidebar .nav-item {
+  transform: translateX(-1.5rem);
 }
 
-.sidebar-sign svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
+.sidebar.is-open .nav-item {
+  opacity: 1;
+  transform: none;
+}
+
+@for $i from 1 through 5 {
+  .sidebar.is-open .nav-item:nth-child(#{$i}) {
+    transition-delay: #{$i * 40ms};
+  }
+}
+
+// Three classes, because Bootstrap paints a current link black with as many.
+.sidebar .navbar-nav .nav-link.active {
+  color: #fff;
+  background-color: rgba($body-bg, 0.12);
+  box-shadow:
+    inset 1px 1px 0 rgba($body-bg, 0.24),
+    inset -1px -1px 0 rgba($body-bg, 0.14),
+    inset 0 0.75rem 0.875rem -0.625rem rgba($body-bg, 0.14);
 }
 
 .sidebar-backdrop {
@@ -201,29 +269,154 @@ body.sidebar-open {
 
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
-  .sidebar-backdrop {
+  .sidebar-backdrop,
+  .sidebar .nav-link,
+  .sidebar .nav-item,
+  .sidebar.is-open .nav-item:nth-child(n) {
     transition: none;
   }
 }
 
-// 78% white is 10.93:1 on the ink, and stays back from the current page.
+/* --- The bar ------------------------------------------------------------- */
+
+// A pane of ink glass that floats clear of the window's edges. The page
+// passes under it, so it stays dark enough to read over parchment.
+.site-header .navbar {
+  --bar-inset: 0.5rem;
+  --bar-radius: 1.125rem;
+  --bar-width: 100%;
+
+  padding: var(--bar-inset);
+
+  // Around the pane is still the page, and has to answer a press.
+  pointer-events: none;
+}
+
+.site-header .navbar > .container-fluid {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  max-width: var(--bar-width);
+  height: calc(#{$navbar-height} - 2 * var(--bar-inset));
+  padding-inline: 1rem 0.625rem;
+  pointer-events: auto;
+  background-color: rgba($glass-tint, 0.55);
+  border: 1px solid rgba($body-bg, 0.16);
+  border-radius: var(--bar-radius);
+  box-shadow:
+    inset 1px 1px 0 rgba($body-bg, 0.3),
+    inset -1px -1px 0 rgba($body-bg, 0.14),
+    inset 0 0 0.875rem rgba($body-bg, 0.1),
+    0 0.375rem 1.25rem rgba($body-color, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+// Dimming what shows through keeps white links readable over parchment, and lets
+// the pane itself stay clear. Its own layer, because Chrome leaves the edges of
+// a backdrop bright when one filter blurs and dims it.
+.site-header .navbar::before {
+  position: absolute;
+  inset: var(--bar-inset);
+  max-width: var(--bar-width);
+  margin-inline: auto;
+  content: '';
+  border-radius: var(--bar-radius);
+  backdrop-filter: brightness(0.32);
+}
+
+// Without the filter the pane would be too pale to read on.
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header .navbar > .container-fluid,
+  .sidebar {
+    background-color: rgba($body-color, 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header .navbar > .container-fluid,
+  .sidebar {
+    background-color: $body-color;
+  }
+}
+
+.site-header .navbar-brand {
+  padding-block: 0;
+  margin-inline-end: auto;
+}
+
+// 92% white is 9.8:1 on the pane over parchment, its lightest.
 .navbar-dark {
-  --bs-navbar-color: rgb(255 255 255 / 78%);
+  --bs-navbar-color: rgb(255 255 255 / 92%);
   --bs-navbar-hover-color: #fff;
 }
 
-// Full height, so the current-page rule lands on the bar's bottom edge. The
-// negative margin reaches out through the navbar's padding, and reads it
-// rather than repeating it.
-.navbar-dark .navbar-nav .nav-link {
-  display: flex;
-  align-items: center;
-  height: $navbar-height;
-  padding-block: 0;
-  margin-block: calc(var(--bs-navbar-padding-y) * -1);
+.navbar-dark .navbar-nav {
+  gap: 0.125rem;
 }
 
-// Marks the current page beside `aria-current`, so it is not color alone.
-.navbar-dark .nav-link.active {
-  border-bottom: 2px solid $primary;
+.navbar-dark .navbar-nav .nav-link,
+.navbar-source {
+  display: flex;
+  align-items: center;
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+  background-clip: padding-box;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-source:hover {
+  color: #fff;
+  background-color: rgba($body-bg, 0.05);
+  box-shadow:
+    inset 1px 1px 0 rgba($body-bg, 0.2),
+    inset -1px -1px 0 rgba($body-bg, 0.08),
+    inset 0 0.75rem 0.875rem -0.625rem rgba($body-bg, 0.2),
+    0 0.125rem 0.5rem rgba($body-color, 0.2);
+}
+
+// The current page has an edge as well as a fill, and says so to a screen
+// reader with `aria-current`.
+.navbar-dark .navbar-nav .nav-link.active {
+  background-color: rgba($body-bg, 0.12);
+  box-shadow:
+    inset 1px 1px 0 rgba($body-bg, 0.24),
+    inset -1px -1px 0 rgba($body-bg, 0.14),
+    inset 0 0.75rem 0.875rem -0.625rem rgba($body-bg, 0.14);
+}
+
+.navbar-source {
+  justify-content: center;
+  width: 2.375rem;
+  padding: 0;
+  color: rgb(255 255 255 / 92%);
+}
+
+.navbar-source svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentcolor;
+}
+
+.site-header .navbar-toggler {
+  padding: 0.375rem 0.625rem;
+  margin-inline-start: 0.375rem;
+  border-color: transparent;
+}
+
+@media (pointer: coarse) {
+  .navbar-dark .navbar-nav .nav-link {
+    height: 2.75rem;
+  }
+
+  .navbar-source {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }

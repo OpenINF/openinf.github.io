@@ -303,6 +303,8 @@
 }
 
 .site main .pager-link {
+  @include press-effect;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -312,7 +314,7 @@
   color: var(--ink);
   text-decoration: none;
   border: 1px solid var(--line-parchment);
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 .site main .pager-link:hover {

@@ -10,14 +10,13 @@ $body-color: #1d1916;
 $font-family-sans-serif: 'Geist', system-ui, sans-serif;
 $font-family-monospace: 'Geist Mono', ui-monospace, 'Consolas', monospace;
 
-// The navbar is `bg-dark`, which is Bootstrap's own #212529 unless set
-// here. On a page with a dark section under the navbar, that cool grey sits
-// directly on our warm ink and reads as a mistake. Our dark is the ink.
+// Bootstrap's own dark is a cool grey, which reads as a mistake beside our warm
+// ink. Our dark is the ink.
 $dark: $body-color;
 $body-bg: #e7e7d6;
 
-// The fixed navbar's height: the brand mark plus the padding around it. The
-// page offsets itself by this, and the navbar's own links fill it.
+// What the fixed navbar takes from the top of the window: the bar, and the gap
+// above and below it. The page offsets itself by this.
 $navbar-height: 74px;
 $pagination-border-width: 2px;
 $pagination-border-color: $tertiary;
