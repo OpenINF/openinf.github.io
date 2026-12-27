@@ -39,6 +39,8 @@
 }
 
 .proof-value {
+  @include press-effect;
+
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -46,14 +48,9 @@
   padding: 0 0.875rem;
   font-size: 0.875rem;
   color: var(--on-ink);
-  touch-action: manipulation;
   cursor: pointer;
   border: 1px solid var(--line-ink);
-  border-radius: 6px;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
+  border-radius: 10px;
 }
 
 .proof-value:hover {

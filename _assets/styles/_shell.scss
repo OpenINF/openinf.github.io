@@ -6,6 +6,29 @@
 // Two surfaces, ink and parchment, and one accent. Hairlines and space do the
 // dividing, so nothing here has a shadow.
 
+// The press is quicker than the release, so it feels like the hand's doing.
+@mixin press-effect {
+  touch-action: manipulation;
+  transition:
+    scale 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      &:hover {
+        scale: 1.02;
+      }
+    }
+
+    &:active {
+      scale: 0.97;
+      transition-duration: 50ms;
+    }
+  }
+}
+
 :root {
   --primary: #{$primary};
   --ink: #{$body-color};
@@ -22,7 +45,7 @@
   --wrap: 1200px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section: clamp(3.5rem, 6.5vw, 5.5rem);
-  --radius: 8px;
+  --radius: 12px;
 }
 
 .site main {
@@ -40,14 +63,15 @@
   list-style: none;
 }
 
-// The mark and the links line up with the page under them.
 .site .site-header .navbar {
-  border-bottom: 1px solid var(--line-ink);
+  --bar-width: calc(var(--wrap) + var(--gutter) * 2 - 2 * var(--bar-inset));
 }
 
+// The mark and the last icon line up with the page under them. An icon sits
+// 0.5625rem inside its button.
 .site .site-header .navbar > .container-fluid {
-  max-width: calc(var(--wrap) + var(--gutter) * 2);
-  padding-inline: var(--gutter);
+  padding-inline: calc(var(--gutter) - var(--bar-inset) - 1px)
+    calc(var(--gutter) - var(--bar-inset) - 1px - 0.5625rem);
 }
 
 .site .wrap {
@@ -200,23 +224,17 @@
 }
 
 .site main .action {
+  @include press-effect;
+
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 1.125rem;
+  padding: 0 1.25rem;
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
-  border: 1px solid var(--line-ink);
-  border-radius: 6px;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
-}
-
-.site main .action:hover {
-  background-color: rgba($body-bg, 0.08);
-  border-color: rgba($body-bg, 0.3);
+  border: 1px solid rgba($body-bg, 0.28);
+  border-radius: 10px;
 }
 
 .site main .masthead .action-main {
@@ -225,9 +243,15 @@
   border-color: var(--parchment);
 }
 
-.site main .action-main:hover {
-  background-color: #{tint-color($body-bg, 60%)};
-  border-color: #{tint-color($body-bg, 60%)};
+// Both end on the same outline, so the filled one empties and the empty one
+// lights up. Only for a pointer that can hover, because a tap would leave the
+// button looking that way.
+@media (hover: hover) {
+  .site main .masthead .action:hover {
+    color: var(--parchment);
+    background-color: rgba($body-bg, 0.1);
+    border-color: var(--parchment);
+  }
 }
 
 /* --- The masthead of every other page -------------------------------- */
