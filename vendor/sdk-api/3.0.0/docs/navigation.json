@@ -1,0 +1,3688 @@
+[
+  {
+    "title": "@openinf/assert",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Fundamental Objects",
+        "children": [
+          {
+            "title": "AssertionError",
+            "kind": 128,
+            "path": "@openinf/assert/classes/AssertionError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AssertionErrorConstructorOptions",
+            "kind": 256,
+            "path": "@openinf/assert/interfaces/AssertionErrorConstructorOptions.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Testing and Comparison Operations",
+        "children": [
+          {
+            "title": "MatchingString",
+            "kind": 2097152,
+            "path": "@openinf/assert/type-aliases/MatchingString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assert",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assert.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Assert",
+            "kind": 64,
+            "path": "@openinf/assert/functions/Assert-1.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertEqual",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertEqual.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertGreaterThanOrEqual",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertGreaterThanOrEqual.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertIsDefined",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertIsDefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertLessThan",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertLessThan.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertLessThanOrEqual",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertLessThanOrEqual.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertUnreachable",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertUnreachable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertValue",
+            "kind": 64,
+            "path": "@openinf/assert/functions/assertValue.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "checkDefined",
+            "kind": 64,
+            "path": "@openinf/assert/functions/checkDefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "copyError",
+            "kind": 64,
+            "path": "@openinf/assert/functions/copyError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isComparable",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isComparable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDeepEqual",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isDeepEqual.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDeepEqualTo",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isDeepEqualTo.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEqualTo",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isEqualTo.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEquatable",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isEquatable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isGreaterThan",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isGreaterThan.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isGreaterThanOrEqualTo",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isGreaterThanOrEqualTo.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isIdenticalTo",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isIdenticalTo.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isLessThan",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isLessThan.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isLessThanOrEqualTo",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isLessThanOrEqualTo.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isMatch",
+            "kind": 64,
+            "path": "@openinf/assert/functions/isMatch.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/assert/README.md"
+  },
+  {
+    "title": "@openinf/gh-file-importer",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Hosts and Implementations",
+        "children": [
+          {
+            "title": "GhFileImporter",
+            "kind": 128,
+            "path": "@openinf/gh-file-importer/classes/GhFileImporter.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "GhRequestError",
+            "kind": 128,
+            "path": "@openinf/gh-file-importer/classes/GhRequestError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ContentDirectoryEntry",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/ContentDirectoryEntry.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ContentEntry",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/ContentEntry.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ContentFile",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/ContentFile.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ContentSubmodule",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/ContentSubmodule.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ContentSymlink",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/ContentSymlink.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "GhFileImporterOptions",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/GhFileImporterOptions.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "RepoLocation",
+            "kind": 256,
+            "path": "@openinf/gh-file-importer/interfaces/RepoLocation.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "GetContentData",
+            "kind": 2097152,
+            "path": "@openinf/gh-file-importer/type-aliases/GetContentData.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Logger",
+            "kind": 2097152,
+            "path": "@openinf/gh-file-importer/type-aliases/Logger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "LogLevelName",
+            "kind": 2097152,
+            "path": "@openinf/gh-file-importer/type-aliases/LogLevelName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isContentFile",
+            "kind": 64,
+            "path": "@openinf/gh-file-importer/functions/isContentFile.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/gh-file-importer/README.md"
+  },
+  {
+    "title": "@openinf/util",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Control Abstraction Objects",
+        "children": [
+          {
+            "title": "isIterator",
+            "kind": 64,
+            "path": "@openinf/util/functions/isIterator.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Data Types and Values",
+        "children": [
+          {
+            "title": "ConformanceDescriptor",
+            "kind": 256,
+            "path": "@openinf/util/interfaces/ConformanceDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyConstructor",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/AnyConstructor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyFunction",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/AnyFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyObject",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/AnyObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Narrowable",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Narrowable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Nullish",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Nullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectLike",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/ObjectLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectOfType",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/ObjectOfType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectTypeName",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/ObjectTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Primitive",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Primitive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PrimitiveTypeName",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/PrimitiveTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Tag",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Tag.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Tagged",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Tagged.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "TypedArrayTypeName",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/TypedArrayTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "TypeName",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/TypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getObjectType",
+            "kind": 32,
+            "path": "@openinf/util/variables/getObjectType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "objectTypeNames",
+            "kind": 32,
+            "path": "@openinf/util/variables/objectTypeNames.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "primitiveTypeNames",
+            "kind": 32,
+            "path": "@openinf/util/variables/primitiveTypeNames.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "typedArrayTypeNames",
+            "kind": 32,
+            "path": "@openinf/util/variables/typedArrayTypeNames.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertIsDefined",
+            "kind": 64,
+            "path": "@openinf/util/functions/assertIsDefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAny",
+            "kind": 64,
+            "path": "@openinf/util/functions/isAny.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigInt",
+            "kind": 64,
+            "path": "@openinf/util/functions/isBigInt.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBoolean",
+            "kind": 64,
+            "path": "@openinf/util/functions/isBoolean.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDefined",
+            "kind": 64,
+            "path": "@openinf/util/functions/isDefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonNullish",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNonNullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNull",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNull.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNullish",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumber",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObject",
+            "kind": 64,
+            "path": "@openinf/util/functions/isObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObjectLike",
+            "kind": 64,
+            "path": "@openinf/util/functions/isObjectLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObjectOfType",
+            "kind": 64,
+            "path": "@openinf/util/functions/isObjectOfType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObjectTypeName",
+            "kind": 64,
+            "path": "@openinf/util/functions/isObjectTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isOfType",
+            "kind": 64,
+            "path": "@openinf/util/functions/isOfType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPrimitive",
+            "kind": 64,
+            "path": "@openinf/util/functions/isPrimitive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPrimitiveTypeName",
+            "kind": 64,
+            "path": "@openinf/util/functions/isPrimitiveTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPropertyKey",
+            "kind": 64,
+            "path": "@openinf/util/functions/isPropertyKey.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSymbol",
+            "kind": 64,
+            "path": "@openinf/util/functions/isSymbol.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTypedArrayName",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTypedArrayName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUndefined",
+            "kind": 64,
+            "path": "@openinf/util/functions/isUndefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUnknown",
+            "kind": 64,
+            "path": "@openinf/util/functions/isUnknown.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateBoolean",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateBoolean.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateNumber",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateObject",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateString",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateString.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Fundamental Objects",
+        "children": [
+          {
+            "title": "generateArgumentErrorMessage",
+            "kind": 64,
+            "path": "@openinf/util/functions/generateArgumentErrorMessage.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isError",
+            "kind": 64,
+            "path": "@openinf/util/functions/isError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isRecordOf",
+            "kind": 64,
+            "path": "@openinf/util/functions/isRecordOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateArgCount",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateArgCount.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Hosts and Implementations",
+        "children": [
+          {
+            "title": "URLString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/URLString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBrowser",
+            "kind": 32,
+            "path": "@openinf/util/variables/isBrowser.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNode",
+            "kind": 32,
+            "path": "@openinf/util/variables/isNode.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBuffer",
+            "kind": 64,
+            "path": "@openinf/util/functions/isBuffer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isURLString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isURLString.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Indexed Collections",
+        "children": [
+          {
+            "title": "Arrayish",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Arrayish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArray",
+            "kind": 64,
+            "path": "@openinf/util/functions/isArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArrayOf",
+            "kind": 64,
+            "path": "@openinf/util/functions/isArrayOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTupleOf",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTupleOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateArray",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateArray.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Numbers and Dates",
+        "children": [
+          {
+            "title": "EvenInteger",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/EvenInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "FiniteNumber",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/FiniteNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Infinite",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Infinite.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Integer",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Integer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NaN",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NaN.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Negative",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Negative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NegativeInteger",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NegativeZero",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NegativeZero.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonNegative",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NonNegative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonNegativeInteger",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NonNegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "OddInteger",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/OddInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Positive",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Positive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PositiveInteger",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/PositiveInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "SafeInteger",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/SafeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ValidDate",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/ValidDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigIntObject",
+            "kind": 64,
+            "path": "@openinf/util/functions/isBigIntObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDate",
+            "kind": 64,
+            "path": "@openinf/util/functions/isDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEvenInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isEvenInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFiniteNumber",
+            "kind": 64,
+            "path": "@openinf/util/functions/isFiniteNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInfinite",
+            "kind": 64,
+            "path": "@openinf/util/functions/isInfinite.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNaN",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNaN.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNegative",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNegative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNegativeInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNegativeZero",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNegativeZero.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonNegative",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNonNegative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonNegativeInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNonNegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumberObject",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNumberObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isOddInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isOddInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPositive",
+            "kind": 64,
+            "path": "@openinf/util/functions/isPositive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPositiveInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isPositiveInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSafeInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/isSafeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalDuration",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalDuration.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalInstant",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalInstant.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainDate",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalPlainDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainDateTime",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalPlainDateTime.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainMonthDay",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalPlainMonthDay.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainTime",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalPlainTime.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainYearMonth",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalPlainYearMonth.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalZonedDateTime",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTemporalZonedDateTime.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isValidDate",
+            "kind": 64,
+            "path": "@openinf/util/functions/isValidDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "maybeUnboxNumber",
+            "kind": 64,
+            "path": "@openinf/util/functions/maybeUnboxNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateInteger",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateInteger.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Structured Data",
+        "children": [
+          {
+            "title": "JSONString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/JSONString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isJSONString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isJSONString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateBuffer",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateBuffer.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Testing and Comparison Operations",
+        "children": [
+          {
+            "title": "Comparable",
+            "kind": 256,
+            "path": "@openinf/util/interfaces/Comparable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Equatable",
+            "kind": 256,
+            "path": "@openinf/util/interfaces/Equatable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "HasExpectation",
+            "kind": 256,
+            "path": "@openinf/util/interfaces/HasExpectation.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StandardIssue",
+            "kind": 256,
+            "path": "@openinf/util/interfaces/StandardIssue.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StandardSchema",
+            "kind": 256,
+            "path": "@openinf/util/interfaces/StandardSchema.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ComparisonResult",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/ComparisonResult.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Guard",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Guard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "GuardedType",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/GuardedType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InterfaceValidators",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/InterfaceValidators.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NegatedGuard",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NegatedGuard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "OneOfGuard",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/OneOfGuard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Refused",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Refused.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Validator",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Validator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "and",
+            "kind": 64,
+            "path": "@openinf/util/functions/and.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "hasInterface",
+            "kind": 64,
+            "path": "@openinf/util/functions/hasInterface.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFunction",
+            "kind": 64,
+            "path": "@openinf/util/functions/isFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isOneOf",
+            "kind": 64,
+            "path": "@openinf/util/functions/isOneOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "not",
+            "kind": 64,
+            "path": "@openinf/util/functions/not.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "optional",
+            "kind": 64,
+            "path": "@openinf/util/functions/optional.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "or",
+            "kind": 64,
+            "path": "@openinf/util/functions/or.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "toStandardSchema",
+            "kind": 64,
+            "path": "@openinf/util/functions/toStandardSchema.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateFunction",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateOneOf",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateOneOf.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Text Processing",
+        "children": [
+          {
+            "title": "BlankString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/BlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Email",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Email.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonBlankString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NonBlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonEmptyString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NonEmptyString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NumericString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/NumericString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StringContaining",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/StringContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StringNotContaining",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/StringNotContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "WellFormedString",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/WellFormedString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBlankString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isBlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmail",
+            "kind": 64,
+            "path": "@openinf/util/functions/isEmail.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmptyString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isEmptyString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonBlankString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNonBlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonEmptyString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNonEmptyString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumericString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isNumericString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isRegExp",
+            "kind": 64,
+            "path": "@openinf/util/functions/isRegExp.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringContaining",
+            "kind": 64,
+            "path": "@openinf/util/functions/isStringContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringNotContaining",
+            "kind": 64,
+            "path": "@openinf/util/functions/isStringNotContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringObject",
+            "kind": 64,
+            "path": "@openinf/util/functions/isStringObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWellFormedString",
+            "kind": 64,
+            "path": "@openinf/util/functions/isWellFormedString.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Type Conversion",
+        "children": [
+          {
+            "title": "Falsy",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Falsy.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Int16",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Int16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Int32",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Int32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Int8",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Int8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Length",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Length.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Uint16",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Uint16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Uint32",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Uint32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Uint8",
+            "kind": 2097152,
+            "path": "@openinf/util/type-aliases/Uint8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFalsy",
+            "kind": 64,
+            "path": "@openinf/util/functions/isFalsy.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt16",
+            "kind": 64,
+            "path": "@openinf/util/functions/isInt16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt32",
+            "kind": 64,
+            "path": "@openinf/util/functions/isInt32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt8",
+            "kind": 64,
+            "path": "@openinf/util/functions/isInt8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isLength",
+            "kind": 64,
+            "path": "@openinf/util/functions/isLength.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTruthy",
+            "kind": 64,
+            "path": "@openinf/util/functions/isTruthy.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint16",
+            "kind": 64,
+            "path": "@openinf/util/functions/isUint16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint32",
+            "kind": 64,
+            "path": "@openinf/util/functions/isUint32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint8",
+            "kind": 64,
+            "path": "@openinf/util/functions/isUint8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateInt32",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateInt32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "validateUint32",
+            "kind": 64,
+            "path": "@openinf/util/functions/validateUint32.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util/README.md"
+  },
+  {
+    "title": "@openinf/util-array",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Indexed Collections",
+        "children": [
+          {
+            "title": "TypedArray",
+            "kind": 2097152,
+            "path": "@openinf/util-array/type-aliases/TypedArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "arrayOf",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/arrayOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "arraysEqual",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/arraysEqual.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assocIndexOf",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/assocIndexOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "contains",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/contains.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "copyArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/copyArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "grep",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/grep.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "indexInArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/indexInArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArrayLike",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isArrayLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigInt64Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isBigInt64Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigUint64Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isBigUint64Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmptyArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isEmptyArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFloat16Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isFloat16Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFloat32Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isFloat32Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFloat64Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isFloat64Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isHomogeneousArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isHomogeneousArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt16Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isInt16Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt32Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isInt32Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt8Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isInt8Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonEmptyArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isNonEmptyArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTypedArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isTypedArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint16Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isUint16Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint32Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isUint32Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint8Array",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isUint8Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint8ClampedArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/isUint8ClampedArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "join",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/join.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "map",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/map.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "merge",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/merge.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "pushIfUnique",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/pushIfUnique.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "spliceOne",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/spliceOne.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "toArray",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/toArray.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Testing and Comparison Operations",
+        "children": [
+          {
+            "title": "EqualityComparer",
+            "kind": 2097152,
+            "path": "@openinf/util-array/type-aliases/EqualityComparer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "equateValues",
+            "kind": 64,
+            "path": "@openinf/util-array/functions/equateValues.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-array/README.md"
+  },
+  {
+    "title": "@openinf/util-core",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Data Types and Values",
+        "children": [
+          {
+            "title": "AnyConstructor",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/AnyConstructor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyFunction",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/AnyFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyObject",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/AnyObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Narrowable",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Narrowable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Nullish",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Nullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectLike",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/ObjectLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Primitive",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Primitive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Tag",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Tag.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Tagged",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Tagged.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAny",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isAny.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigInt",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isBigInt.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBoolean",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isBoolean.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDefined",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isDefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonNullish",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isNonNullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNull",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isNull.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNullish",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isNullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumber",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObject",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObjectLike",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isObjectLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPrimitive",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isPrimitive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPropertyKey",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isPropertyKey.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isString",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSymbol",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isSymbol.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUndefined",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isUndefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUnknown",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isUnknown.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Fundamental Objects",
+        "children": [
+          {
+            "title": "isRecordOf",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isRecordOf.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Indexed Collections",
+        "children": [
+          {
+            "title": "Arrayish",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Arrayish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArray",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArrayOf",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isArrayOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTupleOf",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isTupleOf.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Testing and Comparison Operations",
+        "children": [
+          {
+            "title": "Comparable",
+            "kind": 256,
+            "path": "@openinf/util-core/interfaces/Comparable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Equatable",
+            "kind": 256,
+            "path": "@openinf/util-core/interfaces/Equatable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "HasExpectation",
+            "kind": 256,
+            "path": "@openinf/util-core/interfaces/HasExpectation.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StandardIssue",
+            "kind": 256,
+            "path": "@openinf/util-core/interfaces/StandardIssue.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StandardSchema",
+            "kind": 256,
+            "path": "@openinf/util-core/interfaces/StandardSchema.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ComparisonResult",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/ComparisonResult.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Guard",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Guard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "GuardedType",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/GuardedType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InterfaceValidators",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/InterfaceValidators.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NegatedGuard",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/NegatedGuard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "OneOfGuard",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/OneOfGuard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Refused",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Refused.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Validator",
+            "kind": 2097152,
+            "path": "@openinf/util-core/type-aliases/Validator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "and",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/and.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "hasInterface",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/hasInterface.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFunction",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isOneOf",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/isOneOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "not",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/not.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "optional",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/optional.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "or",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/or.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "toStandardSchema",
+            "kind": 64,
+            "path": "@openinf/util-core/functions/toStandardSchema.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-core/README.md"
+  },
+  {
+    "title": "@openinf/util-date",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Numbers and Dates",
+        "children": [
+          {
+            "title": "ValidDate",
+            "kind": 2097152,
+            "path": "@openinf/util-date/type-aliases/ValidDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDate",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalDuration",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalDuration.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalInstant",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalInstant.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainDate",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalPlainDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainDateTime",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalPlainDateTime.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainMonthDay",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalPlainMonthDay.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainTime",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalPlainTime.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalPlainYearMonth",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalPlainYearMonth.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTemporalZonedDateTime",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isTemporalZonedDateTime.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isValidDate",
+            "kind": 64,
+            "path": "@openinf/util-date/functions/isValidDate.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-date/README.md"
+  },
+  {
+    "title": "@openinf/util-errors",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Fundamental Objects",
+        "children": [
+          {
+            "title": "InvalidArgsNumberError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidArgsNumberError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidArgTypeError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidArgTypeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidArgValueError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidArgValueError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidPropertyTypeError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidPropertyTypeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidPropertyValueError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidPropertyValueError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidReturnPropertyTypeError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidReturnPropertyTypeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidReturnPropertyValueError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidReturnPropertyValueError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidReturnTypeError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidReturnTypeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "InvalidReturnValueError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/InvalidReturnValueError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "MissingArgsError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/MissingArgsError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "MissingOptionError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/MissingOptionError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "OutOfRangeError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/OutOfRangeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "UnhandledErrorError",
+            "kind": 128,
+            "path": "@openinf/util-errors/classes/UnhandledErrorError.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-errors/README.md"
+  },
+  {
+    "title": "@openinf/util-md-table",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Text Processing",
+        "children": [
+          {
+            "title": "CellTransform",
+            "kind": 2097152,
+            "path": "@openinf/util-md-table/type-aliases/CellTransform.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "mdTbl2json",
+            "kind": 64,
+            "path": "@openinf/util-md-table/functions/mdTbl2json.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-md-table/README.md"
+  },
+  {
+    "title": "@openinf/util-number",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Numbers and Dates",
+        "children": [
+          {
+            "title": "EvenInteger",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/EvenInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "FiniteNumber",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/FiniteNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Infinite",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Infinite.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Integer",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Integer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NaN",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/NaN.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Negative",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Negative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NegativeInteger",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/NegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NegativeZero",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/NegativeZero.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonNegative",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/NonNegative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonNegativeInteger",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/NonNegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "OddInteger",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/OddInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Positive",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Positive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PositiveInteger",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/PositiveInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "SafeInteger",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/SafeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigIntObject",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isBigIntObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEvenInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isEvenInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFiniteNumber",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isFiniteNumber.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInfinite",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isInfinite.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNaN",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNaN.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNegative",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNegative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNegativeInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNegativeZero",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNegativeZero.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonNegative",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNonNegative.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonNegativeInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNonNegativeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumberObject",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isNumberObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isOddInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isOddInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPositive",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isPositive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPositiveInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isPositiveInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSafeInteger",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isSafeInteger.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "maybeUnboxNumber",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/maybeUnboxNumber.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Type Conversion",
+        "children": [
+          {
+            "title": "Int16",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Int16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Int32",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Int32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Int8",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Int8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Length",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Length.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Uint16",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Uint16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Uint32",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Uint32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Uint8",
+            "kind": 2097152,
+            "path": "@openinf/util-number/type-aliases/Uint8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt16",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isInt16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt32",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isInt32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt8",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isInt8.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isLength",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isLength.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint16",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isUint16.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint32",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isUint32.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint8",
+            "kind": 64,
+            "path": "@openinf/util-number/functions/isUint8.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-number/README.md"
+  },
+  {
+    "title": "@openinf/util-object",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Data Types and Values",
+        "children": [
+          {
+            "title": "AnyConstructor",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/AnyConstructor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyFunction",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/AnyFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyObject",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/AnyObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectOfType",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/ObjectOfType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectTypeName",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/ObjectTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Primitive",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/Primitive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PrimitiveTypeName",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/PrimitiveTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "TypedArrayTypeName",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/TypedArrayTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "TypeName",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/TypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "objectTypeNames",
+            "kind": 32,
+            "path": "@openinf/util-object/variables/objectTypeNames.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "primitiveTypeNames",
+            "kind": 32,
+            "path": "@openinf/util-object/variables/primitiveTypeNames.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "typedArrayTypeNames",
+            "kind": 32,
+            "path": "@openinf/util-object/variables/typedArrayTypeNames.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getObjectType",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getObjectType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObjectOfType",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isObjectOfType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isObjectTypeName",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isObjectTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isOfType",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isOfType.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPrimitiveTypeName",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isPrimitiveTypeName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTypedArrayName",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isTypedArrayName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "type",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/type.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Exotic Objects",
+        "children": [
+          {
+            "title": "isArgumentsObject",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isArgumentsObject.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Fundamental Objects",
+        "children": [
+          {
+            "title": "AccessorDescriptor",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/AccessorDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "DataDescriptor",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/DataDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "MapLike",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/MapLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Named",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/Named.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Object",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/Object.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ObjectConstructor",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/ObjectConstructor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PropertyDescriptor",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/PropertyDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PropertyDescriptorMap",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/PropertyDescriptorMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonEmptyObject",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/NonEmptyObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "PlainObject",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/PlainObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "assertIsNamed",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/assertIsNamed.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "clone",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/clone.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "create",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/create.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "createClassWrapper",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/createClassWrapper.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "deepAssign",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/deepAssign.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "deepMerge",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/deepMerge.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "deepMixin",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/deepMixin.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "equalOwnProperties",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/equalOwnProperties.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getAllKeys",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getAllKeys.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getConstructorOf",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getConstructorOf.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getEntries",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getEntries.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getFunctionName",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getFunctionName.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getOwnKeys",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getOwnKeys.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getProperty",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getProperty.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "getPropertyDescriptor",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getPropertyDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "has",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/has.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "hasOwn",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/hasOwn.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAccessorDescriptor",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isAccessorDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBooleanObject",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isBooleanObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isClass",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isClass.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDataDescriptor",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isDataDescriptor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmptyObject",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isEmptyObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isError",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isMapLike",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isMapLike.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNamed",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isNamed.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNativeError",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isNativeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonEmptyObject",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isNonEmptyObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPlainObject",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isPlainObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSymbolObject",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isSymbolObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "memo",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/memo.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "mixin",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/mixin.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "objectsEqualShallow",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/objectsEqualShallow.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "omit",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/omit.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ownProperty",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/ownProperty.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Indexed Collections",
+        "children": [
+          {
+            "title": "getOwnValues",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/getOwnValues.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Testing and Comparison Operations",
+        "children": [
+          {
+            "title": "PropertyValidators",
+            "kind": 256,
+            "path": "@openinf/util-object/interfaces/PropertyValidators.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ExtractProperties",
+            "kind": 2097152,
+            "path": "@openinf/util-object/type-aliases/ExtractProperties.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "hasProperties",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/hasProperties.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isConstructor",
+            "kind": 64,
+            "path": "@openinf/util-object/functions/isConstructor.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-object/README.md"
+  },
+  {
+    "title": "@openinf/util-string",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Hosts and Implementations",
+        "children": [
+          {
+            "title": "URLString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/URLString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isURLString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isURLString.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Structured Data",
+        "children": [
+          {
+            "title": "JSONString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/JSONString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isJSONString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isJSONString.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Text Processing",
+        "children": [
+          {
+            "title": "BlankString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/BlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Email",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/Email.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonBlankString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/NonBlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonEmptyString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/NonEmptyString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NumericString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/NumericString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StringContaining",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/StringContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "StringNotContaining",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/StringNotContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "WellFormedString",
+            "kind": 2097152,
+            "path": "@openinf/util-string/type-aliases/WellFormedString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBlankString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isBlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmail",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isEmail.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmptyString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isEmptyString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonBlankString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isNonBlankString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonEmptyString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isNonEmptyString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumericString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isNumericString.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isRegExp",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isRegExp.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringContaining",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isStringContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringNotContaining",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isStringNotContaining.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringObject",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isStringObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWellFormedString",
+            "kind": 64,
+            "path": "@openinf/util-string/functions/isWellFormedString.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-string/README.md"
+  },
+  {
+    "title": "@openinf/util-text",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Text Processing",
+        "children": [
+          {
+            "title": "UnicodeEscapes",
+            "kind": 2097152,
+            "path": "@openinf/util-text/type-aliases/UnicodeEscapes.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "UnicodeEscapes",
+            "kind": 32,
+            "path": "@openinf/util-text/variables/UnicodeEscapes.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "blueify",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/blueify.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "curlyQuote",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/curlyQuote.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ellipsify",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/ellipsify.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "italicize",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/italicize.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "mdCodeSpans2html",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/mdCodeSpans2html.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "redden",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/redden.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "stringify",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/stringify.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "underline",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/underline.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "yellow",
+            "kind": 64,
+            "path": "@openinf/util-text/functions/yellow.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-text/README.md"
+  },
+  {
+    "title": "@openinf/util-types",
+    "kind": 2,
+    "children": [
+      {
+        "title": "Control Abstraction Objects",
+        "children": [
+          {
+            "title": "isArrayIterator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isArrayIterator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAsyncDisposableStack",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isAsyncDisposableStack.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAsyncFunction",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isAsyncFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAsyncGenerator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isAsyncGenerator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAsyncGeneratorFunction",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isAsyncGeneratorFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAsyncIterable",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isAsyncIterable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDisposableStack",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isDisposableStack.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isGeneratorFunction",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isGeneratorFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isGeneratorObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isGeneratorObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isIterable",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isIterable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isIterator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isIterator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isIteratorHelper",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isIteratorHelper.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isPromise",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isPromise.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isRegExpStringIterator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isRegExpStringIterator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringIterator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isStringIterator.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Data Types and Values",
+        "children": [
+          {
+            "title": "AnyConstructor",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/AnyConstructor.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "AnyFunction",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/AnyFunction.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "MaybeDefined",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/MaybeDefined.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "MaybeNull",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/MaybeNull.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "MaybeNullish",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/MaybeNullish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Narrowable",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/Narrowable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Tag",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/Tag.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Tagged",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/Tagged.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Exotic Objects",
+        "children": [
+          {
+            "title": "isArgumentsObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isArgumentsObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isModuleNamespaceObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isModuleNamespaceObject.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Fundamental Objects",
+        "children": [
+          {
+            "title": "Mapish",
+            "kind": 256,
+            "path": "@openinf/util-types/interfaces/Mapish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBooleanObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isBooleanObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNativeError",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isNativeError.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSymbolObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isSymbolObject.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Hosts and Implementations",
+        "children": [
+          {
+            "title": "HostInstance",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/HostInstance.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBlob",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isBlob.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isExternal",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isExternal.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFile",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isFile.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFormData",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isFormData.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isHTMLElement",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isHTMLElement.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isReadableStream",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isReadableStream.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isURL",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isURL.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isURLSearchParams",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isURLSearchParams.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWebAssemblyCompiledModule",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isWebAssemblyCompiledModule.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWritableStream",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isWritableStream.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Indexed Collections",
+        "children": [
+          {
+            "title": "Arrayish",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/Arrayish.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "TypedArray",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/TypedArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigInt64Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isBigInt64Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBigUint64Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isBigUint64Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFloat16Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isFloat16Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFloat32Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isFloat32Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFloat64Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isFloat64Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt16Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isInt16Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt32Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isInt32Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isInt8Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isInt8Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isTypedArray",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isTypedArray.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint16Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isUint16Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint32Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isUint32Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint8Array",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isUint8Array.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isUint8ClampedArray",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isUint8ClampedArray.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Keyed Collections",
+        "children": [
+          {
+            "title": "EmptyMap",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/EmptyMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "EmptySet",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/EmptySet.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonEmptyMap",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/NonEmptyMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "NonEmptySet",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/NonEmptySet.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmptyMap",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isEmptyMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isEmptySet",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isEmptySet.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isMap",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isMapIterator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isMapIterator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonEmptyMap",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isNonEmptyMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNonEmptySet",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isNonEmptySet.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSet",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isSet.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSetIterator",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isSetIterator.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWeakMap",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isWeakMap.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWeakSet",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isWeakSet.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Managing Memory",
+        "children": [
+          {
+            "title": "canBeHeldWeakly",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/canBeHeldWeakly.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isFinalizationRegistry",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isFinalizationRegistry.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isWeakRef",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isWeakRef.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Numbers and Dates",
+        "children": [
+          {
+            "title": "isBigIntObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isBigIntObject.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDate",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isDate.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isNumberObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isNumberObject.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Reflection",
+        "children": [
+          {
+            "title": "isProxy",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isProxy.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Structured Data",
+        "children": [
+          {
+            "title": "JSONValue",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/JSONValue.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isAnyArrayBuffer",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isAnyArrayBuffer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArrayBuffer",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isArrayBuffer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isArrayBufferView",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isArrayBufferView.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDataView",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isDataView.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isDetachedArrayBuffer",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isDetachedArrayBuffer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isGrowableSharedArrayBuffer",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isGrowableSharedArrayBuffer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isJSONValue",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isJSONValue.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isRawJSON",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isRawJSON.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isResizableArrayBuffer",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isResizableArrayBuffer.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isSharedArrayBuffer",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isSharedArrayBuffer.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Testing and Comparison Operations",
+        "children": [
+          {
+            "title": "Comparable",
+            "kind": 256,
+            "path": "@openinf/util-types/interfaces/Comparable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Equatable",
+            "kind": 256,
+            "path": "@openinf/util-types/interfaces/Equatable.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "HasExpectation",
+            "kind": 256,
+            "path": "@openinf/util-types/interfaces/HasExpectation.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "ComparisonResult",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/ComparisonResult.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Guard",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/Guard.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "Validator",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/Validator.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Text Processing",
+        "children": [
+          {
+            "title": "isRegExp",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isRegExp.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isStringObject",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isStringObject.md",
+            "isDeprecated": false
+          }
+        ]
+      },
+      {
+        "title": "Type Conversion",
+        "children": [
+          {
+            "title": "BoxedPrimitive",
+            "kind": 2097152,
+            "path": "@openinf/util-types/type-aliases/BoxedPrimitive.md",
+            "isDeprecated": false
+          },
+          {
+            "title": "isBoxedPrimitive",
+            "kind": 64,
+            "path": "@openinf/util-types/functions/isBoxedPrimitive.md",
+            "isDeprecated": false
+          }
+        ]
+      }
+    ],
+    "path": "@openinf/util-types/README.md"
+  }
+]

@@ -1,0 +1,25 @@
+[**OpenINF**](../../../README.md)
+
+***
+
+[OpenINF](../../../packages.md) / [@openinf/util-types](../README.md) / MaybeNull
+
+# Type Alias: MaybeNull\<T\>
+
+```ts
+type MaybeNull<T> = T | null;
+```
+
+Defined in: [packages/util-types/src/types.ts:38](https://github.com/OpenINF/sdk/blob/5f09ee02fa2760dc254b3326ab8c9bc0da585c7d/packages/util-types/src/types.ts#L38)
+
+`T`, or `null`.
+
+## Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-t"></a> `T` |
+
+## Since
+
+3.0.0
