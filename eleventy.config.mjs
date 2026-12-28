@@ -513,9 +513,8 @@ export default async function (eleventyConfig) {
       );
   });
 
-  // The two groups the index at /docs/ shows. The handbook is alphabetical,
-  // being reference; the community docs follow their `order`, and a doc
-  // without one stays off the index.
+  // The handbook is alphabetical, being reference. The community docs follow
+  // their `order`, and a doc without one is not listed.
   eleventyConfig.addCollection('handbook', (collectionApi) => {
     return collectionApi
       .getFilteredByGlob('collections/_docs/handbook/**/*.md')
@@ -527,6 +526,7 @@ export default async function (eleventyConfig) {
     const order = [
       'checking-data',
       'checking-tool-input',
+      'using-it-with-an-agent',
       'guards-that-hold-up',
       'where-it-runs',
       'size-and-speed',

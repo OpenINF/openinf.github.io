@@ -18,6 +18,19 @@
   <link rel='alternate' type='text/markdown' href='{{ page.url }}index.md'>
 {% endunless %}
 {%- comment -%}
+  The page's script imports the search only when it is wanted. Both have to come
+  from the same build, and this map can add the build to the address where an
+  import cannot.
+{%- endcomment -%}
+<script type='importmap'>
+  {
+    "imports": {
+      "/assets/js/sdk-search.mjs": "/assets/js/sdk-search.mjs{{ assetQuery }}",
+      "/assets/js/sdk-search.mjs?retry": "/assets/js/sdk-search.mjs{{ assetQuery | default: '?' }}&retry"
+    }
+  }
+</script>
+{%- comment -%}
   Fetches a page as the pointer comes to rest on its link, which makes most of
   a visit here instant. Fetched and not rendered ahead, so that a page nobody
   opened is never counted as read.

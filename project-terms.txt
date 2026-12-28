@@ -55,6 +55,7 @@ haspopup
 hrefs
 htmlparser
 Hulud
+importmap
 isequal
 isequalwith
 itemprop
