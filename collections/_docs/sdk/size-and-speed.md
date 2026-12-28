@@ -29,15 +29,16 @@ import by itself, bundled and minified with esbuild and compressed with gzip:
 | All of `@openinf/util`                      | 9.4 KB |
 
 Two imports together take less than the sum of both, because they share code.
-Three things take the space:
 
-- **Certainty:** `isDate` and its kind ask an object for its internal slots, in
-  a way that works in Node.js, in browsers and across realms. A look-alike that
-  passes a check of its tag does not pass theirs.
-- **Messages:** what throws an error also describes the value it received,
-  without failing on one that has a broken getter.
-- **Hard cases:** `isDeepEqual` and `deepMerge` handle circular references, and
-  stay in proportion to their input on large ones.
+Some of the space goes to certainty. `isDate` and its kind ask an object for its
+internal slots, in a way that works in Node.js, in browsers and across realms. A
+look-alike that passes a check of its tag does not pass theirs.
+
+Some goes to messages. What throws an error also describes the value it
+received, without failing on one that has a broken getter.
+
+The rest goes to hard cases. `isDeepEqual` and `deepMerge` handle circular
+references, and stay in proportion to their input on large ones.
 
 ## What a check costs
 

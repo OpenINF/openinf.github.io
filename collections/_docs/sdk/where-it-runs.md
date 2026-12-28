@@ -40,13 +40,12 @@ safe to call where the feature is missing. It answers `false`.
 ### What a browser cannot say
 
 Some objects cannot be recognized for certain by the language alone. For a few
-of them Node.js and Bun answer from inside the engine, and a browser does not:
+of them Node.js and Bun answer from inside the engine, and a browser does not.
 
-- **Promises, and the iterators of a `Map` or a `Set`:** in a browser the guard
-  goes by the tag and the methods of the object, so one that is built to deceive
-  can pass.
-- **Proxies:** in a browser `isProxy` only finds one that was revoked, or that
-  wraps such a one, and answers `false` for any other.
+For a promise, and for the iterators of a `Map` or a `Set`, the guard goes by
+the tag and the methods of the object in a browser, so one that is built to
+deceive can pass. For proxies, `isProxy` in a browser only finds one that was
+revoked, or that wraps such a one, and answers `false` for any other.
 
 Generators, and the iterators of arrays and strings, are recognized by their tag
 and methods everywhere, so an object that is built to deceive can pass those
@@ -62,12 +61,12 @@ or `bundler` with `esnext` or `preserve`.
 
 Some packages name types that a project has to load:
 
-- **`@openinf/util-date`, `@openinf/util-types` and `@openinf/util`:**
+- `@openinf/util-date`, `@openinf/util-types` and `@openinf/util` need
   `Temporal`, from `esnext.temporal` in `lib`.
-- **`@openinf/util-array`, `@openinf/util-types` and `@openinf/util`:**
+- `@openinf/util-array`, `@openinf/util-types` and `@openinf/util` need
   `Float16Array`, from `es2025` or later in `lib`, or from version 24 or later
   of `@types/node`, with `node` in `types`.
-- **`@openinf/util`:** `Buffer`, from `@types/node`, with `node` in `types`.
+- `@openinf/util` needs `Buffer`, from `@types/node`, with `node` in `types`.
 
 `skipLibCheck` is the other way out. It reads those types as `any`, and turns
 off the same checks for every other package in the project.
