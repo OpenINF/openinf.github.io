@@ -1,0 +1,74 @@
+{%- comment -%}
+  A guard for an interface, written three ways, and what the TypeScript compiler
+  says to each.
+{%- endcomment -%}
+{%- assign opening = "hasInterface<Order>('Order', {
+  id: isString,
+  quantity:" -%}
+{%- assign rest = ",
+  status: isOneOf('open', 'shipped'),
+});" -%}
+{%- assign forgotten = opening | append: ' and(isInteger, isPositive),
+  ' -%}
+<div class='demo' id='demo-compiler'>
+  <div
+    class='proof-pick'
+    role='radiogroup'
+    aria-labelledby='demo-compiler-label'
+  >
+    <p class='label' id='demo-compiler-label'>
+      Compile a guard for <code>Order</code>
+    </p>
+    <div class='proof-values'>
+      <label class='proof-value'>
+        <input
+          type='radio'
+          name='demo-compiler'
+          aria-describedby='demo-compiler-1'
+          checked
+        >
+        With a property forgotten
+      </label>
+      <label class='proof-value'>
+        <input
+          type='radio'
+          name='demo-compiler'
+          aria-describedby='demo-compiler-2'
+        >
+        With a wrong type
+      </label>
+      <label class='proof-value'>
+        <input
+          type='radio'
+          name='demo-compiler'
+          aria-describedby='demo-compiler-3'
+        >
+        Complete
+      </label>
+    </div>
+  </div>
+  <div class='proof-answers'>
+    <div class='proof-answer' id='demo-compiler-1'>
+      <pre class='demo-code'><code>{{ forgotten | highlightCode: 'ts' }}<mark class='mark-bad'>// no status</mark>
+{{ '});' | highlightCode: 'ts' }}</code></pre>
+      <p class='demo-verdict'>
+        <strong class='demo-bad'>Does not compile</strong>
+        <code>Property 'status' is missing</code>
+      </p>
+    </div>
+    <div class='proof-answer' id='demo-compiler-2'>
+      <pre class='demo-code'><code>{{ opening | highlightCode: 'ts' }} <mark class='mark-bad'>isString</mark>{{ rest | highlightCode: 'ts' }}</code></pre>
+      <p class='demo-verdict'>
+        <strong class='demo-bad'>Does not compile</strong>
+        <code>Type 'string' is not assignable to type 'number'.</code>
+      </p>
+    </div>
+    <div class='proof-answer' id='demo-compiler-3'>
+      <pre class='demo-code'><code>{{ opening | highlightCode: 'ts' }} <mark>{{ 'and(isInteger, isPositive)' | highlightCode: 'ts' }}</mark>{{ rest | highlightCode: 'ts' }}</code></pre>
+      <p class='demo-verdict'>
+        <strong class='demo-good'>Compiles</strong>
+        <span>Every property of <code>Order</code> is checked.</span>
+      </p>
+    </div>
+  </div>
+</div>

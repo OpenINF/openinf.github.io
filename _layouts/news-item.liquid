@@ -8,17 +8,64 @@ skip_link: true
 script: outline
 ---
 {%- assign author = authors[author] -%}
+{%- if sdk_release -%}
+  {%- capture changelog -%}
+    {% include 'sdk-changelog.liquid' %}
+  {%- endcapture -%}
+  {%- assign content = content | append: changelog -%}
+  {%- comment -%}
+    Put in here rather than in the post, because the feed carries the post
+    without the styles these need.
+  {%- endcomment -%}
+  {%- capture rules %}{% include 'release-rules.liquid' %}{% endcapture -%}
+  {%- capture compiler %}{% include 'release-compiler.liquid' %}{% endcapture -%}
+  {%- capture dates %}{% include 'release-dates.liquid' %}{% endcapture -%}
+  {%- capture size %}{% include 'release-size.liquid' %}{% endcapture -%}
+  {%- assign content = content
+    | replace: '<!-- demo: rules -->', rules
+    | replace: '<!-- demo: compiler -->', compiler
+    | replace: '<!-- demo: dates -->', dates
+    | replace: '<!-- demo: size -->', size
+  -%}
+{%- endif -%}
 <main class='flex-shrink-0' id='content' tabindex='-1'>
   <article itemscope itemtype='http://schema.org/Article'>
     <!-- ================= title and byline ============================ -->
-    <header class='masthead masthead-page'>
-      <div class='masthead-ring' aria-hidden='true'>
-        {% include 'assets/img/ring.svg' %}
-      </div>
+    <header class='masthead masthead-page{% if banner %} masthead-release{% endif %}'>
+      {%- if banner %}
+        <img
+          class='masthead-banner'
+          src='/assets/img/{{ banner }}.webp'
+          srcset='
+            /assets/img/{{ banner }}-small.webp 1440w,
+            /assets/img/{{ banner }}.webp       2880w
+          '
+          sizes='max(100vw, 1100px)'
+          alt=''
+          width='2880'
+          height='960'
+          fetchpriority='high'
+        >
+      {%- else %}
+        <div class='masthead-ring' aria-hidden='true'>
+          {% include 'assets/img/ring.svg' %}
+        </div>
+      {%- endif %}
       <div class='wrap'>
         {% include 'breadcrumb.liquid' %}
         <div class='masthead-grid'>
           <h1 class='masthead-title' itemprop='headline'>{{ title }}</h1>
+          {%- if sdk_release %}
+            <div class='release-lead'>
+              <p class='masthead-lede'>{{ lede }}</p>
+              <p class='actions'>
+                <a class='action action-main' href='#get-started'
+                  >Get started</a
+                >
+                <a class='action' href='#changelog'>Read the changelog</a>
+              </p>
+            </div>
+          {%- endif %}
           <p class='byline'>
             <a
               class='byline-author'

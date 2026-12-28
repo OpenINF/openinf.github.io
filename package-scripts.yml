@@ -60,6 +60,9 @@ scripts:
   # sync workflow runs this; by hand it is step 2 of "Publishing the API
   # reference" in the SDK's RELEASING.md.
   unpackSdkApiArtifact: node build/tasks/unpack-sdk-api-artifact.mts
+  # Gather what one SDK release changed, for its post. Takes the version, and
+  # --from <directory> to read a checkout instead of the tags.
+  importSdkChangelog: node build/tasks/import-sdk-changelog.mts
   build: nps compile.buildPortal
   test: nps verify.all
   start: eleventy --serve

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Two pairs of dates, and which libraries tell them apart. The post's footnote
+  names the versions these answers came from.
+{%- endcomment -%}
+<div class='demo' id='demo-dates'>
+  <table class='verdicts'>
+    <caption class='label'>
+      Is it the same date?
+    </caption>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope='col'>
+          31&nbsp;Dec and 30&nbsp;Jun <span>should be no</span>
+        </th>
+        <th scope='col'>
+          31&nbsp;Dec and 31&nbsp;Dec <span>should be yes</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope='row'>Node.js <code>isDeepStrictEqual</code></th>
+        <td class='demo-bad'>Yes <span>wrong</span></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope='row'>Jest <code>toEqual</code></th>
+        <td class='demo-bad'>Yes <span>wrong</span></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope='row'>Lodash <code>isEqual</code></th>
+        <td>No</td>
+        <td class='demo-bad'>No <span>wrong</span></td>
+      </tr>
+      <tr class='verdict-ours'>
+        <th scope='row'>OpenINF <code>isDeepEqual</code></th>
+        <td>No</td>
+        <td>Yes</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

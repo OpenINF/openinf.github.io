@@ -1,0 +1,23 @@
+{%- comment -%}
+  What the SDK release named in `sdk_release` changed, package by package.
+{%- endcomment -%}
+{{ '## Changelog' | markdown }}
+<p>Everything that changed in {{ sdk_release }}, by package:</p>
+{%- for package in sdkChangelogs[sdk_release] %}
+  <details>
+    <summary>
+      <code>@openinf/{{ package.name }}</code>
+    </summary>
+    {%- for change in package.changes %}
+      {{ change.text | markdown | sanitizeSdkHtml }}
+      {%- if change.commit != '' %}
+        <p>
+          <a href='https://github.com/OpenINF/sdk/commit/{{ change.commit }}'>
+            {{- 'Commit ' -}}
+            <code>{{ change.commit }}</code>
+          </a>
+        </p>
+      {%- endif %}
+    {%- endfor %}
+  </details>
+{%- endfor %}
