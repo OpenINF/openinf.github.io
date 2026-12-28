@@ -76,7 +76,7 @@
     "markdownlint-cli2": "0.25.0",
     "markdownlint-cli2-formatter-default": "0.0.6",
     "nps": "5.10.0",
-    "oxlint": "1.97.0",
+    "oxlint": "1.98.0",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "prismjs": "1.30.0",
