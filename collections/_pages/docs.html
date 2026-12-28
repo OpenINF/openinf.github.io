@@ -3,13 +3,14 @@ title: Docs
 layout: default
 permalink: /docs/
 description:
-  The API reference for the SDK, how to take part in OpenINF, and the house
-  style the work is written in.
+  How to use what OpenINF makes, how to take part in making it, and the house
+  style it is written in.
+lede: >-
+  How to use what OpenINF makes, and how to take part in making it. Where it is
+  all going is in <a href="/about/vision/">our&nbsp;vision</a>.
 body_classes:
   - docs
 skip_link: true
-eleventyImport:
-  collections: ['handbook', 'communityDocs']
 ---
 {%- assign released = false -%}
 {%- for candidate in sdkApi.versions -%}
@@ -20,58 +21,89 @@ eleventyImport:
 <main class="flex-shrink-0" id="content" tabindex="-1">
   {% include 'page-head.liquid' %}
 
-  <!-- ================= the SDK ======================================== -->
-  <section class="band" id="sdk" aria-labelledby="sdk-ref-title">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="title" id="sdk-ref-title">The SDK</h2>
-        <p class="lede">
-          {%- if released %}
-            Thirteen packages, with an API reference generated from the source
-            and kept for each release. The newest is
-            <a href="{{ released.root }}">{{ released.version }}</a>.
-          {%- else %}
-            Thirteen packages, with an API reference generated from the source.
-            It appears with version 3.0.0.
-          {%- endif %}
-        </p>
-      </div>
-      {% include 'sdk-packages.liquid', brief: true %}
-    </div>
-  </section>
-
-  <!-- ================= the handbook =================================== -->
-  <section class="band" id="handbook" aria-labelledby="handbook-title">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="title" id="handbook-title">Style handbook</h2>
-        <p class="lede">
-          One rule to a page, so a question about how something is written has
-          one place to be answered.
-          <a href="/docs/handbook/style/">About&nbsp;the&nbsp;handbook</a>
-        </p>
-      </div>
-      {% include 'rule-list.liquid' %}
-    </div>
-  </section>
-
-  <!-- ================= the community docs ============================= -->
-  <section class="band" aria-labelledby="part-title">
-    <div class="wrap">
-      <div class="band-head">
-        <h2 class="title-small" id="part-title">Taking part</h2>
-        <a class="band-more" href="/about/vision/">Vision</a>
-      </div>
-      <ul class="work-list">
-        {%- for doc in collections.communityDocs %}
+  <div class="band">
+    <div class="wrap ways">
+      <section class="way" aria-labelledby="build-title">
+        <h2 class="title-small" id="build-title">Build with the SDK</h2>
+        <ul class="way-list">
+          <li class="work-item">
+            <h3 class="name"><a href="/docs/sdk/">Packages</a></h3>
+            <p class="what">
+              Thirteen of them, what each is for, and which one to install.
+            </p>
+          </li>
+          <li class="work-item">
+            <h3 class="name"><a href="/docs/sdk/#guides-title">Guides</a></h3>
+            <p class="what">
+              Checking your own data, where the packages run, and moving from
+              another library.
+            </p>
+          </li>
           <li class="work-item">
             <h3 class="name">
-              <a href="{{ doc.url }}">{{ doc.data.title }}</a>
+              <a href="{{ released.root | default: '/docs/sdk/' }}"
+                >API reference</a
+              >
             </h3>
-            <p class="what">{{ doc.data.description }}</p>
+            <p class="what">
+              Every function and type, with its signature and examples.
+            </p>
           </li>
-        {%- endfor %}
-      </ul>
+        </ul>
+      </section>
+      <section class="way" aria-labelledby="contribute-title">
+        <h2 class="title-small" id="contribute-title">Contribute</h2>
+        <ul class="way-list">
+          <li class="work-item">
+            <h3 class="name">
+              <a href="/docs/dev/internals/contributing/">Contributing guide</a>
+            </h3>
+            <p class="what">
+              How issues get claimed, and what makes a pull request easy to
+              merge.
+            </p>
+          </li>
+          <li class="work-item">
+            <h3 class="name">
+              <a href="/docs/handbook/style/">Style handbook</a>
+            </h3>
+            <p class="what">How we write, with one rule to a page.</p>
+          </li>
+          <li class="work-item">
+            <h3 class="name">
+              <a href="/docs/handbook/style/commit-messages/"
+                >Commit messages</a
+              >
+            </h3>
+            <p class="what">
+              How to describe a change, and the sign-off it carries.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="way" aria-labelledby="help-title">
+        <h2 class="title-small" id="help-title">Get help</h2>
+        <ul class="way-list">
+          <li class="work-item">
+            <h3 class="name"><a href="/docs/dev/faq/support/">Support</a></h3>
+            <p class="what">Where to ask, in the order worth trying.</p>
+          </li>
+          <li class="work-item">
+            <h3 class="name">
+              <a href="/docs/dev/internals/security/">Report a vulnerability</a>
+            </h3>
+            <p class="what">How to tell us privately, and what happens next.</p>
+          </li>
+          <li class="work-item">
+            <h3 class="name">
+              <a href="/docs/code-of-conduct/">Code of conduct</a>
+            </h3>
+            <p class="what">
+              What we expect of each other, and how to report a problem.
+            </p>
+          </li>
+        </ul>
+      </section>
     </div>
-  </section>
+  </div>
 </main>

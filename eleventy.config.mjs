@@ -480,6 +480,14 @@ export default async function (eleventyConfig) {
   // An instant rather than a formatted year, so that whatever wants a build
   // date can format it its own way.
   eleventyConfig.addGlobalData('buildTime', () => new Date());
+
+  // The host lets a browser keep a stylesheet or script for hours, so a page
+  // has to ask for the ones it was built with, or it is drawn with older ones.
+  eleventyConfig.addGlobalData('assetQuery', () =>
+    isProduction
+      ? `?v=${execFileSync('git', ['rev-parse', '--short=10', 'HEAD'], { encoding: 'utf8' }).trim()}`
+      : ''
+  );
   eleventyConfig.addGlobalData(
     'env',
     process.env.ELEVENTY_ENV || 'development'
