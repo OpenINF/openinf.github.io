@@ -2,62 +2,118 @@
 title: Here We Are
 author: DerekNonGeneric
 category: meta
-excerpt:
-  That work has a name and a date now. The OpenINF SDK arrives in Q4 2026, ten
-  small TypeScript packages for the unglamorous middle of Node.js work.
+updated: 2026-12-28
+excerpt: >-
+  OpenINF started with a question about how open source developers work with
+  information. This is where it came from, what we care about, and what we hope
+  to make of it.
 ---
 
-> [!NOTE]
->
-> The SDK has grown since this was written. It ships as thirteen packages: the
-> six described below, and seven that are new.
+Every project has to introduce itself at some point. This is our first post, so
+it seems right to use it to say what OpenINF is, where it came from, and what we
+hope to make of it.
 
-Hello everyone! I'm passionate about building tools that empower the open-source
-community, and this is where I'll be sharing what comes of that. Updates about
-the journey, from the inception of OpenINF to the exciting tools and projects
-taking shape along the way.
+## The question
 
-OpenINF started with an idea: **How can we help open-source developers
-aggregate, curate, disseminate, and apply information more effectively?** As I
-explored that question, I realized the tools I envisioned weren't readily
-available, so I set out to create them myself.
+OpenINF started with a question: how can we help open source developers
+aggregate, curate, disseminate, and apply information more effectively?
 
-That work has a name and a date now. The **OpenINF SDK** &mdash; ten small
-TypeScript packages inspired by the modular and extensible principles of
-[Brendan Eich's ideas for JavaScript][] &mdash; arrives in Q4 2026.
+Those are four long words for things developers do every day.
 
-What they cover is the unglamorous middle of Node.js work: type guards and
-argument validation, structured errors, object and array helpers, text that
-behaves itself in a terminal, and a couple of things that fit nowhere else. None
-of it is the interesting part of your program. All of it is the part you end up
-writing again on every project.
+- Aggregating is gathering. The answer you need is rarely in one place: part of
+  it is in a README, part in an old issue, and part in the source of a project
+  that somebody else maintains.
+- Curating is choosing. Someone has to decide what is right, what is out of
+  date, and what was never true.
+- Disseminating is sharing. What is left has to reach the people who need it, in
+  words they can follow.
+- Applying is using. In the end a bug gets fixed, a decision gets made, or a
+  program does the right thing.
 
-It is not starting from nothing, either. Six of these packages have lived on npm
-since early 2021, already written in TypeScript, with type declarations from day
-one. What they had not done since then is change. Several leaned on small
-third-party modules nobody was maintaining, so I wrote replacements, checked
-each against the original, and dropped the dependency. Nine of the ten now carry
-no third-party runtime dependency at all, and what remains depends only on a
-core that depends on nothing. Four packages that have never been published are
-joining the six.
+It is ordinary work, and it often goes unnoticed. But when it goes wrong,
+everything built on top of it goes wrong too. We went looking for tools to help
+with it, did not find the ones we had in mind, and began to make them.
 
-Like any ambitious project, OpenINF has its challenges. I'm balancing
-development with my day job and managing everything on a shoestring budget. But
-I'm genuinely excited about this project's potential to make a difference in the
-open-source world.
+## The name
 
-This blog, like OpenINF itself, is a work in progress. You might notice the
-occasional rough edge &mdash; code that needs updating, or a half-finished page
-&mdash; but that's all part of the journey.
+INF is a recursive backronym: it stands for **INF's Not Finished**. The I in INF
+stands for INF, which stands for INF's Not Finished, and so on, _ad infinitum_.
 
-Thank you for joining me on this adventure. Your feedback along the way will be
-invaluable, so stay tuned, and please feel free to reach out. I'd love to hear
-from you.
+It suits a project about information, which is never finished either. There is
+always something to add, to check again, or to put right. And _inf_ happens to
+be how many programming languages write infinity.
+
+The "open" is the invitation to help.
+
+## Where we started
+
+We started small. The first things we made were six TypeScript packages,
+published on npm in January 2021. They do work that most programs have to do
+somewhere: checking that a value is what it should be, reporting an error
+clearly, reading a Markdown table, bringing in a file from another repository.
+
+None of that is the interesting part of a program. It is the part the rest
+depends on, and we think it deserves care. Those packages were the beginnings of
+the [OpenINF SDK][sdk], which has more in it now but the same aim.
+
+## What we care about
+
+A few ideas guide how we work. We do not always live up to them, but they are
+what we measure ourselves against.
+
+We think software should show its work. Code should be able to say what it
+checked and why it said no, and a change should come with a record of how it was
+made.
+
+We like to keep things simple. We would rather make a piece that does one job
+well, and that you can understand by reading it, than one that tries to do
+everything.
+
+We care about words as much as code, because an error message, a guide, or a
+commit message is often the only help someone gets. We try to write each one for
+the person who will read it.
+
+And when we say open, we mean all of it: the code, the reviews behind it, the
+rules we work by, and [the vision][vision] we are working toward.
+
+We are trying these ideas on our own projects first, because that is where we
+can find out what they take.
+
+## What we hope for
+
+We would like it to be normal to ask a piece of software how it reached its
+answer, and to get a clear reply. We would like the person who maintains a small
+project in the evenings to have tools as careful as anyone else's. And we would
+like what one developer learns the hard way to be easy for the next one to find.
+
+That is a lot to hope for, and we will not get there alone or all at once. The
+way there is one useful thing at a time.
+
+## What you will find here
+
+This site is where we will write about how it goes: what we release, how it
+works, and the reasons behind the choices we make. We will post when there is
+something worth reading, and not on a schedule.
+
+## Come and say hello
+
+If our question is one you have asked too, we would like to hear from you. You
+do not have to write code. Telling us that a page confused you, or that
+something did not work the way you expected, is a real help.
+
+You can find us on [Discord][discord] and [GitHub][github], and the
+[contributing guide][contributing] explains how to take part when you want to.
+
+Thank you for reading. Here we are.
 
 <!-- prettier-ignore-start -->
 <!-- LINK LABEL DEFINITIONS - START -->
 
-[Brendan Eich's ideas for JavaScript]: https://brendaneich.com/2011/01/harmony-of-my-dreams/
+[contributing]: https://open.inf.is/docs/dev/internals/contributing/
+[discord]: https://discord.gg/Cgqgwu3FVR
+[github]: https://github.com/OpenINF
+[sdk]: https://open.inf.is/docs/sdk/
+[vision]: https://open.inf.is/about/vision/
 
 <!-- LINK LABEL DEFINITIONS - END -->
 <!-- prettier-ignore-end -->

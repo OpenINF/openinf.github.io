@@ -6,6 +6,7 @@ autocapitalize
 autofocus
 autolinks
 backref
+backronym
 bento
 bibtex
 biomejs
