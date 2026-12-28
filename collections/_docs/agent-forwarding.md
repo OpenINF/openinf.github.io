@@ -31,11 +31,11 @@ authoritative description.
 
 That gap matters because of how the two signing formats differ:
 
-- **`gpg.format=openpgp`** (classic GPG): the forwarded agent alone is enough.
+- With `gpg.format=openpgp` (classic GPG), the forwarded agent alone is enough.
   `gpg` talks to the agent socket and never needs a local copy of anything.
   `post-create.sh` runs `gpg --list-keys` once so the container's keyring files
   exist; beyond that, there is nothing this repo needs to do.
-- **`gpg.format=ssh`**: Git shells out to
+- With `gpg.format=ssh`, Git shells out to
   `ssh-keygen -Y sign -f <user.signingkey> ...`. That `-f` argument is a **file
   path**, and `user.signingkey` in a gitconfig copied from your host points at a
   host path (typically `~/.ssh/id_ed25519.pub`) that has never existed in the
@@ -140,16 +140,16 @@ already sets up, listing your `user.email` against that key, and points the
 config at it. That is enough for `git log --show-signature` to report
 `Good "git" signature`.
 
-Two things it deliberately does not attempt:
+Two limits are deliberate:
 
-- **Anyone else's commits.** The file lists your key and no one else's, so other
-  contributors' signed commits report `No principal matched`. Verifying those
-  means maintaining a shared allowed-signers file, which is a project-wide
-  decision rather than something a container script should invent.
-- **Trust beyond your own attestation.** You are asserting that this key belongs
-  to this address. That makes local verification meaningful for catching a
-  misconfigured or swapped key; it is not third-party attestation the way
-  GitHub's "Verified" badge is. GitHub does its own check against the keys
+- It does not verify anyone else's commits. The file lists your key and no one
+  else's, so other contributors' signed commits report `No principal matched`.
+  Verifying those means maintaining a shared allowed-signers file, which is a
+  project-wide decision rather than something a container script should invent.
+- It does not add trust beyond your own attestation. You are asserting that this
+  key belongs to this address. That makes local verification meaningful for
+  catching a misconfigured or swapped key; it is not third-party attestation the
+  way GitHub's "Verified" badge is. GitHub does its own check against the keys
   registered on your account — see its docs on [commit signature
   verification][], and note that a key has to be added as a **signing** key
   there, separately from the same key added for authentication.
@@ -193,9 +193,9 @@ If you use an actual OpenPGP key instead:
 
 ## Troubleshooting
 
-- **`ssh-add -l` says "The agent has no identities"** — this is a host-side
-  fact, not a container problem. Add the key on the host and reattach.
-- **`post-start.sh` reports more than one identity** — it won't guess. Either
+- If `ssh-add -l` says "The agent has no identities", that is a host-side fact,
+  not a container problem. Add the key on the host and reattach.
+- If `post-start.sh` reports more than one identity, it won't guess. Either
   unload the extra identities from the agent for this session, or, inside the
   container, write the file yourself from the one you mean, then point
   `user.signingkey` at it:
@@ -205,14 +205,14 @@ If you use an actual OpenPGP key instead:
   git config --global user.signingkey ~/.ssh/id_ed25519.pub
   ```
 
-- **It worked before, stopped working after a container rebuild** — the signing
-  key and `allowed_signers` files `post-start.sh` writes, and the
+- If it worked before and stopped after a container rebuild, the files are gone.
+  The signing key and `allowed_signers` files `post-start.sh` writes, and the
   `user.signingkey`/`gpg.ssh.allowedSignersFile` overrides pointing at them, all
   live in the container's filesystem, not a volume, so a rebuild removes them
   along with the host's copied-in gitconfig. Everything gets rewritten on the
   next attach as long as the agent still has exactly one identity at that point.
-- **`post-start.sh` says "Signature verification NOT configured: no
-  user.email"** — it needs `user.email` to know which principal to list against
+- If `post-start.sh` says "Signature verification NOT configured: no
+  user.email", it needs `user.email` to know which principal to list against
   your key in `allowed_signers`, and won't guess one. Set it (globally, on the
   host, same as the other signing settings) and reattach:
 
@@ -220,13 +220,13 @@ If you use an actual OpenPGP key instead:
   git config --global user.email you@example.com
   ```
 
-- **`git log --show-signature` says `No signature`** — establish that the commit
+- If `git log --show-signature` says `No signature`, establish that the commit
   is actually unsigned before treating it as a signing problem, since that
   message is also what a verifier that could not run prints.
   `git cat-file commit HEAD` settles it; see
   [above](#when-show-signature-says-no-signature).
-- **Everything looks configured, but commits still come out unsigned** — check
-  for a per-repository override before re-checking anything global:
+- If everything looks configured, but commits still come out unsigned, check for
+  a per-repository override before re-checking anything global:
 
   ```console
   git config --local --get commit.gpgsign

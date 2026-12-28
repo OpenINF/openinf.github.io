@@ -10,13 +10,15 @@ Most names carry over, and you can move one check at a time.
 
 ## What you gain
 
-- **A smaller bundle:** one check from `@sindresorhus/is` 8.1 brings 3.9 KB with
-  it, whichever it is. `isString` from the SDK is 0.1 KB, and `isMap` 0.4 KB.
-- **Certain answers:** `is.map` accepts any object whose `Symbol.toStringTag`
-  says `'Map'`. `isMap` asks the object itself, and refuses it.
-- **Guards as schemas:** a guard for the shape of an object
-  [works as a schema](https://open.inf.is/docs/sdk/guides/checking-data/) in
-  form, router and API libraries.
+Your bundle gets smaller. One check from `@sindresorhus/is` 8.1 brings 3.9 KB
+with it, whichever it is. `isString` from the SDK is 0.1 KB, and `isMap` 0.4 KB.
+
+The answers are certain. `is.map` accepts any object whose `Symbol.toStringTag`
+says `'Map'`. `isMap` asks the object itself, and refuses it.
+
+A guard for the shape of an object also
+[works as a schema](https://open.inf.is/docs/sdk/guides/checking-data/) in form,
+router and API libraries.
 
 ## Names
 
@@ -80,38 +82,37 @@ These are the values to look for in your code. They are the differences that a
 program is likely to meet, not every one. The page of each export in the
 [API reference](https://open.inf.is/docs/sdk/) says exactly what it does.
 
-- **An object with a `Symbol.toStringTag`:** `is.date`, `is.regExp`, `is.set`
-  and most others for built-ins go by the tag. They accept a plain object that
-  says `'Date'`, and refuse a `Date` that says something else. The SDK's guards
-  refuse the first and accept the second, except that `isError` accepts both.
-- **An iterable object with the methods of a generator:** `is.generator` accepts
-  it with `next` and `throw`. `isGeneratorObject` also wants `return` and the
-  tag of a generator. `is.asyncGenerator` and `isAsyncGenerator` differ the same
-  way.
-- **A function:** `is.object` accepts it, and `isObject` refuses it.
-- **An object with the methods `then` and `catch`:** `is.promise` accepts it,
-  and `isPromise` refuses it.
-- **`NaN`:** `is.number` and `is.propertyKey` refuse it, and `isNumber` and
+- `is.date`, `is.regExp`, `is.set` and most others for built-ins go by an
+  object's `Symbol.toStringTag`. They accept a plain object that says `'Date'`,
+  and refuse a `Date` that says something else. The SDK's guards refuse the
+  first and accept the second, except that `isError` accepts both.
+- `is.generator` accepts an iterable object with the methods `next` and `throw`.
+  `isGeneratorObject` also wants `return` and the tag of a generator.
+  `is.asyncGenerator` and `isAsyncGenerator` differ the same way.
+- `is.object` accepts a function, and `isObject` refuses it.
+- `is.promise` accepts an object with the methods `then` and `catch`, and
+  `isPromise` refuses it.
+- `is.number` and `is.propertyKey` refuse `NaN`, and `isNumber` and
   `isPropertyKey` accept it.
-- **A string:** `is.iterable` accepts it, and `isIterable` refuses it.
-- **`' 1 '`:** `is.numericString` refuses it, and `isNumericString` accepts it.
-- **An array with a hole:** `is.arrayOf(is.string)` passes over the hole, and
+- `is.iterable` accepts a string, and `isIterable` refuses it.
+- `is.numericString` refuses `' 1 '`, and `isNumericString` accepts it.
+- `is.arrayOf(is.string)` passes over a hole in an array, and
   `isArrayOf(isString)` checks it as `undefined`.
-- **An empty array, or a function or a `Map` without enumerable properties:**
-  `is.emptyObject` refuses it, and `isEmptyObject` accepts it, because it only
-  looks for enumerable properties with a string key. `isNonEmptyObject` accepts
-  any object that has one. `is.nonEmptyObject` refuses an array, a function, a
-  `Map` or a `Set` that has one, and accepts `{ a: 1 }`.
-- **An object that inherits an enumerable property with a string key:**
-  `is.emptyObject` accepts it if it has none of its own. `isEmptyObject` counts
-  the inherited one and refuses it, and so it does a `URL` or a `Blob`.
-- **A plain object with a `Symbol.toStringTag` or an iterator:**
-  `is.plainObject` refuses it, and `isPlainObject` accepts it.
-- **An object whose prototype is `Object.create(null)`:** `is.plainObject`
-  accepts it, and `isPlainObject` refuses it.
-- **A `File`:** `is.blob` refuses it, and `isBlob` accepts it.
-- **A `DOMException`, or an object that inherits from `Error.prototype`:**
-  `is.error` refuses it, and `isError` accepts it.
+- `is.emptyObject` refuses an empty array, and a function or a `Map` without
+  enumerable properties. `isEmptyObject` accepts them, because it only looks for
+  enumerable properties with a string key. `isNonEmptyObject` accepts any object
+  that has one. `is.nonEmptyObject` refuses an array, a function, a `Map` or a
+  `Set` that has one, and accepts `{ a: 1 }`.
+- `is.emptyObject` accepts an object that inherits an enumerable property with a
+  string key, if it has none of its own. `isEmptyObject` counts the inherited
+  one and refuses it, and so it does a `URL` or a `Blob`.
+- `is.plainObject` refuses a plain object with a `Symbol.toStringTag` or an
+  iterator, and `isPlainObject` accepts it.
+- `is.plainObject` accepts an object whose prototype is `Object.create(null)`,
+  and `isPlainObject` refuses it.
+- `is.blob` refuses a `File`, and `isBlob` accepts it.
+- `is.error` refuses a `DOMException`, or an object that inherits from
+  `Error.prototype`, and `isError` accepts it.
 
 `isNumber` follows `typeof`. Use `isFiniteNumber` where `NaN` is not welcome.
 
