@@ -43,6 +43,17 @@ script: outline
               {{- page.date | date_to_string -}}
             </time>
             <span class='latest-cat'>{{ category }}</span>
+            {%- if updated %}
+              <span
+                >Updated
+                <time
+                  itemprop='dateModified'
+                  datetime='{{ updated | date: '%Y-%m-%d' }}'
+                >
+                  {{- updated | date_to_string -}}
+                </time></span
+              >
+            {%- endif %}
           </p>
         </div>
       </div>

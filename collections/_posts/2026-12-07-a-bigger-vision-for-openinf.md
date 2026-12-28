@@ -11,7 +11,7 @@ excerpt:
 
 OpenINF's [vision][] has always been about information: helping the open source
 community aggregate, curate, disseminate, and apply it. This year it became
-clear to me which information matters most right now, and which almost nobody is
+clear to us which information matters most right now, and which almost nobody is
 keeping.
 
 Software is increasingly written with machines. For any given change, we are
@@ -25,21 +25,20 @@ in OpenINF and what does not.
 
 ## The ground moved in 2026
 
-The numbers from this year are hard to argue with.
+The numbers from this year are hard to argue with. According to GitHub's
+[Octoverse 2026][], 17% of pull requests started with an agent in March. By
+September it was more than 40%, about 110 million pull requests that month
+alone.
 
-- **Agents now start a large share of the work.** According to GitHub's
-  [Octoverse 2026][], 17% of pull requests started with an agent in March. By
-  September it was more than 40%, about 110 million pull requests that month
-  alone.
-- **Maintainers are absorbing the cost.** In a [Linux Foundation survey][] of
-  234 contributors and maintainers, maintainers of large projects estimated that
-  close to a third of the changes in their queue are low quality or
-  AI-generated. About a quarter of maintainers have no check in place for
-  AI-assisted code. One contributor in five never mentions AI involvement at
-  all.
-- **Projects are closing doors.** curl [shut down its bug bounty][curl] in
-  January to stop a flood of AI-generated reports. Others now auto-close outside
-  pull requests or ban AI contributions outright.
+Maintainers are absorbing the cost. In a [Linux Foundation survey][] of 234
+contributors and maintainers, maintainers of large projects estimated that close
+to a third of the changes in their queue are low quality or AI-generated. About
+a quarter of maintainers have no check in place for AI-assisted code. One
+contributor in five never mentions AI involvement at all.
+
+Some projects are closing their doors. curl [shut down its bug bounty][curl] in
+January to stop a flood of AI-generated reports. Others now auto-close outside
+pull requests or ban AI contributions outright.
 
 None of this means AI-assisted code is bad. Much of it is good, and more of it
 will be. It means the old way of extending trust has broken: reading every line,
@@ -56,7 +55,7 @@ Torvalds put the principle simply: what matters is that people understand their
 code, whatever tools they used. Laurent Pinchart disagreed, arguing that rules
 set expectations even when some people break them.
 
-I think both of them are right, and the disagreement shows exactly what is
+We think both of them are right, and the disagreement shows exactly what is
 missing. A line of text that anyone can type, or leave out, cannot carry the
 weight either side wants to put on it. It cannot prove that anyone understood
 the code, and it cannot enforce an expectation. Disclosure that depends on
@@ -90,59 +89,58 @@ OpenINF's repositories have run on unusually strict rules for AI-assisted work:
   after an independent AI review and the full set of checks.
 - Changes are audited, and the code is regularly put through security scans.
 
-That process has caught real bugs, and I am proud of it. But I have to be honest
-about its weak point: our `Assisted-by:` trailer is the same typed line the
-kernel just walked away from. Our _process_ is sound. Our _proof_ is not. We can
-tell you that every one of those steps happened, but you have to take our word
-for it.
+That process has caught real bugs, and we are proud of it. But we have to be
+honest about its weak point: our `Assisted-by:` trailer is the same typed line
+the kernel just walked away from. Our _process_ is sound. Our _proof_ is not. We
+can tell you that every one of those steps happened, but you have to take our
+word for it.
 
 Receipts fix that, and they are what OpenINF is going to build next.
 
 ## What a receipt is
 
-A receipt is a small, signed record attached to one piece of work. It answers
-four questions:
+A receipt is a small, signed record attached to one piece of work. It identifies
+the exact commit or release tarball by its hash. It says how the work was made,
+naming the human author and any agent and model the process can identify. It
+lists the reviews, tests, and scans that ran, with their verdicts. And it says
+who answers for the work, through the verified identity of whoever signed for
+it.
 
-- **What is this?** The exact commit or release tarball, identified by hash.
-- **How was it made?** The human author, plus any agent and model the process
-  can identify.
-- **What checked it?** The reviews, tests, and scans that ran, with their
-  verdicts.
-- **Who answers for it?** The verified identity of whoever signed for it.
+There are two kinds. A change receipt is issued when a pull request lands. It
+backs the honor-system trailer with a record produced by the merge itself: which
+reviews and checks ran, and who signed for the result. When an agent works
+through the pipeline, as coding agents that open pull requests do, the receipt
+names it automatically.
 
-There are two kinds:
-
-- **Change receipts** are issued when a pull request lands. They back the
-  honor-system trailer with a record produced by the merge itself: which reviews
-  and checks ran, and who signed for the result. When an agent works through the
-  pipeline, as coding agents that open pull requests do, the receipt names it
-  automatically.
-- **Release receipts** are issued when a package is published. They record what
-  was checked before it shipped, signed by the release workflow. A project can
-  also require a second maintainer to sign each release with their own identity,
-  and verifiers then reject any release without that signature, so that a
-  release pushed out from one stolen account fails verification for anyone who
-  checks. A release that skipped those steps, as the worm's did, arrives without
-  that approval, and anyone can notice.
+A release receipt is issued when a package is published. It records what was
+checked before the package shipped, signed by the release workflow. A project
+can also require a second maintainer to sign each release with their own
+identity, and verifiers then reject any release without that signature, so that
+a release pushed out from one stolen account fails verification for anyone who
+checks. A release that skipped those steps, as the worm's did, arrives without
+that approval, and anyone can notice.
 
 Receipts cannot prove that no AI was involved. Text pasted from a chat window
 looks like any other text, and no tool can tell the difference. They do not need
 to. What a receipt records, under signatures anyone can check, is the part that
 matters: who answers for the work and what checked it.
 
-The design follows four principles:
+The design follows four principles. The first is that receipts are automatic, so
+contributors take no extra step. If a receipt needs a confession, it will go the
+way of the kernel's tag.
 
-1. **Automatic.** Contributors take no extra step. If a receipt needs a
-   confession, it will go the way of the kernel's tag.
-2. **Accountability, not prohibition.** Receipts do not ask anyone to avoid a
-   tool. They record which named person stood behind the work and which checks
-   ran, each signed by whoever vouches for it. That keeps the focus where
-   Torvalds puts it, on the person rather than the tool, and makes it checkable.
-3. **Neutral.** Tools are recorded in a structured field for auditors, not
-   advertised in commit messages. OpenINF favors no AI vendor and sells no model
-   and no code review.
-4. **Open.** The format, the verifier, and the GitHub Action are MIT licensed. A
-   record of trust nobody can inspect is not worth much.
+The second is that receipts are about accountability and do not prohibit
+anything. They do not ask anyone to avoid a tool. They record which named person
+stood behind the work and which checks ran, each signed by whoever vouches for
+it. That keeps the focus where Torvalds puts it, on the person rather than the
+tool, and makes it checkable.
+
+The third is that receipts are neutral. Tools are recorded in a structured field
+for auditors, not advertised in commit messages. OpenINF favors no AI vendor and
+sells no model and no code review.
+
+The last is that everything is open. The format, the verifier, and the GitHub
+Action are MIT licensed. A record of trust nobody can inspect is not worth much.
 
 ## How the ledger works, and why it is not a blockchain
 
@@ -150,18 +148,18 @@ Every receipt also lands in a public ledger, so that nobody can quietly rewrite
 or remove one afterward, including us. The ledger uses proven infrastructure
 that already secures much of the internet:
 
-1. **Receipts use the [in-toto][] attestation format,** the supply-chain
-   standard npm provenance and SLSA are already built on.
-2. **Signing needs no keys to manage.** [Sigstore][]'s keyless signing ties a
+1. Receipts use the [in-toto][] attestation format, the supply-chain standard
+   npm provenance and SLSA are already built on.
+2. Signing needs no keys to manage. [Sigstore][]'s keyless signing ties a
    signature to a GitHub identity or workflow through a short-lived certificate.
-3. **Receipts live in the repository itself,** so every clone carries its own
+3. Receipts live in the repository itself, so every clone carries its own
    history of receipts.
-4. **Each signature is recorded in a public transparency log,** an append-only
+4. Each signature is recorded in a public transparency log, an append-only
    Merkle tree of the same kind that underpins Certificate Transparency for
    HTTPS. Anyone can prove that a receipt is in the log, and no one can remove
    one.
-5. **Anyone can verify.** A single command checks a repository or a package
-   against its receipts and explains any failure in plain words. Each receipt's
+5. Anyone can verify. A single command checks a repository or a package against
+   its receipts and explains any failure in plain words. Each receipt's
    signature and its place in the log can be checked offline. Each receipt also
    names the one before it, so a repository's receipts form a chain. Confirming
    that you have the latest history, and not an older copy someone swapped in,
@@ -190,20 +188,20 @@ OpenINF SDK's thirteen small packages turn out to be most of the toolkit a
 receipt verifier needs, and the tooling around it already does most of the
 checking a release receipt should prove.
 
-- **Rejecting malformed receipts:** the runtime guards in `util-core`,
-  `util-string`, and `util-date`, with diagnostics from `util-errors`.
-- **Reading disclosure and sign-off trailers:** the commit message validator
-  that every OpenINF repository already runs.
-- **Refusing to land work until it passes:** the merge queue's landing and
-  verification tasks, which today refuse to land a change while any check is
-  pending or failing, and will learn to require recorded reviews too.
-- **Policies maintainers can actually read:** `util-md-table`, so a policy can
-  be a Markdown table in `AGENTS.md` or `CONTRIBUTING.md`.
-- **One policy across many repositories:** `gh-file-importer`, which pulls files
-  from other GitHub repositories.
-- **Recording how a release was tested:** the SDK's release checks, which
-  install each package from its real tarball, run it on three Node.js versions,
-  check its published types, and run every documented example.
+- The runtime guards in `util-core`, `util-string`, and `util-date` can reject
+  malformed receipts, with diagnostics from `util-errors`.
+- The commit message validator that every OpenINF repository already runs can
+  read disclosure and sign-off trailers.
+- The merge queue's landing and verification tasks today refuse to land a change
+  while any check is pending or failing, and will learn to require recorded
+  reviews too.
+- `util-md-table` lets a policy be a Markdown table in `AGENTS.md` or
+  `CONTRIBUTING.md`, which maintainers can actually read.
+- `gh-file-importer`, which pulls files from other GitHub repositories, can
+  share one policy across many of them.
+- The SDK's release checks can record how a release was tested. They install
+  each package from its real tarball, run it on three Node.js versions, check
+  its published types, and run every documented example.
 
 A verifier exists to say no to hostile input, precisely and with a clear reason.
 That is what a library of exact runtime checks and Node.js-style errors is for.
@@ -257,7 +255,7 @@ the problem. The problem is that we are losing track of who stands behind it.
 Receipts are how we keep track.
 
 If you maintain an open source project and are tired of taking AI-assisted work
-on faith, I would like to hear from you. Find us on [GitHub][], and watch this
+on faith, we would like to hear from you. Find us on [GitHub][], and watch this
 space.
 
 <!-- prettier-ignore-start -->
