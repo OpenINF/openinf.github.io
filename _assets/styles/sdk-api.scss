@@ -477,8 +477,8 @@ html:not(.has-script) .sdk-needs-script {
 }
 
 /* --- Kinds ---------------------------------------------------------------
-  One letter and one color for each, the same wherever a symbol is listed.
-  The page and the search spell the kind out, so the letter is decoration
+  One mark and one color for each, the same wherever a symbol is listed.
+  The page and the search spell the kind out, so the mark is decoration
   and says nothing aloud.
 */
 
@@ -486,7 +486,7 @@ html:not(.has-script) .sdk-needs-script {
   ('method', 'function', 'm'), ('type', 'type', 'T'),
   ('interface', 'interface', 'I'), ('class', 'class', 'C'),
   ('enum', 'class', 'E'), ('variable', 'variable', 'V'),
-  ('property', 'variable', 'p'), ('package', 'link', '@')
+  ('property', 'variable', 'p'), ('package', 'link', '📦')
 {
   .sdk-kind-#{$kind} {
     --sdk-kind: var(--sdk-#{$color});

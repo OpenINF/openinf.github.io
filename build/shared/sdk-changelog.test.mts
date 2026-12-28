@@ -59,6 +59,20 @@ test('finds nothing in a release that only bumped dependencies', () => {
   deepStrictEqual(changesIn(bumped, '3.0.1'), []);
 });
 
+test('keeps a change that only opens like a bump', () => {
+  const written =
+    '## 3.0.1\n\n### Patch Changes\n\n' +
+    '- abc1234: Updated dependencies to fix browser support\n\n' +
+    '  - Safari\n';
+
+  deepStrictEqual(changesIn(written, '3.0.1'), [
+    {
+      commit: 'abc1234',
+      text: 'Updated dependencies to fix browser support\n\n- Safari',
+    },
+  ]);
+});
+
 test('refuses a release the changelog does not have', () => {
   throws(() => changesIn(CHANGELOG, '3.0'), /has no 3\.0\./);
 });

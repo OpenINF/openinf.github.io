@@ -213,14 +213,33 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+// Each row lines up across the three, however long the text in one runs.
+.ways {
+  display: grid;
+  grid-template-rows: auto repeat(3, auto);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.way,
+.way-list {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+}
+
+.way-list {
+  grid-row: span 3;
+}
+
+.way > .title-small {
+  margin-bottom: 1.25rem;
+}
+
 // A package is known by the name an import asks for.
 .site .work-item .package {
   font-size: 0.9375rem;
   letter-spacing: -0.02em;
-}
-
-.package-names .work-item {
-  padding-block: 0.875rem;
 }
 
 .samples {
@@ -372,15 +391,24 @@
   }
 }
 
+@media (width < 800px) {
+  .ways {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+  }
+
+  .way,
+  .way-list {
+    display: block;
+  }
+}
+
 @media (width < 680px) {
   .samples,
   .work-list,
   .site main .latest {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .package-names {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site main .sample {

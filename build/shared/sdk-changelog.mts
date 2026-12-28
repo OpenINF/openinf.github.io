@@ -20,6 +20,12 @@ const LEVEL = /^### (?:Major|Minor|Patch) Changes$/;
 const ENTRY = /^- (?:([0-9a-f]{7,40}): )?(.*)$/;
 
 /**
+ * A bump as Changesets writes it, matched whole because a changeset's own words
+ * may open the same way.
+ */
+const BUMP = /^Updated dependencies(?: \[.*\])?(?:\n- @?[^@\s]+@[^@\s]+)*$/;
+
+/**
  * Lists what one release changed in one package.
  *
  * All the packages share a version, so each release bumps every one of them,
@@ -58,6 +64,6 @@ export function changesIn(changelog: string, version: string): Change[] {
   }
 
   return changes
-    .filter(({ text }) => !text.startsWith('Updated dependencies'))
-    .map(({ commit, text }) => ({ commit, text: text.trim() }));
+    .map(({ commit, text }) => ({ commit, text: text.trim() }))
+    .filter(({ text }) => !BUMP.test(text));
 }

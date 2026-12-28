@@ -10,6 +10,8 @@ body_classes:
   - docs
   - sdk-section
 skip_link: true
+eleventyImport:
+  collections: ['posts']
 ---
 {%- assign released = false -%}
 {%- for candidate in sdkApi.versions -%}
@@ -47,10 +49,45 @@ skip_link: true
         </h2>
         <p class="lede">
           Install only what you need. From version 3.0.0 on, none of them brings
-          in third-party&nbsp;code.
+          in third-party code.
+          {%- if released %}
+            Each name opens its part of the API&nbsp;reference.
+          {%- else %}
+            The API reference arrives with that version. Until then, each name
+            leads to its source on&nbsp;GitHub.
+          {%- endif %}
         </p>
       </div>
       {% include 'sdk-packages.liquid' %}
+      {%- if sdkApi.versions.size > 0 %}
+        <dl class="record-facts">
+          {%- for release in sdkApi.versions %}
+            <div>
+              <dt>
+                <a href="{{ release.root }}"
+                  >API reference for {{ release.version -}}
+                </a>
+              </dt>
+              {%- for item in collections.posts %}
+                {%- if item.data.sdk_release == release.version %}
+                  <dd>
+                    <a href="{{ item.url }}"
+                      >What’s new in {{ release.version -}}
+                    </a>
+                  </dd>
+                {%- endif %}
+              {%- endfor %}
+              <dd>
+                {{ release.symbols }} symbols, built from
+                <a
+                  href="https://github.com/OpenINF/sdk/tree/{{ release.commit }}"
+                  ><code>{{ release.commit | slice: 0, 7 }}</code></a
+                >
+              </dd>
+            </div>
+          {%- endfor %}
+        </dl>
+      {%- endif %}
     </div>
   </section>
 
@@ -78,40 +115,4 @@ skip_link: true
       </div>
     </section>
   {%- endif %}
-
-  <!-- ================= the reference ================================== -->
-  <section class="band" aria-labelledby="reference-title">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="title" id="reference-title">API reference</h2>
-        <p class="lede">
-          {%- if released %}
-            Generated from the source, and kept for each&nbsp;release.
-          {%- else %}
-            The complete reference for all thirteen appears here with version
-            3.0.0. Until then, the packages above lead to their source
-            on&nbsp;GitHub.
-          {%- endif %}
-        </p>
-      </div>
-      {%- if sdkApi.versions.size > 0 %}
-        <dl class="record-facts">
-          {%- for release in sdkApi.versions %}
-            <div>
-              <dt>
-                <a href="{{ release.root }}">Version {{ release.version }}</a>
-              </dt>
-              <dd>
-                {{ release.symbols }} symbols, built from
-                <a
-                  href="https://github.com/OpenINF/sdk/tree/{{ release.commit }}"
-                  ><code>{{ release.commit | slice: 0, 7 }}</code></a
-                >
-              </dd>
-            </div>
-          {%- endfor %}
-        </dl>
-      {%- endif %}
-    </div>
-  </section>
 </main>
