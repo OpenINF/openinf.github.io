@@ -377,7 +377,7 @@ for (const release of releases) {
       published(
         `${portalPath(source).replace(/(?:(?<=^|\/)index)?\.md$/, '')}/index.md`
       ),
-      `# ${heading}\n\n${rewriteTypeDocLinks(content, source, markdownUrls).trim()}\n`
+      `${rewriteTypeDocLinks(`# ${heading}\n\n${content}`, source, markdownUrls).trim()}\n`
     );
   }
 

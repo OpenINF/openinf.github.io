@@ -18,7 +18,7 @@ export default [
   },
   {
     name: 'assert',
-    what: 'Runtime assertions and comparison guards.',
+    what: 'Assertions that narrow a type and say what they expected, and isDeepEqual for comparing by value.',
   },
   {
     name: 'util-core',

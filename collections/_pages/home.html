@@ -133,7 +133,10 @@ eleventyImport:
           <dd>13</dd>
         </div>
         <div class="fact">
-          <dt>Third-party dependencies from 3.0.0 on</dt>
+          <dt>
+            Third-party dependencies
+            {%- unless released %} from 3.0.0 on{% endunless %}
+          </dt>
           <dd>0</dd>
         </div>
         <div class="fact">
@@ -197,9 +200,9 @@ eleventyImport:
         {%- if released %}
           <pre class="sample"><code>{{ homeSamples.install | highlightCode: 'bash' }}</code></pre>
           <p class="what">
-            <code>@openinf/util</code> holds the guards, validators, and
-            assertion helpers. The thirteen share one version, and any of them
-            can be installed alone.
+            <code>@openinf/util</code> holds the guards and validators, and
+            <code>@openinf/assert</code> the assertions. The thirteen share one
+            version, and any of them can be installed alone.
             <a href="{{ released.root }}">Read the API reference</a>.
           </p>
         {%- else %}

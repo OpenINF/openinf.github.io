@@ -201,6 +201,33 @@ test('titles the package index rather than repeating the project name', async (t
   match(page, /title: "Packages"/);
 });
 
+test('leads a link in a title to the Markdown page it names', async (t) => {
+  const f = await fixture();
+  t.after(f.cleanup);
+  await mkdir(join(f.root, 'docs/@openinf/util/type-aliases'), {
+    recursive: true,
+  });
+  await writeFile(
+    join(f.root, 'docs/@openinf/util/type-aliases/Boxed.md'),
+    '# Type Alias: Boxed\\<T *extends* [`Name`](Name.md)\\>\n\nA box.\n'
+  );
+  await writeFile(
+    join(f.root, 'docs/@openinf/util/type-aliases/Name.md'),
+    '# Type Alias: Name\n'
+  );
+  await f.run();
+  match(
+    await readFile(
+      join(
+        f.cwd,
+        'collections/_sdk-api/files/3.0.0/api/packages/util/type-aliases/Boxed/index.md'
+      ),
+      'utf8'
+    ),
+    /^# .*\[`Name`\]\(https:\/\/open\.inf\.is\/docs\/sdk\/3\.0\.0\/api\/packages\/util\/type-aliases\/Name\/index\.md\)/
+  );
+});
+
 test('publishes what surrounds a symbol: an index, Markdown, and its place', async (t) => {
   const f = await fixture();
   t.after(f.cleanup);

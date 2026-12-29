@@ -209,14 +209,6 @@
   padding-inline-start: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.install {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  align-items: center;
-  padding-top: 2rem;
-}
-
 /* --- Narrower ------------------------------------------------------ */
 
 @media (width < 680px) {
