@@ -26,12 +26,16 @@ validateInteger(80.5, 'port');
   text: `ellipsify('Loading');
 // 'Loading…', or 'Loading...'
 // where Unicode won't show`,
-  compose: `const isPositiveInteger = and(isInteger, isPositive);
+  compose: `import { assertValue } from '@openinf/assert';
+import { and, isInteger, isPositive } from '@openinf/util';
+
+const isPositiveInteger = and(isInteger, isPositive);
 
 isPositiveInteger(3); // true
-isPositiveInteger(-3); // false
 
-isPositiveInteger.expectation();
-// 'be an integer and be a positive number'`,
-  install: 'npm install @openinf/util',
+assertValue(isPositiveInteger, -3, 'count');
+// AssertionError: Expected “count”
+// to be an integer and be a positive
+// number but received: -3`,
+  install: 'npm install @openinf/util @openinf/assert',
 };

@@ -50,8 +50,9 @@ import { isDeepEqual as isEqual } from '@openinf/assert';
 - `Temporal` dates and times that compare by value. `lodash.isequal` calls two
   copies of the same date different.
 - The order of an array inside a map or a set counts, as it does everywhere
-  else. `lodash.isequal` ignores it there, so it misses a list that was sorted
-  again.
+  else. `lodash.isequal` ignores it there, as
+  [a report from 2021](https://github.com/lodash/lodash/issues/5101) shows, so
+  it misses a list that was sorted again.
 - Types that come with the package.
 
 ```ts
@@ -76,6 +77,11 @@ Maps, sets, dates, errors, regular expressions, typed arrays, instances of a
 class and objects that contain themselves are compared by what they hold. `NaN`
 equals `NaN`. Functions, promises, DOM elements and `URL` objects equal only
 themselves, so compare two URLs by their `href`.
+
+Files, `FormData` and `Headers` equal only themselves too, so a form notices
+when someone picks another file. Check this in any replacement you consider:
+`fast-deep-equal` 3.1.3 calls two different files equal, and both it and
+`dequal` 2.0.3 call `FormData` or `Headers` with different entries equal.
 
 ## What to check
 
