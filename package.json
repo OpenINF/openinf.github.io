@@ -25,6 +25,7 @@
     "./build/sdk-docs": "./build/shared/sdk-docs.mts",
     "./build/sdk-reference": "./build/shared/sdk-reference.mts",
     "./build/sdk-release": "./build/shared/sdk-release.mts",
+    "./build/social-card": "./build/shared/social-card.mts",
     "./build/utils": "./build/utils.mts"
   },
   "homepage": "https://open.inf.is",
@@ -39,6 +40,7 @@
     "@biomejs/biome": "2.6.11",
     "@isaacs/catcher": "1.0.4",
     "@openinf/gh-file-importer": "2.0.1",
+    "@resvg/resvg-js": "2.6.2",
     "@shopify/prettier-plugin-liquid": "1.11.9",
     "@sigstore/bundle": "5.0.1",
     "@sigstore/core": "4.0.2",

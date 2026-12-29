@@ -38,6 +38,7 @@ _assets/img/*.webp !filter !diff !merge -text
 *.woff2 filter=lfs diff=lfs merge=lfs -text
 # Ordinary files for the same reason as the social card above.
 _assets/fonts/*.woff2 !filter !diff !merge -text
+_assets/social-card/*.ttf !filter !diff !merge -text
 
 # Other
 *.exe filter=lfs diff=lfs merge=lfs -text

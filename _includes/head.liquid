@@ -90,15 +90,28 @@
   <meta property='og:title' content='{{ card_title | escape_once }}'>
   <meta property='og:description' content='{{ summary | escape_once }}'>
   <meta property='og:url' content='{{ siteUrl }}{{ page.url }}'>
-  <meta
-    property='og:image'
-    content='{{ siteUrl }}/assets/img/{{ banner | default: 'social' }}-card.png'
-  >
+  {%- assign image_title = title | default: card_title | default: siteTitle -%}
+  {%- if page.url == '/' -%}
+    {%- assign image_title = page_title -%}
+  {%- endif -%}
+  {%- if banner -%}
+    {%- assign image_url = '/assets/img/'
+      | append: banner
+      | append: '-card.png'
+    -%}
+  {%- else -%}
+    {%- assign image_line = key_point | default: description -%}
+    {%- if category -%}
+      {%- assign image_line = page.date | date: '%B %-d, %Y', 'UTC' -%}
+    {%- endif -%}
+    {%- assign image_url = image_title | socialCard: image_line -%}
+  {%- endif -%}
+  <meta property='og:image' content='{{ siteUrl }}{{ image_url }}'>
   <meta property='og:image:width' content='1200'>
   <meta property='og:image:height' content='630'>
   <meta
     property='og:image:alt'
-    content='{% if banner %}{{ title | escape_once }}{% else %}The OpenINF logo{% endif %}'
+    content='{{ image_title | escape_once }}'
   >
   <meta name='twitter:card' content='summary_large_image'>
   {% if page.url == '/' %}

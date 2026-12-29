@@ -89,6 +89,7 @@ oids
 onclick
 onclosetag
 onopentag
+ontext
 openinf
 openpgp
 ossf
@@ -101,6 +102,7 @@ remarkrc
 renovaterc
 repoint
 repoints
+resvg
 retarget
 retargets
 returntocorp
