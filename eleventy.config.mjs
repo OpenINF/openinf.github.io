@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { extname, join, parse as pathParse } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,6 +13,11 @@ import {
   linkHeadings,
   outlineOf,
 } from '@openinf/portal/build/sdk-reference';
+import {
+  layOutSocialCard,
+  renderSocialCard,
+  socialCardName,
+} from '@openinf/portal/build/social-card';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import { minify as minifyHtml } from 'html-minifier-terser';
@@ -103,6 +109,26 @@ export default async function (eleventyConfig) {
   // For Markdown that arrives as data, such as the SDK's changelogs.
   let renderMarkdown = () => '';
   eleventyConfig.addFilter('markdown', (text) => renderMarkdown(text));
+
+  // Drawing is the slow part of a build, and a rebuild while serving would
+  // otherwise draw every page again.
+  const drawnCards = new Set();
+
+  eleventyConfig.addFilter('socialCard', (title, line) => {
+    const layout = layOutSocialCard({ title, line: line ?? '' });
+    const folder = join(PATHS.eleventyAssetsDir, PATHS.imageFolder, 'cards');
+    const name = socialCardName(layout);
+
+    if (!drawnCards.has(name)) {
+      const output = join(eleventyConfig.directories.output, folder);
+
+      mkdirSync(output, { recursive: true });
+      writeFileSync(join(output, name), renderSocialCard(layout));
+      drawnCards.add(name);
+    }
+
+    return `/${folder}/${name}`;
+  });
 
   eleventyConfig.amendLibrary('md', (md) => {
     renderMarkdown = (text) => md.render(text);
