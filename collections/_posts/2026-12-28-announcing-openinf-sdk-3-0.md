@@ -289,6 +289,9 @@ The [API reference][reference] covers every export, and our build runs the
 examples in it. If a guard ever gives you the wrong answer, that is a bug, and
 [we want to hear about it][issues].
 
+If a coding agent writes some of your code, [tell it about the SDK][agent]. The
+guide has a few lines to paste into `AGENTS.md`.
+
 ## Our commitment to stability
 
 Software that others build on has to change predictably. From here on, the
@@ -308,6 +311,7 @@ what you build on it. Welcome to OpenINF SDK 3.0!
 <!-- prettier-ignore-start -->
 <!-- LINK LABEL DEFINITIONS - START -->
 
+[agent]: https://open.inf.is/docs/sdk/guides/using-it-with-an-agent/
 [ci]: https://github.com/OpenINF/sdk/actions/workflows/ci.yml
 [checking]: https://open.inf.is/docs/sdk/guides/checking-data/
 [es-toolkit]: https://open.inf.is/docs/sdk/guides/moving-from-es-toolkit/
