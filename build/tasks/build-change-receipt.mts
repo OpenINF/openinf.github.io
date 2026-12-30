@@ -174,6 +174,12 @@ try {
 
   if (pull !== null) {
     const head = pull.headSha;
+    // GitHub's pull request object omits the head commit's tree SHA, so read
+    // it from git/commits. Returning an object keeps `one` parsing valid JSON.
+    const headTree = one<{ sha: string | null }>(
+      `repos/${repository}/git/commits/${head}`,
+      '{sha: (.tree.sha // null)}'
+    ).sha;
 
     pullRequest = {
       number: pull.number,
@@ -182,6 +188,7 @@ try {
       author: pull.author,
       baseRef: pull.baseRef,
       headSha: head,
+      headTree,
       mergedAt: pull.mergedAt ?? '',
       mergedBy: pull.mergedBy ?? '',
       landingRequestedBy: landingRequestedBy(pull),

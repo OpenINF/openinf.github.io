@@ -228,6 +228,7 @@ export const ChangePredicate = z.object({
       author: z.string(),
       baseRef: z.string(),
       headSha: z.string(),
+      headTree: z.string().nullable().optional(),
       mergedAt: z.string(),
       mergedBy: z.string(),
       landingRequestedBy: z.string().nullable(),
@@ -235,6 +236,7 @@ export const ChangePredicate = z.object({
     .nullable(),
   checks: z.object({
     sha: z.string().nullable(),
+    treeMatched: z.boolean().nullable().optional(),
     passed: z.boolean(),
     reason: z.string(),
     runs: z.array(Run),
@@ -671,24 +673,28 @@ function predicateSections(
     );
   } else {
     const pr = p.pullRequest;
+    const prFacts: [string, string][] = [
+      ['Number', link(pr.url, `#${escapeHtml(pr.number)}`)],
+      ['Title', escapeHtml(pr.title)],
+      ['Opened by', escapeHtml(pr.author)],
+      ['Merged into', code(pr.baseRef)],
+      ['Last head commit', code(pr.headSha)],
+    ];
 
-    out.push(
-      facts([
-        ['Number', link(pr.url, `#${escapeHtml(pr.number)}`)],
-        ['Title', escapeHtml(pr.title)],
-        ['Opened by', escapeHtml(pr.author)],
-        ['Merged into', code(pr.baseRef)],
-        ['Last head commit', code(pr.headSha)],
-        ['Merged at', time(pr.mergedAt)],
-        ['Merged by', escapeHtml(pr.mergedBy)],
-        [
-          'Landing asked for by',
-          pr.landingRequestedBy === null
-            ? ''
-            : escapeHtml(pr.landingRequestedBy),
-        ],
-      ])
+    if (typeof pr.headTree === 'string' && pr.headTree !== '') {
+      prFacts.push(['Head tree', code(pr.headTree)]);
+    }
+
+    prFacts.push(
+      ['Merged at', time(pr.mergedAt)],
+      ['Merged by', escapeHtml(pr.mergedBy)],
+      [
+        'Landing asked for by',
+        pr.landingRequestedBy === null ? '' : escapeHtml(pr.landingRequestedBy),
+      ]
     );
+
+    out.push(facts(prFacts));
   }
 
   out.push(
@@ -699,6 +705,13 @@ function predicateSections(
         : `The receipt’s check verdict was not passing: ${escapeHtml(p.checks.reason || 'see below')}`
     }${p.checks.sha ? `, on ${code(p.checks.sha)}` : ''}. The verdict leaves out the commit queue’s own ${code('Land')} check, which may still have been running; it is listed with the rest.</p>`
   );
+  if (typeof p.checks.treeMatched === 'boolean') {
+    /* safe */ out.push(
+      p.checks.treeMatched
+        ? '<p>The landed commit’s tree matches the pull request’s last head commit, so the checked code is the code that landed.</p>'
+        : '<p>The landed commit’s tree differs from the pull request’s last head commit, usually because other changes landed first. The checks may not have run on this exact combination.</p>'
+    );
+  }
   if (p.checks.runs.length > 0) {
     out.push(
       table(

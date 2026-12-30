@@ -180,6 +180,8 @@ export type PullRequestFact = {
   author: string;
   baseRef: string;
   headSha: string;
+  /** The tree SHA of `headSha`, or null when GitHub gave none. */
+  headTree?: string | null | undefined;
   mergedAt: string;
   mergedBy: string;
   /** Who applied the commit queue label last before it merged. */
@@ -341,6 +343,15 @@ export function changeReceipt(inputs: ReceiptInputs) {
     .filter((review) => !isReplyOnly(review, inputs.reviewComments))
     .sort((one, other) => one.submittedAt.localeCompare(other.submittedAt));
 
+  const headTree =
+    pullRequest !== null &&
+    typeof pullRequest.headTree === 'string' &&
+    pullRequest.headTree !== ''
+      ? pullRequest.headTree
+      : null;
+  const treeMatched =
+    headTree === null || commit.tree === '' ? null : headTree === commit.tree;
+
   return {
     repository: inputs.repository,
     commit: {
@@ -351,11 +362,14 @@ export function changeReceipt(inputs: ReceiptInputs) {
       committer: commit.committer,
       subject: linesOf(commit.message)[0] ?? '',
     },
-    pullRequest,
+    pullRequest: pullRequest === null ? null : { ...pullRequest, headTree },
     checks: {
       // The commit that was checked is the one the pull request ended at,
       // not the squash that landed, which no check ever ran on.
       sha: pullRequest?.headSha ?? null,
+      // When the PR head and the landed commit share the same tree, the
+      // exact code that passed checks is the code that landed.
+      treeMatched,
       passed: pullRequest !== null && verdict === '',
       reason: pullRequest === null ? 'no pull request' : verdict,
       // Spelt out field by field, so the record reads the same whichever
