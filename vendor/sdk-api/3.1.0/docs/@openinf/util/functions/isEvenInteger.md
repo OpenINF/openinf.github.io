@@ -1,0 +1,43 @@
+[**OpenINF**](../../../README.md)
+
+***
+
+[OpenINF](../../../packages.md) / [@openinf/util](../README.md) / isEvenInteger
+
+# Function: isEvenInteger()
+
+```ts
+function isEvenInteger(value: unknown): value is EvenInteger;
+```
+
+Defined in: [packages/util-number/src/guards/is-even-integer.ts:32](https://github.com/OpenINF/sdk/blob/44fd4a22e7f01d8973872c35f4a120f37eec01f3/packages/util-number/src/guards/is-even-integer.ts#L32)
+
+Detects whether `value` is an even integer. Zero is even.
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `value` | `unknown` | The value to identify. |
+
+## Returns
+
+`value is EvenInteger`
+
+`true` if `value` is an even integer; else, `false`.
+
+## Since
+
+3.0.0
+
+## Example
+
+```ts
+import { isEvenInteger } from '@openinf/util-number';
+
+isEvenInteger(4); // ↪ true
+
+isEvenInteger(3); // ↪ false
+
+isEvenInteger(4.2); // ↪ false
+```

@@ -1,0 +1,44 @@
+[**OpenINF**](../../../README.md)
+
+***
+
+[OpenINF](../../../packages.md) / [@openinf/util](../README.md) / isUndefined
+
+# Function: isUndefined()
+
+```ts
+function isUndefined(value: unknown): value is undefined;
+```
+
+Defined in: [packages/util-core/src/guards/is-undefined.ts:22](https://github.com/OpenINF/sdk/blob/44fd4a22e7f01d8973872c35f4a120f37eec01f3/packages/util-core/src/guards/is-undefined.ts#L22)
+
+Detects whether `value` is
+[`undefined`](https://mdn.io/Global_Objects/undefined).
+
+## Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `value` | `unknown` | The value to identify. |
+
+## Returns
+
+`value is undefined`
+
+`true` if `value` is `undefined`; else, `false`.
+
+## Since
+
+3.0.0
+
+## Example
+
+```ts
+import { isUndefined } from '@openinf/util-core';
+
+isUndefined(void 0); // ↪ true
+
+isUndefined(undefined); // ↪ true
+
+isUndefined(null); // ↪ false
+```
