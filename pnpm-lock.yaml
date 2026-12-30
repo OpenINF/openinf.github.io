@@ -454,8 +454,8 @@ importers:
         specifier: 11.0.5
         version: 11.0.5
       vnu-jar:
-        specifier: 26.12.17
-        version: 26.12.17
+        specifier: 26.12.22
+        version: 26.12.22
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -4076,8 +4076,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  vnu-jar@26.12.17:
-    resolution: {integrity: sha512-JFVskLZVqkVgMMCx/Tnrs3ylz6gW3prPOfYEOTT6BFKQJwaIEZIkSqN1yNWNycKxYlNhxEf+8XyvZ7gc56Nt5Q==}
+  vnu-jar@26.12.22:
+    resolution: {integrity: sha512-2wQDd2KJux5itvgwh+f1uND8lwLHFhfOgLL8TrXzgKxr4erSnTvJoijp+TyWm2pjcd1zofj4vHaFmjQEcW256Q==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -8513,7 +8513,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vnu-jar@26.12.17: {}
+  vnu-jar@26.12.22: {}
 
   vscode-languageserver-textdocument@1.0.16: {}
 
