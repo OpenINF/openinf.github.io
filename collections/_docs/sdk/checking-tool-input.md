@@ -15,8 +15,13 @@ it needs to correct its next call. OpenINF guards already carry those words.
 This is a tool for the official TypeScript package for MCP servers, version 2:
 
 ```ts
-import { fromJsonSchema, McpServer } from '@modelcontextprotocol/server';
-import { hasInterface, isOneOf, toStandardSchema } from '@openinf/util-core';
+import { McpServer } from '@modelcontextprotocol/server';
+import {
+  hasInterface,
+  isOneOf,
+  toStandardSchema,
+  withDescription,
+} from '@openinf/util-core';
 import { isPositiveInteger } from '@openinf/util-number';
 
 interface Refund {
@@ -25,40 +30,27 @@ interface Refund {
 }
 
 const isRefund = hasInterface<Refund>('Refund', {
-  cents: isPositiveInteger,
+  cents: withDescription(isPositiveInteger, 'In cents'),
   reason: isOneOf('damaged', 'late'),
 });
-
-// What the agent is told before it calls.
-const described = fromJsonSchema<Refund>({
-  type: 'object',
-  properties: {
-    cents: { type: 'integer', minimum: 1, description: 'In cents' },
-    reason: { enum: ['damaged', 'late'] },
-  },
-  required: ['cents', 'reason'],
-});
-
-const inputSchema = {
-  '~standard': {
-    ...toStandardSchema(isRefund)['~standard'],
-    jsonSchema: described['~standard'].jsonSchema,
-  },
-};
 
 const server = new McpServer({ name: 'shop', version: '1.0.0' });
 
 server.registerTool(
   'refund',
-  { description: 'Refunds an order', inputSchema },
+  {
+    description: 'Refunds an order',
+    inputSchema: toStandardSchema(isRefund),
+  },
   async ({ cents, reason }) => ({
     content: [{ type: 'text', text: `Refunded ${cents} cents: ${reason}` }],
   })
 );
 ```
 
-The JSON Schema describes the input to the agent, and the guard decides what is
-let in. The handler runs only for a value that passed, with its type known.
+The guard does both jobs. Its JSON Schema describes the input to the agent
+before it calls, and the guard itself decides what is let in. The handler runs
+only for a value that passed, with its type known.
 
 ## What the agent reads
 
