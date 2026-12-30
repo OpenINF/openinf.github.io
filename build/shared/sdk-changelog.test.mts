@@ -59,6 +59,12 @@ test('finds nothing in a release that only bumped dependencies', () => {
   deepStrictEqual(changesIn(bumped, '3.0.1'), []);
 });
 
+test('finds nothing in a release that only changed the version', () => {
+  const unchanged = '## 3.0.1\n\nNo changes in this release.\n\n## 3.0.0\n';
+
+  deepStrictEqual(changesIn(unchanged, '3.0.1'), []);
+});
+
 test('keeps a change that only opens like a bump', () => {
   const written =
     '## 3.0.1\n\n### Patch Changes\n\n' +
