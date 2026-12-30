@@ -39,7 +39,7 @@
     "@11ty/eleventy": "3.1.8",
     "@biomejs/biome": "2.6.11",
     "@isaacs/catcher": "1.0.4",
-    "@openinf/gh-file-importer": "2.0.1",
+    "@openinf/gh-file-importer": "3.1.0",
     "@resvg/resvg-js": "2.6.2",
     "@shopify/prettier-plugin-liquid": "1.11.9",
     "@sigstore/bundle": "5.0.1",
