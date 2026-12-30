@@ -461,7 +461,7 @@ export default async function (eleventyConfig) {
       );
     });
 
-    eleventyConfig.addTransform('minifyHtml', function (content) {
+    eleventyConfig.addTransform('minifyHtml', async function (content) {
       // Sass partials output nothing, and their `outputPath` is `false`
       // rather than absent, which optional chaining does not catch.
       const output = this.page.outputPath;
@@ -470,7 +470,7 @@ export default async function (eleventyConfig) {
         return content;
       }
 
-      return minifyHtml(content, {
+      const page = await minifyHtml(content, {
         // `<pre>` and `<textarea>` are left alone by the minifier itself.
         collapseWhitespace: true,
         // SVG attributes are camelCase -- `viewBox`, `preserveAspectRatio` --
@@ -487,6 +487,15 @@ export default async function (eleventyConfig) {
         sortClassName: true,
         useShortDoctype: true,
       });
+
+      // Cloudflare rewrites whatever looks like an email address, which
+      // `package@1.0.0` does, and only a script puts it back. Most agents run
+      // no scripts, so a code sample has to reach them as it was written.
+      return page.replaceAll(/<pre\b.*?<\/pre>/gs, (sample) =>
+        /\w@\w/.test(sample)
+          ? `<!--email_off-->${sample}<!--/email_off-->`
+          : sample
+      );
     });
   }
 

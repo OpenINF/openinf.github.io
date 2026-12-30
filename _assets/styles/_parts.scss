@@ -252,6 +252,14 @@
   margin-top: 0;
 }
 
+.install {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding-top: 2rem;
+}
+
 .site .byline {
   display: flex;
   flex-wrap: wrap;
