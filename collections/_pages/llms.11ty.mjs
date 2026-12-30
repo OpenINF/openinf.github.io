@@ -64,5 +64,10 @@ export const render = ({ collections, sdkApi, sdkPackages, siteUrl }) => {
         `- [${guide.data.title}](${siteUrl}${guide.url}): ${guide.data.key_point}`
     ),
     '',
+    '## Change receipts',
+    '',
+    `- [Change receipts](${siteUrl}/receipts/): Signed records of how each commit landed, checked against Sigstore and Rekor.`,
+    `- [Change Receipt format (v0.2)](${siteUrl}/receipts/change/v0.2/): The in-toto predicate schema and verification commands.`,
+    '',
   ].join('\n');
 };

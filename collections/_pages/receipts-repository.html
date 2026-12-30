@@ -9,6 +9,9 @@ permalink: '{{ repository.url }}'
 eleventyComputed:
   title: '{{ repository.title }}'
   description: 'Signed records of how each {{ repository.name }} commit landed.'
+body_classes:
+  - doc-page
+  - receipts
 wide: true
 ---
 {{ repository.body }}

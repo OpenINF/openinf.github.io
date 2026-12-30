@@ -3,6 +3,9 @@ title: Change Receipt, Version 0.1
 permalink: /receipts/change/v0.1/
 layout: deep-page
 description: The predicate of a signed record of how a commit landed.
+body_classes:
+  - doc-page
+  - receipts
 ---
 
 [Version 0.2][] replaces this version; it leaves replies out of `reviews`. This
