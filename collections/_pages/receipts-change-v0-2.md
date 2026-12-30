@@ -47,7 +47,7 @@ The predicate keeps its facts apart by where they come from:
   them, but its author, committer and subject are whatever the commit says,
   which GitHub does not check.
 - `checks.passed` and `checks.reason` are the workflow's own verdict over the
-  checks GitHub reported.
+  checks GitHub reported, and `checks.treeMatched` is its own comparison.
 - What sits under `declared` is copied from the commit message and is only what
   its author typed.
 - Where GitHub leaves a value out, the workflow writes a stand-in, and a
@@ -81,6 +81,8 @@ not land through one.
 - `title`, `author`: its title and the login that opened it.
 - `baseRef`: the branch it merged into.
 - `headSha`: the last commit on the pull request, which its checks ran on.
+- `headTree`: the tree SHA of `headSha`, or `null` when unavailable. Added as an
+  optional field inside version 0.2; earlier receipts omit it.
 - `mergedAt`: when it merged.
 - `mergedBy`: the login that merged it, such as the commit queue's app.
 - `landingRequestedBy`: who last applied the commit queue label before it
@@ -96,6 +98,12 @@ Checks may run on it afterwards, but the receipt does not record them: the
 checks recorded are the ones on the pull request's last head commit.
 
 - `sha`: the commit the checks ran on, or `null` without a pull request.
+- `treeMatched`: whether `pullRequest.headTree` equals `commit.tree`, or `null`
+  when there is no pull request or either tree SHA is missing. When `true`, the
+  pull request's code is byte-for-byte what landed, within Git's SHA-1 limits.
+  When `false`, it is usually because other changes landed first, and the checks
+  may not have run on that exact combination. Added as an optional field inside
+  version 0.2; earlier receipts omit it.
 - `passed`: whether every check and status passed. A check run passes when it
   finished as `success`, `neutral` or `skipped`, and a status passes when its
   state is `success`. A run still going, or a status still pending, does not

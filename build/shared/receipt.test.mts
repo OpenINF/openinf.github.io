@@ -418,7 +418,46 @@ describe('changeReceipt', () => {
     );
 
     strictEqual(receipt.checks.sha, null);
+    strictEqual(receipt.checks.treeMatched, null);
     strictEqual(receipt.checks.passed, false);
     strictEqual(receipt.checks.reason, 'no pull request');
+  });
+
+  test('reports whether the landed commit tree matches the PR head tree', () => {
+    const matching = changeReceipt(
+      inputs({ pullRequest: { ...PULL, headTree: '1'.repeat(40) } })
+    );
+    const differing = changeReceipt(
+      inputs({ pullRequest: { ...PULL, headTree: '9'.repeat(40) } })
+    );
+
+    strictEqual(matching.pullRequest?.headTree, '1'.repeat(40));
+    strictEqual(matching.checks.treeMatched, true);
+    strictEqual(differing.pullRequest?.headTree, '9'.repeat(40));
+    strictEqual(differing.checks.treeMatched, false);
+  });
+
+  test('leaves treeMatched null when either tree SHA is missing', () => {
+    const omitted = changeReceipt(inputs());
+    const explicitNull = changeReceipt(
+      inputs({ pullRequest: { ...PULL, headTree: null } })
+    );
+    const emptyHeadTree = changeReceipt(
+      inputs({ pullRequest: { ...PULL, headTree: '' } })
+    );
+    const emptyCommitTree = changeReceipt(
+      inputs({
+        commit: { ...parseCommitObject(RAW), tree: '' },
+        pullRequest: { ...PULL, headTree: '1'.repeat(40) },
+      })
+    );
+
+    strictEqual(omitted.pullRequest?.headTree, null);
+    strictEqual(omitted.checks.treeMatched, null);
+    strictEqual(explicitNull.pullRequest?.headTree, null);
+    strictEqual(explicitNull.checks.treeMatched, null);
+    strictEqual(emptyHeadTree.pullRequest?.headTree, null);
+    strictEqual(emptyHeadTree.checks.treeMatched, null);
+    strictEqual(emptyCommitTree.checks.treeMatched, null);
   });
 });

@@ -318,6 +318,50 @@ describe('pages', () => {
     );
   });
 
+  test('shows whether the landed tree matches the PR head tree when present', () => {
+    const render = (r: CheckedReceipt) =>
+      renderCommitPage(
+        portal,
+        {
+          sha: fixture.sha,
+          subject: 's',
+          committedAt: '',
+          beforeSigning: false,
+          receipts: [r],
+        },
+        '2026-12-12T00:00:00Z'
+      );
+
+    const legacy = render(receipt());
+    ok(!legacy.includes('<dt>Head tree</dt>'));
+    ok(!legacy.includes('tree matches'));
+    ok(!legacy.includes('tree differs'));
+
+    const matched = receipt();
+    ok(matched.predicate?.pullRequest);
+    matched.predicate.pullRequest.headTree = '1'.repeat(40);
+    matched.predicate.checks.treeMatched = true;
+    const matchedHtml = render(matched);
+    ok(
+      matchedHtml.includes(
+        `<dt>Head tree</dt><dd><code>${'1'.repeat(40)}</code></dd>`
+      )
+    );
+    ok(matchedHtml.includes('landed commit’s tree matches'));
+
+    const differed = receipt();
+    ok(differed.predicate?.pullRequest);
+    differed.predicate.pullRequest.headTree = '9'.repeat(40);
+    differed.predicate.checks.treeMatched = false;
+    const differedHtml = render(differed);
+    ok(
+      differedHtml.includes(
+        `<dt>Head tree</dt><dd><code>${'9'.repeat(40)}</code></dd>`
+      )
+    );
+    ok(differedHtml.includes('landed commit’s tree differs'));
+  });
+
   test('tells a commit from before receipts apart from a missed one', () => {
     const html = renderRepositoryPage({
       ...portal,
