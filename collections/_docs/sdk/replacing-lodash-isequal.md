@@ -44,7 +44,7 @@ import { isDeepEqual as isEqual } from '@openinf/assert';
 - The deprecation warning goes away, unless another package you use still
   depends on `lodash.isequal`. `npm explain lodash.isequal` shows which one, and
   a newer version of that package may have dropped it.
-- About half the size: 2.2 KB, against 4.1 KB, minified and compressed.
+- A smaller bundle: 2.3 KB, against 4.1 KB, minified and compressed.
 - Faster answers. In Chromium, comparing equal form states and lists of 200 rows
   took about half the time.
 - `Temporal` dates and times that compare by value. `lodash.isequal` calls two

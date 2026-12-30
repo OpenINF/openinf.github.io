@@ -21,7 +21,7 @@ SDK:
 | Lodash    | Its size | SDK           | Its size |
 | --------- | -------: | ------------- | -------: |
 | `omit`    |   7.0 KB | `omit`        |   0.2 KB |
-| `isEqual` |   5.0 KB | `isDeepEqual` |   2.2 KB |
+| `isEqual` |   5.0 KB | `isDeepEqual` |   2.3 KB |
 | `merge`   |   4.9 KB | `deepMerge`   |   2.3 KB |
 | `isMap`   |   1.6 KB | `isMap`       |   0.4 KB |
 | `isDate`  |   0.9 KB | `isDate`      |   0.4 KB |
