@@ -25,6 +25,9 @@ const ENTRY = /^- (?:([0-9a-f]{7,40}): )?(.*)$/;
  */
 const BUMP = /^Updated dependencies(?: \[.*\])?(?:\n- @?[^@\s]+@[^@\s]+)*$/;
 
+/** What Changesets writes for a package that only its version changed. */
+const NOTHING = 'No changes in this release.';
+
 /**
  * Lists what one release changed in one package.
  *
@@ -49,7 +52,7 @@ export function changesIn(changelog: string, version: string): Change[] {
   const changes: Change[] = [];
 
   for (const line of lines.slice(start + 1, end === -1 ? undefined : end)) {
-    if (LEVEL.test(line)) continue;
+    if (LEVEL.test(line) || line === NOTHING) continue;
 
     const entry = ENTRY.exec(line);
     const open = changes.at(-1);

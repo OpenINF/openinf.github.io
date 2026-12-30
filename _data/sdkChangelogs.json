@@ -117,5 +117,206 @@
         }
       ]
     }
+  ],
+  "3.1.0": [
+    {
+      "name": "util",
+      "changes": [
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "An error about an argument describes it better. A web stream, such as\nthe `body` of a `Response`, was said to be `undefined`, and a long string with\nline breaks was spread over several lines. `validateOneOf` tells the allowed\nvalues apart, where `[]` was shown as nothing, `1n` as `1`, and an object\nwithout a prototype made it throw another error."
+        },
+        {
+          "commit": "681141f",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isTruthy.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-types",
+      "changes": [
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "In Firefox before 146, `isFinalizationRegistry` no longer answers\n`false` for every `FinalizationRegistry`, and `canBeHeldWeakly` no longer\nanswers `true` for symbols, which that browser refuses to hold weakly."
+        },
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-object",
+      "changes": [
+        {
+          "commit": "d8e956f",
+          "text": "The helpers that read an object key by key accept one that an\n`interface` or a class describes: `getOwnKeys`, `getEntries`, `getAllKeys`,\n`create`, `equalOwnProperties`, `objectsEqualShallow` and `map`. The compiler\nused to refuse it for want of an index signature. `getProperty` and\n`ownProperty` also read an optional property. `indexInArray`, `merge` and the\nerrors that list expected types accept a readonly array."
+        },
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "55c668e",
+          "text": "An object may leave out a property whose guard comes from `optional`.\n`hasInterface` and `hasProperties` used to refuse such an object, unless the\nproperty was there and held `undefined`. `hasInterface<User>` also takes\n`optional(isString)` for a property declared as `nickname?: string`, which was\na type error, and narrows to `User`. Where TypeScript's\n`exactOptionalPropertyTypes` is on, as in a project made with `tsc --init`,\ndeclare the property as `nickname?: string | undefined`, because `optional`\npasses `undefined` too. There, `hasInterface<User>` narrowed to\n`Required<User>`, as if the property were always present, and now narrows to\n`User`. The new type `OptionalGuard` is what `optional` returns, and is a\n`Guard` too."
+        },
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-array",
+      "changes": [
+        {
+          "commit": "d8e956f",
+          "text": "The helpers that read an object key by key accept one that an\n`interface` or a class describes: `getOwnKeys`, `getEntries`, `getAllKeys`,\n`create`, `equalOwnProperties`, `objectsEqualShallow` and `map`. The compiler\nused to refuse it for want of an index signature. `getProperty` and\n`ownProperty` also read an optional property. `indexInArray`, `merge` and the\nerrors that list expected types accept a readonly array."
+        },
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "assert",
+      "changes": [
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "45fa76a",
+          "text": "The error from `assertValue` now names the parts of a value that are\nwrong, when the guard is made from others with `hasInterface`, `isArrayOf`,\n`isRecordOf`, `isTupleOf`, `and` or `optional`. It says what each has to be,\nas in `“tags[1]” has to be a string`, and stops at three."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "`isGreaterThan`, `isLessThan` and the two that allow equality go by\nthe sign of what `compareTo` returns, so one that returns a difference such as\n`5` is understood, and they answer `false` when it throws. A failed assertion\nthrows an `AssertionError` in Firefox before 138, where it threw a `TypeError`\nabout `captureStackTrace`. The expectation of `isOneOf` writes a bigint as\n`1n`."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "`isEqualTo` answers `false` when the expected value's own `equals`\nmethod throws, as a `Buffer`'s does when it is given a string. The error used\nto reach the caller. `isDeepEqual` now compares the two errors that a\n`SuppressedError` holds, so two that hold different ones are no longer equal."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "In Firefox, `copyError` now keeps the stack, which was lost. In\nFirefox and Safari, an assertion message that shows an error inside another\nvalue now gives the error's name and message, not only its stack. In every\nbrowser, such a message shows the elements of a typed array and the bytes of a\nbuffer, and no longer takes seconds for a big one. `isDeepEqual` is faster on\nvalues that hold one big typed array many times."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "Assertion messages now show what was received. An empty array was\nshown as nothing, `['1']` looked the same as `[1]`, `NaN` in an object was\nshown as `null`, a property holding `undefined` was left out, and a `Map` was\nonly `[object Map]`. A `Date` is shown with its milliseconds, and a boxed\nprimitive as `[Number: 1]` rather than as the primitive. In a browser, all of\na long array or collection is shown."
+        },
+        {
+          "commit": "681141f",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isTruthy.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-core",
+      "changes": [
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "55c668e",
+          "text": "An object may leave out a property whose guard comes from `optional`.\n`hasInterface` and `hasProperties` used to refuse such an object, unless the\nproperty was there and held `undefined`. `hasInterface<User>` also takes\n`optional(isString)` for a property declared as `nickname?: string`, which was\na type error, and narrows to `User`. Where TypeScript's\n`exactOptionalPropertyTypes` is on, as in a project made with `tsc --init`,\ndeclare the property as `nickname?: string | undefined`, because `optional`\npasses `undefined` too. There, `hasInterface<User>` narrowed to\n`Required<User>`, as if the property were always present, and now narrows to\n`User`. The new type `OptionalGuard` is what `optional` returns, and is a\n`Guard` too."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "`isGreaterThan`, `isLessThan` and the two that allow equality go by\nthe sign of what `compareTo` returns, so one that returns a difference such as\n`5` is understood, and they answer `false` when it throws. A failed assertion\nthrows an `AssertionError` in Firefox before 138, where it threw a `TypeError`\nabout `captureStackTrace`. The expectation of `isOneOf` writes a bigint as\n`1n`."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "The expectation of a guard made with `and`, `or`, `not` or `optional`\nnow has parentheses where its meaning was unclear.\n`not(or(isString, isNumber))` says `not (be a string or be a number)`, where\nit seemed to allow a number."
+        },
+        {
+          "commit": "45fa76a",
+          "text": "The error from `assertValue` now names the parts of a value that are\nwrong, when the guard is made from others with `hasInterface`, `isArrayOf`,\n`isRecordOf`, `isTupleOf`, `and` or `optional`. It says what each has to be,\nas in `“tags[1]” has to be a string`, and stops at three."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "In Firefox, `copyError` now keeps the stack, which was lost. In\nFirefox and Safari, an assertion message that shows an error inside another\nvalue now gives the error's name and message, not only its stack. In every\nbrowser, such a message shows the elements of a typed array and the bytes of a\nbuffer, and no longer takes seconds for a big one. `isDeepEqual` is faster on\nvalues that hold one big typed array many times."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "Assertion messages now show what was received. An empty array was\nshown as nothing, `['1']` looked the same as `[1]`, `NaN` in an object was\nshown as `null`, a property holding `undefined` was left out, and a `Map` was\nonly `[object Map]`. A `Date` is shown with its milliseconds, and a boxed\nprimitive as `[Number: 1]` rather than as the primitive. In a browser, all of\na long array or collection is shown."
+        },
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-number",
+      "changes": [
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-errors",
+      "changes": [
+        {
+          "commit": "d8e956f",
+          "text": "The helpers that read an object key by key accept one that an\n`interface` or a class describes: `getOwnKeys`, `getEntries`, `getAllKeys`,\n`create`, `equalOwnProperties`, `objectsEqualShallow` and `map`. The compiler\nused to refuse it for want of an index signature. `getProperty` and\n`ownProperty` also read an optional property. `indexInArray`, `merge` and the\nerrors that list expected types accept a readonly array."
+        },
+        {
+          "commit": "d8e956f",
+          "text": "An error about an argument describes it better. A web stream, such as\nthe `body` of a `Response`, was said to be `undefined`, and a long string with\nline breaks was spread over several lines. `validateOneOf` tells the allowed\nvalues apart, where `[]` was shown as nothing, `1n` as `1`, and an object\nwithout a prototype made it throw another error."
+        }
+      ]
+    },
+    {
+      "name": "util-date",
+      "changes": [
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "util-string",
+      "changes": [
+        {
+          "commit": "723d46c",
+          "text": "`toStandardSchema` also gives a JSON Schema, as Standard JSON Schema\ndescribes it. Libraries that let a language model call a tool ask for one, so\na guard can say what that tool takes. The guards of the packages say what they\naccept in `jsonSchema`, and one of your own can too. The new `withDescription`\nadds a description to a guard."
+        },
+        {
+          "commit": "b56dab1",
+          "text": "The published types now include the `expectation` of the guards in\nthese packages, so `isInteger.expectation` compiles and is a `string`. It was\nalways there at run time, but TypeScript reported that the property did not\nexist."
+        }
+      ]
+    },
+    {
+      "name": "gh-file-importer",
+      "changes": [
+        {
+          "commit": "d8e956f",
+          "text": "Two imports written to the same file at the same time no longer leave\na mixture of both. Importing two URLs that both end in `README.md` with\n`Promise.all` could do that. The file now holds one of them whole. Give each a\n`destPath` to keep both."
+        }
+      ]
+    }
   ]
 }
