@@ -3,6 +3,9 @@ title: Change Receipt, Version 0.2
 permalink: /receipts/change/v0.2/
 layout: deep-page
 description: The predicate of a signed record of how a commit landed.
+body_classes:
+  - doc-page
+  - receipts
 ---
 
 A change receipt is a signed record of how one commit landed on a branch: the

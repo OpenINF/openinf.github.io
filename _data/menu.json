@@ -20,6 +20,11 @@
     "class": "sdk-section"
   },
   {
+    "text": "Receipts",
+    "permalink": "receipts/",
+    "class": "receipts"
+  },
+  {
     "text": "About",
     "permalink": "about",
     "class": "about"

@@ -10,6 +10,9 @@ eleventyComputed:
   title: '{{ receipt.title }}'
   lede: '{{ receipt.commit.subject | escape }}'
   description: 'The signed record of how a {{ receipt.source.name }} commit landed.'
+body_classes:
+  - doc-page
+  - receipts
 ---
 {%- comment -%}
   The body is built and escaped in build/shared/receipt-pages.mts, where its
