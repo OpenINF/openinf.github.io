@@ -38,6 +38,7 @@ const infoStrings = [
   'java',
   'js',
   'json',
+  'jsx',
   'markdown',
   'matlab',
   'objc',

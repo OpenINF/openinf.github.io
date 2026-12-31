@@ -101,7 +101,7 @@ needs a check like anything else from outside. One guard does both. The schema
 from `toStandardSchema` also gives a JSON Schema, in the way that
 [Standard JSON Schema](https://standardschema.dev/json-schema) describes, so it
 fits the Vercel AI SDK, the official MCP server and other libraries that ask for
-one. This is a tool for the Vercel AI SDK:
+one. This is a tool for the Vercel AI SDK, version 6 or later:
 
 ```ts
 import {
@@ -136,6 +136,8 @@ expected and where. When the call to the model allows more than one step, which
 `stopWhen` sets, the model reads that error and can try again. For a tool on an
 MCP server, see
 [Checking What an Agent Sends Your Tool](https://open.inf.is/docs/sdk/guides/checking-tool-input/).
+For other libraries, and for checking what a model answers, see
+[Using Guards With Other Libraries](https://open.inf.is/docs/sdk/guides/using-guards-with-other-libraries/).
 
 The guards in the OpenINF packages have a JSON Schema wherever JSON can hold
 what they accept. Give a guard of your own one in `jsonSchema`:

@@ -69,6 +69,7 @@ keygen
 keyshortcuts
 Kosic
 labelledby
+langchain
 lede
 llms
 middot
