@@ -110,8 +110,7 @@ that error and can correct itself.
 A guard hands over its schema through a shared standard, [Standard JSON
 Schema][], so nothing here is tied to one library. We ran a guard as a tool in
 the Vercel AI SDK, the OpenAI and Anthropic SDKs, the OpenAI Agents SDK, the
-official MCP server, TanStack AI and LangChain, and as a request body in
-hono-openapi.
+official MCP server and TanStack AI, and as a request body in hono-openapi.
 
 Our guards describe themselves wherever JSON can hold what they accept. For a
 guard of your own, set `jsonSchema` on it. `withDescription` adds the sentence a
@@ -242,7 +241,7 @@ OpenINF SDK 3.1 is available on npm today. The same command installs it and
 upgrades from 3.0:
 
 ```bash
-npm install @openinf/util @openinf/assert
+npm install @openinf/util@latest @openinf/assert@latest
 ```
 
 Two things are good to know when you upgrade:
