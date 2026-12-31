@@ -42,6 +42,7 @@ loadPrismLanguages([
   'bash',
   'diff',
   'json',
+  'jsx',
   'markdown',
   'markup',
   'shell-session',
@@ -561,6 +562,7 @@ export default async function (eleventyConfig) {
     const order = [
       'checking-data',
       'checking-tool-input',
+      'using-guards-with-other-libraries',
       'using-it-with-an-agent',
       'guards-that-hold-up',
       'where-it-runs',
