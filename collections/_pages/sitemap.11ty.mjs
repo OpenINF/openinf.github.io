@@ -20,15 +20,36 @@ export const data = {
  * @param {object} data What every template is given.
  * @returns {string} The XML.
  */
+const lastModifiedOf = (item) => {
+  const raw =
+    item.data?.updated ??
+    (item.data?.category ? item.date : null) ??
+    item.data?.receipt?.commit?.committedAt ??
+    null;
+
+  if (!raw) return null;
+  const parsed = raw instanceof Date ? raw : new Date(raw);
+
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+};
+
 export const render = ({ collections, siteUrl }) => {
   const urls = collections.all
     .filter(
       ({ url, data: page }) =>
-        String(url).endsWith('/') && page.status !== 'unpublished'
+        String(url).endsWith('/') &&
+        page.status !== 'unpublished' &&
+        page.noindex !== true &&
+        !page.apiLatest
     )
-    .map(
-      ({ url }) => `  <url><loc>${escapeHtml(`${siteUrl}${url}`)}</loc></url>`
-    )
+    .map((item) => {
+      const loc = `<loc>${escapeHtml(`${siteUrl}${item.url}`)}</loc>`;
+      const lastmod = lastModifiedOf(item);
+
+      return lastmod
+        ? `  <url>${loc}<lastmod>${escapeHtml(lastmod)}</lastmod></url>`
+        : `  <url>${loc}</url>`;
+    })
     .sort();
 
   return `<?xml version="1.0" encoding="utf-8"?>

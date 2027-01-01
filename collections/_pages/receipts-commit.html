@@ -9,7 +9,7 @@ permalink: '{{ receipt.url }}'
 eleventyComputed:
   title: '{{ receipt.title }}'
   lede: '{{ receipt.commit.subject | escape }}'
-  description: 'The signed record of how a {{ receipt.source.name }} commit landed.'
+  description: 'Signed change receipt for {{ receipt.source.name }} commit {{ receipt.commit.sha | slice: 0, 7 }}: {{ receipt.commit.subject | escape }}'
 body_classes:
   - doc-page
   - receipts
