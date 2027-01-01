@@ -1,0 +1,68 @@
+{%- comment -%}
+  Data a reader can change, and what `clean` makes of it. The script runs the
+  SDK; until then the panel shows what the build got from the same code.
+{%- endcomment -%}
+{%- assign guard = "const isServer = hasInterface<Server>('Server', {
+  host: withDefault(isString, 'localhost'),
+  port: fromText(isIntegerInRange(1, 65_535)),
+  verbose: withDefault(fromText(isBoolean), false),
+});" -%}
+<div class='demo' id='demo-clean'>
+  <div class='demo-head'>
+    <p class='label'>Your program</p>
+    <pre class='demo-code'><code>{{ guard | highlightCode: 'ts' }}
+
+{{ 'const { value } =' | highlightCode: 'ts' }} <mark>clean</mark>{{ '(isServer, request);' | highlightCode: 'ts' }}</code></pre>
+  </div>
+  <div class='clean-rows' role='group' aria-label='What comes in as request'>
+    <p class='clean-row clean-titles label' aria-hidden='true'>
+      <span>What comes in as <code>request</code></span
+      ><span>In <code>value</code></span>
+    </p>
+    {%- for row in cleanDemo.rows %}
+      <div
+        class='clean-row'
+        data-field='{{ row.name }}'
+        data-state='{{ row.state }}'
+      >
+        <label for='clean-{{ row.name }}'
+          ><code>{{ row.name }}</code></label
+        >
+        <input
+          id='clean-{{ row.name }}'
+          name='{{ row.name }}'
+          value='{{ row.typed }}'
+          placeholder='not sent'
+          autocomplete='off'
+          autocapitalize='off'
+          spellcheck='false'
+          readonly
+        >
+        <output for='clean-{{ row.name }}'>
+          <code data-value>{{ row.value | escape }}</code>
+          <span data-note>{{ row.note }}</span>
+        </output>
+      </div>
+    {%- endfor %}
+  </div>
+  <div class='clean-tries' data-tries hidden>
+    <button class='proof-value' type='button' data-set='{"port":"99999"}'>
+      Ask for port 99999
+    </button>
+    <button
+      class='proof-value'
+      type='button'
+      data-set='{"host":"example.com","verbose":"TRUE"}'
+    >
+      Send every field
+    </button>
+    <button class='proof-value' type='button' data-set='{}'>Start over</button>
+  </div>
+  <div class='clean-verdict'>
+    <p class='label'><code>value</code> is now</p>
+    <p>
+      <code data-verdict='clean'>{{ cleanDemo.value | escape }}</code>
+    </p>
+  </div>
+</div>
+<script type='module' src='/assets/js/clean-demo.mjs{{ assetQuery }}'></script>

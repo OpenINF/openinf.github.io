@@ -297,6 +297,203 @@
   font-weight: 600;
 }
 
+/* --- Data to clean -------------------------------------------------- */
+
+.site .demo-head .label {
+  padding: 1.125rem var(--proof-gutter) 0;
+}
+
+.site .doc-prose .demo .demo-head .demo-code {
+  padding-top: 0.5rem;
+  border-top: 0;
+}
+
+.clean-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0.5rem var(--proof-gutter);
+  border-top: 1px solid var(--line-ink);
+}
+
+.site .clean-titles {
+  min-height: 0;
+}
+
+.clean-titles span:first-child {
+  grid-column: 1 / 3;
+}
+
+// Below 16 pixels, an iPhone zooms in on the field being typed in.
+.clean-row input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-family: var(--bs-font-monospace);
+  font-size: 1rem;
+  color: var(--parchment);
+  background-color: transparent;
+  border: 1px solid rgba($body-bg, 0.35);
+  border-radius: 10px;
+}
+
+.clean-row input::placeholder {
+  color: var(--on-ink);
+  opacity: 1;
+}
+
+.site .clean-row input:focus-visible {
+  outline: 2px solid var(--parchment);
+  outline-offset: 2px;
+}
+
+.clean-row output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+}
+
+.site .doc-prose .clean-row output code {
+  font-size: 1.125rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.site .doc-prose .clean-row output code:empty {
+  display: none;
+}
+
+.clean-row output span {
+  color: var(--on-ink);
+}
+
+.site
+  .doc-prose
+  .clean-row:is([data-state='filled'], [data-state='converted'])
+  output
+  code {
+  color: var(--primary-tint);
+}
+
+.clean-row[data-state='refused'] output span {
+  color: var(--quaternary-tint);
+}
+
+.clean-row[data-state='refused'] input {
+  border-color: var(--quaternary-tint);
+}
+
+// The line through a field that is left out, drawn from its start.
+.site .doc-prose .clean-row :is(label, output) code {
+  background: linear-gradient(currentcolor, currentcolor) 0 55% / 0 2px
+    no-repeat;
+}
+
+.site .doc-prose .clean-row[data-state='left-out'] :is(label, output) code {
+  color: var(--quaternary-tint);
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clean-row :is(label, output) code {
+    transition: background-size 350ms ease;
+  }
+}
+
+.clean-tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.875rem var(--proof-gutter);
+  border-top: 1px solid var(--line-ink);
+}
+
+.clean-tries[hidden] {
+  display: none;
+}
+
+.demo button.proof-value {
+  background-color: transparent;
+}
+
+.site .demo button.proof-value:focus-visible {
+  outline: 2px solid var(--parchment);
+  outline-offset: 2px;
+}
+
+.clean-verdict {
+  min-height: 5.75rem;
+  padding: 1rem var(--proof-gutter) 1.25rem;
+  border-top: 1px solid var(--line-ink);
+}
+
+.site .doc-prose .clean-verdict [data-verdict] {
+  font-size: 1.125rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.site .doc-prose .clean-verdict [data-verdict='refused'] {
+  color: var(--quaternary-tint);
+}
+
+/* --- Two times ------------------------------------------------------ */
+
+.race-head {
+  display: flex;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  padding: 1rem var(--proof-gutter) 0;
+}
+
+.race-head button {
+  flex: none;
+}
+
+.race-head button[hidden] {
+  display: none;
+}
+
+.lanes {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0.75rem var(--proof-gutter) 1.5rem;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.site .doc-prose .lane dt {
+  font-weight: 400;
+}
+
+.lane-bar {
+  display: block;
+  height: 1.375rem;
+  margin-bottom: 0.25rem;
+  background-color: rgba($body-bg, 0.28);
+  border-radius: 3px;
+  transform-origin: left;
+}
+
+// 65 nanoseconds against 370.
+.lane-ours .lane-bar {
+  width: 17.6%;
+  background-color: var(--primary);
+}
+
+.site .doc-prose .lane-ours :is(dt, dd) {
+  font-weight: 600;
+}
+
 /* --- Narrower ------------------------------------------------------- */
 
 @media (width < 760px) {
@@ -316,5 +513,18 @@
   .site .doc-prose .verdicts tbody th code {
     display: block;
     font-size: 0.8125rem;
+  }
+
+  .clean-row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .site .doc-prose .clean-row output {
+    grid-column: 2;
+    min-height: 1.75rem;
+  }
+
+  .clean-titles span:last-child {
+    display: none;
   }
 }

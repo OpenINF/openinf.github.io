@@ -21,11 +21,15 @@ script: outline
   {%- capture compiler %}{% include 'release-compiler.liquid' %}{% endcapture -%}
   {%- capture dates %}{% include 'release-dates.liquid' %}{% endcapture -%}
   {%- capture size %}{% include 'release-size.liquid' %}{% endcapture -%}
+  {%- capture clean %}{% include 'release-clean.liquid' %}{% endcapture -%}
+  {%- capture race %}{% include 'release-race.liquid' %}{% endcapture -%}
   {%- assign content = content
     | replace: '<!-- demo: rules -->', rules
     | replace: '<!-- demo: compiler -->', compiler
     | replace: '<!-- demo: dates -->', dates
     | replace: '<!-- demo: size -->', size
+    | replace: '<!-- demo: clean -->', clean
+    | replace: '<!-- demo: race -->', race
   -%}
 {%- endif -%}
 <main class='flex-shrink-0' id='content' tabindex='-1'>

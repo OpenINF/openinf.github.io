@@ -318,5 +318,85 @@
         }
       ]
     }
+  ],
+  "3.2.0": [
+    {
+      "name": "util",
+      "changes": [
+        {
+          "commit": "dc2c739",
+          "text": "`clean(guard, value)` takes in data from outside. Where the guard\nnames the fields of an object, it gives a new one with only those. What the\nguard says nothing about, such as the inside of an `isObject`, stays as it was\ngiven. When the data is wrong, there is a list of what is wrong instead. In\nthe guard, `fromText` reads a number or a boolean from text, `withDefault`\nfills in what is missing, and `withConversion` calls a function of yours. All\nfour are experimental."
+        },
+        {
+          "commit": "ef1c09a",
+          "text": "`fromJsonSchema` makes a guard from a JSON Schema, for data that\nalready has one. TypeScript reads the type from a schema that is written in\nthe code, and `toStandardSchema` hands the guard to a library, with the same\nJSON Schema. What a guard cannot check is refused instead of passed over. It\nis experimental, so it may still change in a minor release."
+        },
+        {
+          "commit": "84aceb7",
+          "text": "Three functions make a guard with limits:\n`isIntegerInRange(1, 65_535)`, `isNumberInRange(0, 100)` and\n`isStringOfLength(3, 20)`. Without the second number there is only a smallest\none. The limits are in the error message and in the JSON Schema of the guard\nas well."
+        }
+      ]
+    },
+    {
+      "name": "util-object",
+      "changes": [
+        {
+          "commit": "dc2c739",
+          "text": "`clean(guard, value)` takes in data from outside. Where the guard\nnames the fields of an object, it gives a new one with only those. What the\nguard says nothing about, such as the inside of an `isObject`, stays as it was\ngiven. When the data is wrong, there is a list of what is wrong instead. In\nthe guard, `fromText` reads a number or a boolean from text, `withDefault`\nfills in what is missing, and `withConversion` calls a function of yours. All\nfour are experimental."
+        }
+      ]
+    },
+    {
+      "name": "assert",
+      "changes": [
+        {
+          "commit": "4391ebc",
+          "text": "Assertion messages no longer go by the tag that an object gives\nitself. An object whose `Symbol.toStringTag` throws when it is read is shown\nby the text its `toString` gives, and in a browser a `Date` tagged `Object` is\nshown with its time."
+        }
+      ]
+    },
+    {
+      "name": "util-core",
+      "changes": [
+        {
+          "commit": "dc2c739",
+          "text": "`clean(guard, value)` takes in data from outside. Where the guard\nnames the fields of an object, it gives a new one with only those. What the\nguard says nothing about, such as the inside of an `isObject`, stays as it was\ngiven. When the data is wrong, there is a list of what is wrong instead. In\nthe guard, `fromText` reads a number or a boolean from text, `withDefault`\nfills in what is missing, and `withConversion` calls a function of yours. All\nfour are experimental."
+        },
+        {
+          "commit": "ef1c09a",
+          "text": "`fromJsonSchema` makes a guard from a JSON Schema, for data that\nalready has one. TypeScript reads the type from a schema that is written in\nthe code, and `toStandardSchema` hands the guard to a library, with the same\nJSON Schema. What a guard cannot check is refused instead of passed over. It\nis experimental, so it may still change in a minor release."
+        },
+        {
+          "commit": "114980b",
+          "text": "`and` gives one JSON Schema for guards of objects or arrays, where it\ngave an `allOf`. The strict mode of OpenAI refuses `allOf`, so a guard such as\n`and(isNonEmptyArray, isArrayOf(isString))` could not describe what a model\nanswers. What the guard accepts is the same."
+        },
+        {
+          "commit": "2cb2da8",
+          "text": "Guards from `hasInterface` answer several times faster. A guard now\nreads its validators once, when it is first used, so adding one to the object\nafterwards has no effect."
+        },
+        {
+          "commit": "4391ebc",
+          "text": "Assertion messages no longer go by the tag that an object gives\nitself. An object whose `Symbol.toStringTag` throws when it is read is shown\nby the text its `toString` gives, and in a browser a `Date` tagged `Object` is\nshown with its time."
+        }
+      ]
+    },
+    {
+      "name": "util-number",
+      "changes": [
+        {
+          "commit": "84aceb7",
+          "text": "Three functions make a guard with limits:\n`isIntegerInRange(1, 65_535)`, `isNumberInRange(0, 100)` and\n`isStringOfLength(3, 20)`. Without the second number there is only a smallest\none. The limits are in the error message and in the JSON Schema of the guard\nas well."
+        }
+      ]
+    },
+    {
+      "name": "util-string",
+      "changes": [
+        {
+          "commit": "84aceb7",
+          "text": "Three functions make a guard with limits:\n`isIntegerInRange(1, 65_535)`, `isNumberInRange(0, 100)` and\n`isStringOfLength(3, 20)`. Without the second number there is only a smallest\none. The limits are in the error message and in the JSON Schema of the guard\nas well."
+        }
+      ]
+    }
   ]
 }
