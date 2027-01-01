@@ -17,9 +17,13 @@
   -%}
   <meta name='description' content='{{ summary | escape_once }}'>
   <meta name='format-detection' content='telephone=no'>
-  {% if status == 'unpublished' %}
+  {%- assign is_noindex = false -%}
+  {%- if noindex or status == 'unpublished' -%}
+    {%- assign is_noindex = true -%}
     <meta name='robots' content='noindex, nofollow, noarchive'>
-  {% endif %}
+  {%- elsif apiLatest -%}
+    <meta name='robots' content='noindex, follow'>
+  {%- endif %}
   <title>
     {% if page.url == '/' -%}
       {{- siteTitle }}: {{ page_title -}}
@@ -71,69 +75,131 @@
     ></script>
   {% endif %}
   {% if head_include %}{% include head_include %}{% endif %}
-  <link rel='canonical' href='{{ siteUrl }}{{ page.url }}'>
   <link
     rel='alternate'
     type='application/atom+xml'
     title='{{ siteTitle }} news'
     href='/feed.xml'
   >
-  {%- assign card_title = page_title | default: title -%}
-  {%- if page.url == '/' -%}
-    {%- assign card_title = siteTitle -%}
-  {%- endif -%}
-  <meta property='og:site_name' content='{{ siteTitle }}'>
-  <meta
-    property='og:type'
-    content='{% if category %}article{% else %}website{% endif %}'
-  >
-  <meta property='og:title' content='{{ card_title | escape_once }}'>
-  <meta property='og:description' content='{{ summary | escape_once }}'>
-  <meta property='og:url' content='{{ siteUrl }}{{ page.url }}'>
-  {%- assign image_title = title | default: card_title | default: siteTitle -%}
-  {%- if page.url == '/' -%}
-    {%- assign image_title = page_title -%}
-  {%- endif -%}
-  {%- if banner -%}
-    {%- assign image_url = '/assets/img/'
-      | append: banner
-      | append: '-card.png'
-    -%}
-  {%- else -%}
-    {%- assign image_line = key_point | default: description -%}
-    {%- if category -%}
-      {%- assign image_line = page.date | date: '%B %-d, %Y', 'UTC' -%}
+  {%- unless is_noindex -%}
+    {%- assign canonical_path = page.url -%}
+    {%- if apiLatest and apiLatest.moved != true -%}
+      {%- assign canonical_path = apiLatest.url -%}
     {%- endif -%}
-    {%- assign image_url = image_title | socialCard: image_line -%}
-  {%- endif -%}
-  <meta property='og:image' content='{{ siteUrl }}{{ image_url }}'>
-  <meta property='og:image:width' content='1200'>
-  <meta property='og:image:height' content='630'>
-  <meta
-    property='og:image:alt'
-    content='{{ image_title | escape_once }}'
-  >
-  <meta name='twitter:card' content='summary_large_image'>
-  {% if page.url == '/' %}
-    <script type='application/ld+json'>
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "{{ siteTitle }}",
-        "url": "{{ siteUrl }}/",
-        "description": "{{ summary }}",
-        "license": "{{ siteUrl }}/license/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "{{ siteTitle }}",
-          "url": "{{ siteUrl }}/",
-          "logo": "{{ siteUrl }}/assets/img/logogram.svg",
-          "sameAs": [
-            "https://github.com/OpenINF",
-            "https://www.npmjs.com/org/openinf"
-          ]
+    <link rel='canonical' href='{{ siteUrl }}{{ canonical_path }}'>
+    {%- assign card_title = page_title | default: title -%}
+    {%- if page.url == '/' -%}
+      {%- assign card_title = siteTitle -%}
+    {%- endif -%}
+    <meta property='og:site_name' content='{{ siteTitle }}'>
+    <meta property='og:locale' content='en_US'>
+    <meta
+      property='og:type'
+      content='{% if category %}article{% else %}website{% endif %}'
+    >
+    <meta property='og:title' content='{{ card_title | escape_once }}'>
+    <meta property='og:description' content='{{ summary | escape_once }}'>
+    <meta property='og:url' content='{{ siteUrl }}{{ canonical_path }}'>
+    {%- if category -%}
+      <meta
+        property='article:published_time'
+        content='{{ page.date | date: "%Y-%m-%dT%H:%M:%SZ", "UTC" }}'
+      >
+      {%- if updated -%}
+        <meta
+          property='article:modified_time'
+          content='{{ updated | date: "%Y-%m-%dT%H:%M:%SZ", "UTC" }}'
+        >
+      {%- endif -%}
+      {%- assign post_author = authors[author] -%}
+      {%- if post_author.name -%}
+        <meta
+          property='article:author'
+          content='{{ post_author.name | escape_once }}'
+        >
+      {%- endif -%}
+      <meta property='article:section' content='{{ category | escape_once }}'>
+    {%- endif -%}
+    {%- assign image_title = title | default: card_title | default: siteTitle -%}
+    {%- if page.url == '/' -%}
+      {%- assign image_title = page_title -%}
+    {%- endif -%}
+    {%- if banner -%}
+      {%- assign image_url = '/assets/img/'
+        | append: banner
+        | append: '-card.png'
+      -%}
+    {%- else -%}
+      {%- assign image_line = key_point | default: description -%}
+      {%- if category -%}
+        {%- assign image_line = page.date | date: '%B %-d, %Y', 'UTC' -%}
+      {%- endif -%}
+      {%- assign image_url = image_title | socialCard: image_line -%}
+    {%- endif -%}
+    <meta property='og:image' content='{{ siteUrl }}{{ image_url }}'>
+    <meta property='og:image:width' content='1200'>
+    <meta property='og:image:height' content='630'>
+    <meta
+      property='og:image:alt'
+      content='{{ image_title | escape_once }}'
+    >
+    <meta name='twitter:card' content='summary_large_image'>
+    <meta name='twitter:site' content='@OpenINF'>
+    {% if page.url == '/' %}
+      <script type='application/ld+json'>
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": {{ siteTitle | jsonify }},
+          "url": {{ siteUrl | append: '/' | jsonify }},
+          "description": {{ summary | jsonify }},
+          "license": {{ siteUrl | append: '/license/' | jsonify }},
+          "publisher": {
+            "@type": "Organization",
+            "name": {{ siteTitle | jsonify }},
+            "url": {{ siteUrl | append: '/' | jsonify }},
+            "logo": {
+              "@type": "ImageObject",
+              "url": {{ siteUrl | append: '/assets/img/social-card.png' | jsonify }},
+              "width": 1200,
+              "height": 630
+            },
+            "sameAs": [
+              "https://github.com/OpenINF",
+              "https://www.npmjs.com/org/openinf",
+              "https://x.com/OpenINF"
+            ]
+          }
         }
-      }
-    </script>
-  {% endif %}
+      </script>
+    {% elsif category %}
+      {%- assign post_author = authors[author] -%}
+      <script type='application/ld+json'>
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": {{ title | jsonify }},
+          "description": {{ summary | jsonify }},
+          "image": {{ siteUrl | append: image_url | jsonify }},
+          "datePublished": {{ page.date | date: '%Y-%m-%dT%H:%M:%SZ', 'UTC' | jsonify }},
+          {%- if updated %}
+          "dateModified": {{ updated | date: '%Y-%m-%dT%H:%M:%SZ', 'UTC' | jsonify }},
+          {%- endif %}
+          {%- if post_author.name %}
+          "author": {
+            "@type": "Person",
+            "name": {{ post_author.name | jsonify }}{% if post_author.url %},
+            "url": {{ post_author.url | jsonify }}{% endif %}
+          },
+          {%- endif %}
+          "publisher": {
+            "@type": "Organization",
+            "name": {{ siteTitle | jsonify }},
+            "url": {{ siteUrl | append: '/' | jsonify }}
+          },
+          "mainEntityOfPage": {{ siteUrl | append: page.url | jsonify }}
+        }
+      </script>
+    {% endif %}
+  {%- endunless -%}
 </head>

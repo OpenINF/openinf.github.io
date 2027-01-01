@@ -20,7 +20,12 @@
   >
     <div class='container-fluid'>
       <a class='navbar-brand' href='/'>
-        {% include 'assets/img/logogram-color.svg' %}
+        {%- capture brand_mark %}{% include 'assets/img/logogram-color.svg' %}{% endcapture -%}
+        {{-
+          brand_mark
+          | replace: '<title>The OpenINF Logogram in Color</title>', ''
+          | replace: '<svg ', '<svg aria-hidden="true" '
+        -}}
         <span class='navbar-name'>OpenINF</span>
       </a>
       <div class='d-md-flex d-none'>

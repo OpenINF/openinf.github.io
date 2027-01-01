@@ -29,7 +29,7 @@ script: outline
   -%}
 {%- endif -%}
 <main class='flex-shrink-0' id='content' tabindex='-1'>
-  <article itemscope itemtype='http://schema.org/Article'>
+  <article itemscope itemtype='https://schema.org/Article'>
     <!-- ================= title and byline ============================ -->
     <header class='masthead masthead-page{% if banner %} masthead-release{% endif %}'>
       {%- if banner %}
@@ -72,7 +72,7 @@ script: outline
               href='{{ author.url }}'
               itemprop='author'
               itemscope
-              itemtype='http://schema.org/Person'
+              itemtype='https://schema.org/Person'
             >
               <img
                 class='byline-avatar'
