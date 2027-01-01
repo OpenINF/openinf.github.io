@@ -248,6 +248,7 @@ export default async function (eleventyConfig) {
   // rendered as a page -- passthrough still publishes it beside the icons it
   // covers.
   eleventyConfig.ignores.add(`${PATHS.assetsDir}**/*.md`);
+  eleventyConfig.ignores.add('collections/_docs/README.md');
   // SDK release artifacts are transformed into the generated collection by a
   // build task. Rendering their raw Markdown directly would publish every
   // source path twice and leave TypeDoc's `.md` links intact.

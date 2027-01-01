@@ -247,6 +247,8 @@ for (const value of healthFiles) {
     case 'VISION.md':
       siteifyFile(value, 'collections/_pages', {
         title: 'OpenINF Vision',
+        description:
+          "OpenINF's vision: software that shows its work through self-explaining type guards, signed change receipts, and verifiable releases.",
         permalink: '/about/vision/',
         layout: 'deep-page',
       });

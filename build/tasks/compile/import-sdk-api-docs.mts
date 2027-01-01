@@ -340,7 +340,10 @@ for (const release of releases) {
             ...(card === undefined || card.kind === '' ? [] : [card.package]),
             `SDK ${version}`,
           ].join(' · '),
-          description: plainText(card?.summary ?? ''),
+          description:
+            source === 'README.md'
+              ? `API reference for OpenINF SDK ${version}, covering all ${packages.length || 13} TypeScript packages.`
+              : plainText(card?.summary ?? ''),
           permalink: url,
           apiVersion: version,
           apiPackage: packageOf(source),
