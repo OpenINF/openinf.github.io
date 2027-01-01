@@ -14,11 +14,9 @@ export const data = {
 };
 
 /**
- * Lists every page. A page's address ends in a slash. What does not is a file,
- * such as the stylesheet, the page for a missing address, or a receipt's
- * bundle, and a page that isn't published has `false` for one.
- * @param {object} data What every template is given.
- * @returns {string} The XML.
+ * Returns the ISO last-modified timestamp for a page, if one is known.
+ * @param {object} item The Eleventy collection item.
+ * @returns {string | null} An ISO 8601 timestamp, or null.
  */
 const lastModifiedOf = (item) => {
   const raw =
@@ -33,6 +31,13 @@ const lastModifiedOf = (item) => {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 };
 
+/**
+ * Lists every page. A page's address ends in a slash. What does not is a file,
+ * such as the stylesheet, the page for a missing address, or a receipt's
+ * bundle, and a page that isn't published has `false` for one.
+ * @param {object} data What every template is given.
+ * @returns {string} The XML.
+ */
 export const render = ({ collections, siteUrl }) => {
   const urls = collections.all
     .filter(
@@ -40,7 +45,7 @@ export const render = ({ collections, siteUrl }) => {
         String(url).endsWith('/') &&
         page.status !== 'unpublished' &&
         page.noindex !== true &&
-        !page.apiLatest
+        !page.api_latest
     )
     .map((item) => {
       const loc = `<loc>${escapeHtml(`${siteUrl}${item.url}`)}</loc>`;
