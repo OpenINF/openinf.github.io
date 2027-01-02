@@ -89,15 +89,21 @@ console.log(good.value);
 // ↪ { HOST: 'localhost', PORT: 3000, VERBOSE: false }
 
 const bad = clean(isSettings, { PORT: '99999', VERBOSE: 'maybe' });
-for (const { message, path } of bad.issues ?? []) {
-  console.log(path.join('.'), '→', message);
-}
-// ↪ PORT → Expected value to be an integer from 1 to 65535
-// ↪ VERBOSE → Expected value to be a boolean
+console.log(bad.issues);
+// ↪ [
+//     {
+//       message: 'Expected value to be an integer from 1 to 65535',
+//       path: [ 'PORT' ]
+//     },
+//     { message: 'Expected value to be a boolean', path: [ 'VERBOSE' ] }
+//   ]
 ```
 
 In your own program, the second argument is `process.env`. What comes back is a
 new object, typed as `Settings`, and what you passed in stays as it was.
+
+Each issue says what is wrong and where. The `path` lists the keys that lead to
+the field, so a port inside a `server` object would be `['server', 'port']`.
 
 `fromText` only reads what has one clear meaning. `'false'` is `false`, and an
 empty text is refused instead of being read as zero. For anything else, such as
@@ -171,7 +177,9 @@ if (isBooking(request)) {
 try {
   fromJsonSchema({ type: 'object', unevaluatedProperties: false });
 } catch (error) {
-  console.log((error as Error).name); // ↪ TypeError
+  console.log((error as Error).message);
+  // ↪ Expected JSON Schema at '#' to only have keywords that a guard can
+  //   check, but got 'unevaluatedProperties'
 }
 ```
 
