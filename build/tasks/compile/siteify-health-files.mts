@@ -80,7 +80,11 @@ const codeOrTag = new RegExp(
 
 const importHealthFiles = async () => {
   for (const healthFile of healthFiles) {
-    await ghFileImporter.importContents('OpenINF', '.github', healthFile);
+    await ghFileImporter.importFile({
+      owner: 'OpenINF',
+      repo: '.github',
+      path: healthFile,
+    });
   }
 };
 
