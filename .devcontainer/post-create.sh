@@ -16,7 +16,7 @@ set -euo pipefail
 # moved. Written as the workflows pin actions -- immutable ref, version as a
 # trailing comment nothing reads. Renovate moves both; see .renovaterc.json5.
 # renovate: datasource=github-tags depName=jorgebucaran/fisher
-readonly FISHER_COMMIT=a04308be92daa6cfecdbb0ca58b1e8508664cff2 # 4.4.8
+readonly FISHER_COMMIT=1e440bf2e12e171dc8a33c27839faa2b81180bd1 # 5.0.0
 # renovate: datasource=github-tags depName=jorgebucaran/nvm.fish
 readonly NVM_FISH_COMMIT=0e0b21d0b4249ca2b5890d2a2d5b1a14256555eb # 3.1.0
 
