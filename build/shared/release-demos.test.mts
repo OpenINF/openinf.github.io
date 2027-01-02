@@ -44,7 +44,7 @@ describe('release post examples', () => {
       post.match(/^<!-- demo: .+ -->$/gm) ?? [];
 
     strictEqual(placesIn(first).length, 4);
-    strictEqual(placesIn(second).length, 2);
+    strictEqual(placesIn(second).length, 3);
     for (const place of [...placesIn(first), ...placesIn(second)]) {
       strictEqual(layout.includes(place), true);
     }
@@ -67,12 +67,17 @@ describe('data to clean in the 3.2 post', () => {
       answer(start).value,
       "{ host: 'localhost', port: 3000, verbose: false }"
     );
+    strictEqual(answer(start).issues, null);
   });
 
   test('gives back nothing while a field is wrong', () => {
-    const { rows, value } = answer({ ...start, port: '99999' });
+    const { rows, value, issues } = answer({ ...start, port: '99999' });
 
     strictEqual(value, null);
+    strictEqual(
+      issues,
+      'port: Expected value to be an integer from 1 to 65535'
+    );
     deepStrictEqual(rows[1], {
       name: 'port',
       state: 'refused',
@@ -80,6 +85,23 @@ describe('data to clean in the 3.2 post', () => {
       note: 'Expected value to be an integer from 1 to 65535',
     });
     strictEqual(rows[0].state, 'held');
+  });
+
+  test('lists every broken rule together when two fields are wrong', () => {
+    const { value, issues } = answer({
+      ...start,
+      port: '99999',
+      verbose: 'maybe',
+    });
+
+    strictEqual(value, null);
+    strictEqual(
+      issues,
+      [
+        'port: Expected value to be an integer from 1 to 65535',
+        'verbose: Expected value to be a boolean',
+      ].join('\n')
+    );
   });
 
   test('refuses a field that has to be there', () => {

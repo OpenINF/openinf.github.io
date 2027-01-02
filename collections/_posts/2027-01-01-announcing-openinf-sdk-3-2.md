@@ -29,7 +29,7 @@ next to the check. That code is where a stray `isAdmin` slips through.
 
 The new `clean` function does that work for you. Call `clean(guard, data)` with
 your guard and whatever came in. You get back a `value` with only the fields
-that the guard names, or the list of `issues` to fix:
+that the guard names, or the list of `issues` to fix.
 
 <!-- demo: clean -->
 
@@ -105,7 +105,8 @@ a date, `withConversion` takes a function of yours.
 
 `clean` leaves out a field wherever the guard says which fields belong, however
 deep that is. It has nothing to go by where a guard only says `isObject`, and it
-leaves the instances of your classes as they are.
+leaves the instances of your classes as they are, while reading `process.env`
+like a plain object.
 
 ## Limits you don't have to write
 
@@ -182,6 +183,8 @@ We compared these guards with Ajv, a widely used JSON Schema validator, on the
 671 tool schemas of 20 MCP servers, with about 100,000 made-up values. With a
 guard supplied for each `format`, the two gave the same answer every time.
 
+<!-- demo: schema -->
+
 Use it for schemas that you trust. A schema can hold a pattern that never
 finishes matching, so one from a stranger should not become a guard.
 
@@ -209,10 +212,12 @@ npm install @openinf/util@latest
 If your project also lists other packages of ours, such as `@openinf/assert`,
 add them to the command, so that they all move to 3.2 together.
 
-`clean`, its three helpers and `fromJsonSchema` are marked as experimental. They
-are tested like everything else, and we may still change how they are called in
-a minor release, once we know how you use them. That makes now the best time to
-[tell us what you think][issues].
+> [!NOTE]
+>
+> `clean`, its three helpers and `fromJsonSchema` are marked as experimental.
+> They are tested like everything else, and we may still change how they are
+> called in a minor release, once we know how you use them. That makes now the
+> best time to [tell us what you think][issues].
 
 [Checking the Shape of Data][checking] shows how to build a guard for your own
 data, and the [API reference][reference] covers every export.

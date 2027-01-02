@@ -22,6 +22,7 @@ script: outline
   {%- capture dates %}{% include 'release-dates.liquid' %}{% endcapture -%}
   {%- capture size %}{% include 'release-size.liquid' %}{% endcapture -%}
   {%- capture clean %}{% include 'release-clean.liquid' %}{% endcapture -%}
+  {%- capture schema %}{% include 'release-schema.liquid' %}{% endcapture -%}
   {%- capture race %}{% include 'release-race.liquid' %}{% endcapture -%}
   {%- assign content = content
     | replace: '<!-- demo: rules -->', rules
@@ -29,6 +30,7 @@ script: outline
     | replace: '<!-- demo: dates -->', dates
     | replace: '<!-- demo: size -->', size
     | replace: '<!-- demo: clean -->', clean
+    | replace: '<!-- demo: schema -->', schema
     | replace: '<!-- demo: race -->', race
   -%}
 {%- endif -%}

@@ -99,8 +99,9 @@ function follow(name, sent, { value, issues }) {
 /**
  * Cleans what was typed, and says what became of each field.
  * @param {Record<string, string>} typed The text for each field.
- * @returns {{ rows: object[], value: string | null }} Every field, and the
- *   object that the program gets, as code. Null if it gets none.
+ * @returns {{ rows: object[], value: string | null, issues: string | null }}
+ *   Every field, the object that the program gets as code, and the issues
+ *   reported when refused.
  */
 export function answer(typed) {
   const sent = Object.fromEntries(
@@ -113,6 +114,12 @@ export function answer(typed) {
           .map(([name, left]) => `${name}: ${write(left)}`)
           .join(', ')} }`
       : null;
+  const issues =
+    result.issues === undefined
+      ? null
+      : result.issues
+          .map(({ path, message }) => `${path.join('.')}: ${message}`)
+          .join('\n');
 
   return {
     rows: Object.keys(typed).map((name) => ({
@@ -120,6 +127,7 @@ export function answer(typed) {
       ...follow(name, sent, result),
     })),
     value,
+    issues,
   };
 }
 
@@ -135,17 +143,21 @@ const say = (element, text) => {
 
 /**
  * Lets a reader change what comes in.
- * @param {HTMLElement} panel The panel.
+ * @param {HTMLElement | null} panel The panel.
  */
 function runClean(panel) {
+  if (!panel) return;
   const inputs = [...panel.querySelectorAll('input')];
+  const buttons = [...panel.querySelectorAll('[data-set]')];
   const verdict = panel.querySelector('[data-verdict]');
+  const verdictLabel = panel.querySelector('[data-verdict-label]');
 
   /** Cleans what is in the fields now, and shows the answer. */
   const update = () => {
-    const { rows, value } = answer(
-      Object.fromEntries(inputs.map((input) => [input.name, input.value]))
+    const current = Object.fromEntries(
+      inputs.map((input) => [input.name, input.value])
     );
+    const { rows, value, issues } = answer(current);
 
     for (const { name, state, value: left, note } of rows) {
       const row = panel.querySelector(`[data-field='${name}']`);
@@ -158,8 +170,23 @@ function runClean(panel) {
       say(row.querySelector('[data-note]'), note);
     }
 
+    for (const button of buttons) {
+      const preset = { ...start, ...JSON.parse(button.dataset.set) };
+      const matches = inputs.every(
+        (input) => current[input.name] === preset[input.name]
+      );
+
+      button.setAttribute('aria-pressed', String(matches));
+    }
+
     verdict.dataset.verdict = value === null ? 'refused' : 'clean';
-    say(verdict, value ?? 'undefined');
+    if (verdictLabel) {
+      say(
+        verdictLabel,
+        value === null ? 'issues returned (value is undefined)' : 'value is now'
+      );
+    }
+    say(verdict, value ?? issues ?? 'undefined');
   };
 
   for (const input of inputs) {
@@ -167,7 +194,7 @@ function runClean(panel) {
     input.addEventListener('input', update);
   }
 
-  for (const button of panel.querySelectorAll('[data-set]')) {
+  for (const button of buttons) {
     button.addEventListener('click', () => {
       const values = { ...start, ...JSON.parse(button.dataset.set) };
 
@@ -182,25 +209,54 @@ function runClean(panel) {
 }
 
 /**
- * Runs the race when it comes into view, and again when asked.
- * @param {HTMLElement} panel The panel.
+ * Runs the race when it comes into view, and lets the reader switch cases.
+ * @param {HTMLElement | null} panel The panel.
  */
 function runRace(panel) {
-  const again = panel.querySelector('button');
+  if (!panel) return;
+  const again = panel.querySelector('[data-again]');
+  const modes = [...panel.querySelectorAll('[data-old]')];
+  const oldBar = panel.querySelector("[data-lane='old']");
+  const newBar = panel.querySelector("[data-lane='new']");
+  const oldLabel = panel.querySelector("[data-label='old']");
+  const newLabel = panel.querySelector("[data-label='new']");
+  const gain = panel.querySelector('[data-gain]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /** Starts both bars at once. */
+  /** Starts both bars from zero at ten milliseconds per nanosecond. */
   const race = () => {
-    for (const bar of panel.querySelectorAll('.lane-bar')) {
+    if (reduced) return;
+    for (const bar of [oldBar, newBar]) {
+      for (const running of bar.getAnimations()) running.cancel();
       const time = Number(bar.dataset.nanoseconds);
 
-      // Ten milliseconds for every nanosecond.
       bar.animate([{ scale: '0 1' }, { scale: '1 1' }], {
         duration: time * 10,
+        easing: 'linear',
       });
     }
   };
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const mode of modes) {
+    mode.hidden = false;
+    mode.addEventListener('click', () => {
+      const oldNs = Number(mode.dataset.old);
+      const newNs = Number(mode.dataset.new);
+
+      for (const other of modes) {
+        other.setAttribute('aria-pressed', String(other === mode));
+      }
+      oldBar.dataset.nanoseconds = String(oldNs);
+      newBar.dataset.nanoseconds = String(newNs);
+      newBar.style.width = `${((newNs / oldNs) * 100).toFixed(1)}%`;
+      say(oldLabel, `${oldNs.toLocaleString('en-US')} nanoseconds`);
+      say(newLabel, `${newNs.toLocaleString('en-US')} nanoseconds`);
+      say(gain, mode.dataset.ratio);
+      race();
+    });
+  }
+
+  if (reduced) return;
 
   again.hidden = false;
   again.addEventListener('click', race);
@@ -211,7 +267,7 @@ function runRace(panel) {
       observer.disconnect();
       race();
     },
-    { threshold: 1 }
+    { threshold: 0.5 }
   );
 
   observer.observe(panel.querySelector('.lanes'));
