@@ -1,0 +1,106 @@
+{%- comment -%}
+  A JSON Schema handed to `fromJsonSchema` three ways, and the Ajv comparison
+  from OpenINF/sdk#220.
+{%- endcomment -%}
+{%- assign valid_schema = "const isBooking = fromJsonSchema({
+  type: 'object',
+  properties: {
+    room: { enum: ['garden', 'attic'] },
+    nights: { type: 'integer', minimum: 1 },
+  },
+  required: ['room'],
+});" -%}
+{%- assign root_unsupported = "fromJsonSchema({
+  type: 'object',
+  " -%}
+{%- assign nested_unsupported = 'fromJsonSchema({
+  properties: {
+    tags: { items: { ' -%}
+<div class='demo' id='demo-schema'>
+  <div
+    class='proof-pick'
+    role='radiogroup'
+    aria-labelledby='demo-schema-label'
+  >
+    <p class='label' id='demo-schema-label'>
+      Hand <code>fromJsonSchema</code> a schema
+    </p>
+    <div class='proof-values'>
+      <label class='proof-value'>
+        <input
+          type='radio'
+          name='demo-schema'
+          aria-describedby='demo-schema-1'
+          checked
+        >
+        Supported schema
+      </label>
+      <label class='proof-value'>
+        <input
+          type='radio'
+          name='demo-schema'
+          aria-describedby='demo-schema-2'
+        >
+        Unsupported keyword
+      </label>
+      <label class='proof-value'>
+        <input
+          type='radio'
+          name='demo-schema'
+          aria-describedby='demo-schema-3'
+        >
+        Nested unsupported rule
+      </label>
+    </div>
+  </div>
+  <div class='proof-answers'>
+    <div class='proof-answer' id='demo-schema-1'>
+      <pre class='demo-code'><code>{{ valid_schema | highlightCode: 'ts' }}</code></pre>
+      <p class='demo-verdict'>
+        <strong class='demo-good'>TypeScript reads</strong>
+        <code>{ room: 'garden' | 'attic'; nights?: number | undefined }</code>
+      </p>
+    </div>
+    <div class='proof-answer' id='demo-schema-2'>
+      <pre class='demo-code'><code>{{ root_unsupported | highlightCode: 'ts' }}<mark class='mark-bad'>{{ 'unevaluatedProperties: false,' | highlightCode: 'ts' }}</mark>
+{{ '});' | highlightCode: 'ts' }}</code></pre>
+      <p class='demo-verdict'>
+        <strong class='demo-bad'>Throws TypeError</strong>
+        <code
+          >Expected JSON Schema at '#' to only have keywords that a guard can
+          check, but got 'unevaluatedProperties'</code
+        >
+      </p>
+    </div>
+    <div class='proof-answer' id='demo-schema-3'>
+      <pre class='demo-code'><code>{{ nested_unsupported | highlightCode: 'ts' }}<mark class='mark-bad'>{{ 'if: true' | highlightCode: 'ts' }}</mark>{{ ' } },
+  },
+});' | highlightCode: 'ts' }}</code></pre>
+      <p class='demo-verdict'>
+        <strong class='demo-bad'>Throws TypeError</strong>
+        <code
+          >Expected JSON Schema at '#/properties/tags/items' to only have
+          keywords that a guard can check, but got 'if'</code
+        >
+      </p>
+    </div>
+  </div>
+  <dl class='schema-stats'>
+    <div>
+      <dt>Real MCP tool schemas</dt>
+      <dd>671 <span>across 20 servers</span></dd>
+    </div>
+    <div>
+      <dt>Generated values tested</dt>
+      <dd>100,000 <span>approximately</span></dd>
+    </div>
+    <div>
+      <dt>Agreement with Ajv</dt>
+      <dd class='schema-stat-good'>100%</dd>
+    </div>
+    <div>
+      <dt>Bundled &amp; gzipped</dt>
+      <dd>4.7 KB <span>0 dependencies</span></dd>
+    </div>
+  </dl>
+</div>
